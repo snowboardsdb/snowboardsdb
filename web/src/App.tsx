@@ -508,7 +508,8 @@ function SnowboardDetails({
                         <Heading className="snowboard-modal-section-title" level={4} margin={{ top: "none", bottom: "medium" }}>Specifications</Heading>
                         <Box className="snowboard-modal-table" ref={tableScrollRef} overflow={{ horizontal: "auto" }} flex={false}
                             role="region" aria-label="Specifications table" tabIndex={mobile ? 0 : undefined}>
-                            <SpecsTable specs={specs} capita={brandname === "CAPiTA"}
+                            <SpecsTable specs={specs} sizes={sizes}
+                                capita={brandname === "CAPiTA"} jones={brandname === "Jones" && season === Season.W2026_2027}
                                 selectedSize={selectedSize} onSelectSize={setSelectedSize} />
                         </Box>
                     </Box>
@@ -524,13 +525,15 @@ function SnowboardDetails({
 
 type SpecRow = Spec & { sizeLabel: string, sizeKey: string }
 
-function SpecsTable({ specs, capita, selectedSize, onSelectSize }: {
-    specs: Record<string, Spec>, capita: boolean, selectedSize: string, onSelectSize: (size: string) => void,
+function SpecsTable({ specs, sizes, capita, jones, selectedSize, onSelectSize }: {
+    specs: Record<string, Spec>, sizes: string[], capita: boolean, jones: boolean,
+    selectedSize: string, onSelectSize: (size: string) => void,
 }) {
+    const detailed = capita || jones
     const columns: ColumnConfig<SpecRow>[] = [
         { property: "sizeLabel", header: "Size", primary: true, pin: true,
             render: row => <Text weight="bold" data-selected={row.sizeKey === selectedSize}>{row.sizeLabel}</Text> },
-        ...(capita ? [
+        ...(detailed ? [
             { property: "effectiveEdge", header: "Effective edge (mm)" },
             { property: "sidecut", header: "Sidecut (m)" },
             { property: "noseWidth", header: "Nose (cm)" },
@@ -538,8 +541,15 @@ function SpecsTable({ specs, capita, selectedSize, onSelectSize }: {
             { property: "waistWidth", header: "Waist (cm)" },
             { property: "taper", header: "Taper (mm)" },
             { property: "referenceStance", header: "Ref. stance (cm)" },
-            { property: "weightMin", header: "Rider weight (kg)", render: (row: SpecRow) => `${row.weightMin ?? ""}–${row.weightMax ?? ""}` },
+            { property: "weightMin", header: "Rider weight (kg)", render: (row: SpecRow) => (
+                row.weightMin === undefined && row.weightMax === undefined
+                    ? "" : `${row.weightMin ?? ""}–${row.weightMax ?? ""}${row.weightMaxOpenEnded ? "+" : ""}`
+            ) },
             { property: "bootSize", header: "Boot size" },
+            ...(jones ? [
+                { property: "boardWeight", header: "Board weight (kg)" },
+                { property: "flex", header: "Flex", render: (row: SpecRow) => row.flex === undefined ? "" : `${row.flex}/5` },
+            ] : []),
         ] : [
             { property: "contactLength", header: "Contact Length" },
             { property: "sidecut", header: "Side Cut" },
@@ -552,13 +562,20 @@ function SpecsTable({ specs, capita, selectedSize, onSelectSize }: {
             { property: "weightMin", header: "Riders Weight", render: (row: SpecRow) => `${row.weightMin ?? ""}+ kg` },
         ]).map(column => ({ ...column, align: "end" as const })),
     ]
-    const entries = Object.entries(specs)
-    if (!capita) entries.sort(([left], [right]) => left.localeCompare(right))
-    const data = entries.map(([key, spec]) => ({ ...spec, sizeKey: key, sizeLabel: capita ? key : `${spec.size}${spec.wide ? "W" : ""}` }))
+    const entries = jones
+        ? sizes.filter(size => specs[size]).map(size => [size, specs[size]] as const)
+        : Object.entries(specs)
+    if (!detailed) entries.sort(([left], [right]) => left.localeCompare(right))
+    const data = entries.map(([key, spec]) => ({
+        ...spec, sizeKey: key, sizeLabel: detailed ? key : `${spec.size}${spec.wide ? "W" : ""}`,
+    }))
+    const visibleColumns = jones
+        ? columns.filter(column => data.some(row => row[column.property as keyof SpecRow] !== undefined))
+        : columns
     const selectedRow = data.find(row => row.sizeKey === selectedSize)
 
     return (
-        <DataTable className="snowboard-specs" columns={columns}
+        <DataTable className="snowboard-specs" columns={visibleColumns}
             data={data}
             rowProps={selectedRow ? { [selectedRow.sizeLabel]: { background: "light-2" } } : undefined}
             onClickRow={({ datum }) => onSelectSize(datum.sizeKey)}
