@@ -1,29 +1,39 @@
 import React, { useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react"
 import { HashRouter, Link, LinkProps, Routes, Route, useParams, useNavigate, useLocation, matchPath, Location} from "react-router-dom"
 
-import { Anchor, AnchorProps, Box, BoxExtendedProps, Button, Grid, Grommet, Heading, Image, Layer, Main, Stack, Tab, Tabs, Text, ThemeContext } from "grommet"
+import { Anchor, AnchorProps, Box, Button, Grid, Grommet, Heading, Image, Layer, Main, Stack, Tab, Tabs, Text, ThemeContext } from "grommet"
 import { Table, TableHeader, TableRow, TableCell, TableBody, TableProps, DataTable, ColumnConfig } from "grommet"
 import { normalizeColor } from "grommet/es6/utils"
-import { FormClose, LinkPrevious } from "grommet-icons"
+import { FormClose, FormNext, FormPrevious, LinkPrevious } from "grommet-icons"
 
 import { SizeList } from "./SizeList"
 import "./App.css"
+import "./Catalog.css"
 
 import { useLiveQuery } from "dexie-react-hooks"
 import { db as dexsnowboards, useSnowboards, useSeasons } from "./db/db"
 
 import { Season, Brand as BrandType, Snowboard, Spec  } from "./db/model"
 
-const mobileBoardQuery = "(max-width: 768px)"
+const mobileLayoutQuery = "(max-width: 768px)"
 
-function subscribeToMobileBoard(onChange: () => void) {
-    const query = window.matchMedia?.(mobileBoardQuery)
-    query?.addEventListener("change", onChange)
-    return () => query?.removeEventListener("change", onChange)
+function subscribeToMobileLayout(onChange: () => void) {
+    const query = window.matchMedia?.(mobileLayoutQuery)
+    if (query?.addEventListener) {
+        query.addEventListener("change", onChange)
+        return () => query.removeEventListener("change", onChange)
+    }
+
+    query?.addListener?.(onChange)
+    return () => query?.removeListener?.(onChange)
 }
 
-function isMobileBoard() {
-    return window.matchMedia?.(mobileBoardQuery).matches ?? false
+function isMobileLayout() {
+    return window.matchMedia?.(mobileLayoutQuery).matches ?? false
+}
+
+function useMobileLayout() {
+    return useSyncExternalStore(subscribeToMobileLayout, isMobileLayout)
 }
 
 const theme = {
@@ -95,7 +105,7 @@ function BoardModal() {
     const { brand, season, name } = useParams()
     const location = useLocation()
     const navigate = useNavigate()
-    const mobile = useSyncExternalStore(subscribeToMobileBoard, isMobileBoard)
+    const mobile = useMobileLayout()
     const state = location.state as BoardLocationState | null
     const snowboard = useLiveQuery(() =>
         dexsnowboards.snowboards.where({ season })
@@ -126,51 +136,56 @@ function BoardModal() {
 
 export default App
 
+type BrandSeasons = Record<string, { latest: Season, sample: Snowboard }>
+
+const newCatalogSeasons = new Set<Season>([Season.W2025_2026, Season.W2026_2027])
+
+function brandPath(name: string, season: Season) {
+    return `/${encodeURIComponent(name.toLowerCase())}/${season}`
+}
+
 function Brands() {
-    const [ brands, setBrands ] = useState<BrandType[]>([])
-
-    const [ letters, setLetters ] = useState<string[]>([])
-
+    const mobile = useMobileLayout()
+    const [brands, setBrands] = useState<BrandType[]>([])
     const brandnames = useLiveQuery(() => dexsnowboards.brands.toArray())
-
     useEffect(() => {
-        if (brandnames) {
-            setBrands(brandnames)
+        if (brandnames) setBrands(brandnames)
+    }, [brandnames])
 
-            setLetters(brandnames.reduce((acc, { name }) => {
-                if (name && !/^\d/.test(name) && !acc.includes(name[0].toUpperCase())) {
-                    acc.push(name[0].toUpperCase())
-                }
-
-                return acc
-            }, [] as string[]))
-        }
-
-    }, [ brandnames ])
-
-    useEffect(() => {
-        setLetters(brands.reduce((acc, { name }) => {
-            if (name && !/^\d/.test(name) && !acc.includes(name[0].toUpperCase())) {
-                acc.push(name[0].toUpperCase())
+    const groups = useMemo(() => {
+        const byLetter = new Map<string, BrandType[]>()
+        const numericBrands: BrandType[] = []
+        for (const brand of brands) {
+            if (!brand.name) continue
+            if (/^\d/.test(brand.name)) {
+                numericBrands.push(brand)
+                continue
             }
-
-            return acc
-        }, [] as string[]))
-    }, [ brands ])
-
+            const letter = brand.name[0].toUpperCase()
+            const group = byLetter.get(letter) ?? []
+            group.push(brand)
+            byLetter.set(letter, group)
+        }
+        if (numericBrands.length) byLetter.set("#", numericBrands)
+        return [...byLetter]
+    }, [brands])
     const brandSeasons = useLiveQuery(async () => {
         const snowboards = await dexsnowboards.snowboards.toArray()
         return snowboards.reduce((seasons, snowboard) => {
             const current = seasons[snowboard.brandname]
+            const newerSeason = !current || current.latest < snowboard.season
             seasons[snowboard.brandname] = {
-                latest: current && current.latest > snowboard.season ? current.latest : snowboard.season,
-                hasNewSeason: Boolean(current?.hasNewSeason || snowboard.season === Season.W2025_2026),
+                latest: newerSeason ? snowboard.season : current.latest,
+                sample: newerSeason ? snowboard : current.sample,
             }
             return seasons
-        }, {} as Record<string, { latest: Season, hasNewSeason: boolean }>)
+        }, {} as BrandSeasons)
     })
 
+    if (mobile) return <MobileBrandIndex groups={groups} brandSeasons={brandSeasons} />
+
     const renderBrand = ({ name, nameImage, logo }: BrandType) => {
+        const catalog = brandSeasons?.[name]
         const label = nameImage ?
             <img src={nameImage.src} alt={name} style={{ height: `${nameImage.height}px`, width: "auto" }} /> :
             name
@@ -181,13 +196,11 @@ function Brands() {
                     <img src={logo.src} alt="" style={{ height: `${logo.height}px`, width: "auto" }} />
                 }
                 <Stack anchor="top-right" interactiveChild="first">
-                    {brandSeasons?.[name] ?
-                        <AnchorLink to={`/${encodeURIComponent(name.toLowerCase())}/${brandSeasons[name].latest}`} size="large">{label}</AnchorLink> :
+                    {catalog ?
+                        <AnchorLink to={brandPath(name, catalog.latest)} size="large">{label}</AnchorLink> :
                         nameImage ? label : <Text size="large" color="dark-3">{label}</Text>
                     }
-                    {brandSeasons?.[name]?.hasNewSeason &&
-                        <TrapezoidBadge background="#e53935" title="25/26 season available">NEW</TrapezoidBadge>
-                    }
+                    {catalog && newCatalogSeasons.has(catalog.latest) && <NewSeasonBadge season={catalog.latest} />}
                 </Stack>
             </Box>
         )
@@ -202,30 +215,123 @@ function Brands() {
             </Box>
 
             <Grid gap="large" columns="medium">
-                {letters?.map(letter => {
-                    return (
-                        <Grid key={letter} columns={["xxsmall", "medium"]}>
-                            <Box width="xxsmall">
-                                <Text weight="bold" size="large" color="dark-6">{letter}</Text>
-                            </Box>
-                            <Grid gap="small" alignContent="start">
-                                {brands.filter(({ name }) => name[0].toUpperCase() === letter).map(renderBrand)}
-                            </Grid>
-                        </Grid>
-                    )
-                })}
-                {brands.some(({ name }) => /^\d/.test(name)) &&
-                    <Grid columns={["xxsmall", "medium"]}>
+                {groups.map(([letter, group]) => (
+                    <Grid key={letter} columns={["xxsmall", "medium"]}>
                         <Box width="xxsmall">
-                            <Text weight="bold" size="large" color="dark-6">#</Text>
+                            <Text weight="bold" size="large" color="dark-6">{letter}</Text>
                         </Box>
                         <Grid gap="small" alignContent="start">
-                            {brands.filter(({ name }) => /^\d/.test(name)).map(renderBrand)}
+                            {group.map(renderBrand)}
                         </Grid>
                     </Grid>
-                }
+                ))}
             </Grid>
         </Main>
+    )
+}
+
+function MobileBrandIndex({ groups, brandSeasons }: {
+    groups: [string, BrandType[]][],
+    brandSeasons?: BrandSeasons,
+}) {
+    useEffect(() => {
+        window.scrollTo(0, 0)
+    }, [])
+
+    const catalogs = groups.flatMap(([, brands]) => brands.flatMap(({ name }) => {
+        const catalog = brandSeasons?.[name]
+        return catalog ? [{ name, ...catalog }] : []
+    }))
+    const featured = catalogs.reduce<typeof catalogs[number] | undefined>((mostRecent, catalog) =>
+        catalog.sample.name && (!mostRecent || catalog.latest > mostRecent.latest) ? catalog : mostRecent, undefined)
+    const groupHeadingId = (letter: string) => `brand-index-${letter === "#" ? "numbers" : letter}`
+    const jumpToHeading = (id: string) => {
+        const heading = document.getElementById(id)
+        heading?.focus({ preventScroll: true })
+        heading?.scrollIntoView({ block: "start" })
+    }
+
+    const renderBrand = ({ name }: BrandType) => {
+        const season = brandSeasons?.[name]?.latest
+        return (
+            <li key={name}>
+                {season ? (
+                    <Link className="brand-index-row" to={brandPath(name, season)}>
+                        <span>{name}</span>
+                        <FormNext size="18px" aria-hidden="true" />
+                    </Link>
+                ) : <span className="brand-index-row brand-index-row--inactive">{name}</span>}
+            </li>
+        )
+    }
+
+    return (
+        <main className="mobile-catalog mobile-brand-index">
+            <header className="mobile-catalog-bar">
+                <span>Snowboards DB</span>
+                <button type="button" aria-controls="brand-index-title" onClick={() => jumpToHeading("brand-index-title")}>
+                    Brands A–Z
+                </button>
+            </header>
+            <h1 className="mobile-catalog-title">Snowboards</h1>
+            {catalogs.length > 0 && (
+                <section className="catalog-shortcuts" aria-labelledby="available-catalogs">
+                    <h2 id="available-catalogs">Catalogs</h2>
+                    <ul className="catalog-shortcuts-list">
+                        {catalogs.map(({ name, latest, sample }) => (
+                            <li key={name}>
+                                <Link to={brandPath(name, latest)}>
+                                    {sample.name && <Image src={snowboardImageUrl(sample)} fallback="/snowboards/blank.png" fit="contain" alt="" />}
+                                    <span>{name}</span>
+                                    <span className="catalog-shortcut-season">
+                                        {seasonName(latest)}
+                                        {newCatalogSeasons.has(latest) && <NewSeasonBadge season={latest} inline />}
+                                    </span>
+                                </Link>
+                            </li>
+                        ))}
+                    </ul>
+                </section>
+            )}
+            {featured && (
+                <section className="brand-spotlight" aria-labelledby="brand-spotlight-title">
+                    <Link to={brandPath(featured.name, featured.latest)} aria-label={`View ${featured.name} lineup`}>
+                        <span className="brand-spotlight-season">{featured.latest.replace(/^W(\d{4})_(\d{4})$/, "$1–$2")}</span>
+                        <h2 id="brand-spotlight-title">{featured.name}</h2>
+                        <span className="catalog-primary-action">View lineup</span>
+                        <Image className="brand-spotlight-image" src={snowboardImageUrl(featured.sample)}
+                            fallback="/snowboards/blank.png" fit="contain" alt="" />
+                    </Link>
+                </section>
+            )}
+            <section className="brand-index-directory" aria-labelledby="brand-index-title">
+                <h2 id="brand-index-title" tabIndex={-1}>Brand index</h2>
+                {groups.length > 0 && (
+                    <nav className="brand-index-letters" aria-label="Jump to letter">
+                        {groups.map(([letter]) => (
+                            <button key={letter} type="button" aria-controls={groupHeadingId(letter)}
+                                aria-label={letter === "#" ? "Numbers" : undefined}
+                                onClick={() => jumpToHeading(groupHeadingId(letter))}>
+                                {letter}
+                            </button>
+                        ))}
+                    </nav>
+                )}
+                {groups.map(([letter, brands]) => (
+                    <div key={letter} className="brand-index-group">
+                        <h3 id={groupHeadingId(letter)} tabIndex={-1}>{letter}</h3>
+                        <ul className="brand-index-list">{brands.map(brand => renderBrand(brand))}</ul>
+                    </div>
+                ))}
+            </section>
+        </main>
+    )
+}
+
+function NewSeasonBadge({ season, inline = false }: { season: Season, inline?: boolean }) {
+    return (
+        <TrapezoidBadge background="#e53935" title={`${seasonName(season)} season available`}
+            style={inline ? { display: "inline-block", marginInlineStart: 4, transform: "none", verticalAlign: "middle" } : undefined}>NEW</TrapezoidBadge>
     )
 }
 
@@ -262,6 +368,7 @@ function TrapezoidBadge({ background, color = "white", title, children, style }:
 
 function Brand() {
     const { brand: brandParam, season } = useParams()
+    const mobile = useMobileLayout()
     const brands = useLiveQuery(() => dexsnowboards.brands.toArray())
     const brand = brands?.find(item => item.name.toLowerCase() === brandParam?.toLowerCase())?.name || brandParam
     const navigate = useNavigate()
@@ -274,74 +381,106 @@ function Brand() {
 
     const seasons = useSeasons({ brandname: brand }, [ brand ])
 
+    useEffect(() => {
+        if (mobile) window.scrollTo(0, 0)
+    }, [mobile, brandParam, season])
+
     const location = useLocation()
     const openBoard = (snowboard: Snowboard, selectedSize?: string) => {
         navigate(boardPath(snowboard), { state: { backgroundLocation: location, selectedSize } })
     }
 
     return (
-        <Main pad={{ vertical: "medium" }} responsive={false}>
-            <Box direction="row" align="center" margin={{ bottom: "24px" }} pad={{ horizontal: "12px" }} gap="8px" responsive={false}>
-                <Button
-                    plain
-                    icon={<LinkPrevious size="24px" />}
-                    aria-label="Back to brands"
-                    onClick={() => navigate("/")}
-                    style={{
-                        width: "48px",
-                        height: "48px",
-                        padding: 0,
-                        flexShrink: 0,
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                    }}
-                />
-                <Heading level={3} margin="none" alignSelf="center" color="brand" responsive={false}>{brand}</Heading>
-            </Box>
+        <Main className={mobile ? "mobile-catalog mobile-board-list" : undefined}
+            pad={mobile ? undefined : { vertical: "medium" }} responsive={false}>
+            {mobile ? (
+                <header>
+                    <div className="mobile-catalog-bar">
+                        <span>Snowboards DB</span>
+                        <Link className="mobile-catalog-back" to="/" aria-label="Back to brands">
+                            <FormPrevious size="18px" aria-hidden="true" />
+                            Brands
+                        </Link>
+                    </div>
+                    <h1 className="mobile-catalog-title">{brand}</h1>
+                </header>
+            ) : (
+                <Box direction="row" align="center" margin={{ bottom: "24px" }} pad={{ horizontal: "12px" }} gap="8px" responsive={false}>
+                    <Button
+                        plain
+                        icon={<LinkPrevious size="24px" />}
+                        aria-label="Back to brands"
+                        onClick={() => navigate("/")}
+                        style={{
+                            width: "48px",
+                            height: "48px",
+                            padding: 0,
+                            flexShrink: 0,
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                        }}
+                    />
+                    <Heading level={3} margin="none" alignSelf="center" color="brand" responsive={false}>{brand}</Heading>
+                </Box>
+            )}
 
             <Box
+                className="catalog-controls-viewport"
                 margin={{ bottom: "large" }}
-                overflow={{ horizontal: "auto" }}
+                overflow={mobile ? undefined : { horizontal: "auto" }}
                 role="region"
                 aria-label="Seasons and riders"
-                tabIndex={0}
+                tabIndex={mobile ? undefined : 0}
                 style={{ scrollbarWidth: "none" }}
             >
                 <Box
+                    className="catalog-controls"
                     direction="row"
                     align="center"
-                    gap="small"
+                    gap={mobile ? undefined : "small"}
                     responsive={false}
                     flex={false}
-                    pad={{ horizontal: "medium", vertical: "xxsmall" }}
-                    style={{ width: "max-content", minWidth: "100%", maxWidth: "none" }}
+                    pad={mobile ? undefined : { horizontal: "medium", vertical: "xxsmall" }}
+                    style={mobile ? undefined : { width: "max-content", minWidth: "100%", maxWidth: "none" }}
                 >
-                    {seasons?.map(val => {
-                        const selected = val === season
-
-                        return (
-                            <AnchorLink
-                                to={`/${encodeURIComponent(brand!.toLowerCase())}/${val}`}
-                                key={val}
-                                aria-current={selected ? "page" : undefined}
-                                style={{ textDecoration: "none", flexShrink: 0 }}
-                                label={
-                                    <Box background={selected ? "brand" : "light-2"} pad={{ vertical: "xsmall", horizontal: "medium" }} round={{ size: "medium" }} responsive={false}>
-                                        <Text size="small" weight="bold">{seasonName(val)}</Text>
-                                    </Box>
-                                }
-                            />
-                        )
-                    })}
+                    {Boolean(seasons?.length) && (
+                        <Box className="catalog-filter-row" direction="row" gap={mobile ? undefined : "small"}
+                            flex={false} responsive={false} role="group" aria-label="Seasons">
+                            {seasons?.map(val => {
+                                const selected = val === season
+                                return (
+                                    <AnchorLink
+                                        to={brandPath(brand!, val)}
+                                        key={val}
+                                        aria-current={selected ? "page" : undefined}
+                                        style={{ textDecoration: "none", flexShrink: 0 }}
+                                        label={
+                                            <Box className="catalog-filter-pill" background={selected ? "brand" : "light-2"}
+                                                pad={{ vertical: "xsmall", horizontal: "medium" }} round="medium" responsive={false}>
+                                                <Text size="small" weight="bold">{seasonName(val)}</Text>
+                                            </Box>
+                                        }
+                                    />
+                                )
+                            })}
+                        </Box>
+                    )}
                     <Riders
+                        mobile={mobile}
                         value={filter.riders?.[0]}
                         onChangeRiders={rider => setFilter({ ...filter, riders: rider ? [rider] : undefined })}
                     />
                 </Box>
             </Box>
 
-            <Grid gap={{ row: "large", column: "medium" }} columns="small" margin={{ horizontal: "medium" }}>
+            {mobile && (
+                <div className="catalog-lineup-heading">
+                    <h2>Lineup</h2>
+                    <span>{snowboards.length} {snowboards.length === 1 ? "model" : "models"}</span>
+                </div>
+            )}
+            <Grid className="catalog-board-grid" gap={{ row: "large", column: "medium" }} columns="small" margin={{ horizontal: "medium" }}>
                 {snowboards && snowboards.map(
                     (snowboard, i) => {
                         const { brandname, season, name, sizes } = snowboard
@@ -349,30 +488,34 @@ function Brand() {
                         return (
                             <Box
                                 key={`${i}-${brandname}-${season}-${name}`}
-                                gap="small"
+                                className="catalog-board-card"
+                                gap={mobile ? undefined : "small"}
                                 style={{ minWidth: 0 }}
                             >
-                                <AnchorLink to={boardPath(snowboard)} state={{ backgroundLocation: location }}
+                                <AnchorLink className="catalog-board-link" to={boardPath(snowboard)} state={{ backgroundLocation: location }}
                                     aria-label={name} style={{ textDecoration: "none", color: "inherit" }}>
-                                    <Box gap="small">
-                                        <Stack anchor="top-right" interactiveChild="first" style={{ alignSelf: "center", maxWidth: "100%" }}>
-                                            <Box width="small" height="small">
+                                    <Box className="catalog-board-content" gap={mobile ? undefined : "small"}>
+                                        <Stack className="catalog-board-artwork" anchor="top-right" interactiveChild="first" style={{ alignSelf: "center", maxWidth: "100%" }}>
+                                            <Box className="catalog-board-image-frame" width="small" height="small">
                                                 <Image
                                                     fit="contain"
                                                     src={snowboardImageUrl(snowboard)}
                                                     fallback="/snowboards/blank.png"
+                                                    loading={mobile ? "lazy" : undefined}
+                                                    alt=""
                                                 />
                                             </Box>
-                                            <TrapezoidBadge
+                                            {!mobile && <TrapezoidBadge
                                                 background="light-3"
                                                 color="dark-2"
                                                 title={`Season ${seasonName(season)}`}
                                                 style={{ transform: "none", fontStyle: "normal", padding: "0 6px 0 7px" }}
                                             >
                                                 {seasonName(season)}
-                                            </TrapezoidBadge>
+                                            </TrapezoidBadge>}
                                         </Stack>
-                                        <Box style={{ textAlign: "center" }}><Text>{name}</Text></Box>
+                                        <Box className="catalog-board-label"><Text as={mobile ? "h3" : "span"}>{name}</Text></Box>
+                                        {mobile && i === 0 && <span className="catalog-primary-action catalog-board-action">View specs</span>}
                                     </Box>
                                 </AnchorLink>
                                 <SizeList sizes={sizes} name={name} onSelectSize={size => openBoard(snowboard, size)} />
@@ -637,15 +780,17 @@ function JonesSpecsTable({
 }
 
 function Riders({
+    mobile,
     value,
     onChangeRiders,
-    ...props
 }: {
+    mobile: boolean,
     value?: string,
     onChangeRiders?: (value: string | undefined) => void,
-} & BoxExtendedProps) {
+}) {
     return (
-        <Box {...props} direction="row" gap="small" flex={false} responsive={false} role="group" aria-label="Riders">
+        <Box className="catalog-filter-row catalog-rider-filters" direction="row" gap={mobile ? undefined : "small"}
+            flex={false} responsive={false} role="group" aria-label="Riders">
             {["MEN", "WOMEN", "YOUTH"].map(option => (
                 <Button
                     key={option}
@@ -654,7 +799,7 @@ function Riders({
                     onClick={() => onChangeRiders?.(value === option ? undefined : option)}
                 >
                     {({ hover, focus }) => (
-                        <Box
+                        <Box className="catalog-filter-pill"
                             background={value === option ? "brand" : hover || focus ? "light-4" : "light-2"}
                             pad={{ vertical: "xsmall", horizontal: "medium" }}
                             round={{ size: "medium" }}

@@ -1,3 +1,10 @@
+:root {
+    --mobile-font: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --mobile-accent: #e6e0fb;
+    --mobile-accent-text: #2c2443;
+    --mobile-image-background: radial-gradient(ellipse at 50% 40%, #fff 12%, #e7e9ed 90%);
+}
+
 .snowboard-modal[role="dialog"] {
     --modal-inset: 24px;
     border-radius: 16px;
@@ -98,7 +105,7 @@
     border-radius: 28px 28px 0 0;
     background: var(--sheet-background);
     color: #f8f8fa;
-    font: 17px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font: 17px/1.45 var(--mobile-font);
 }
 
 .snowboard-modal--mobile .snowboard-modal-details {
@@ -152,7 +159,7 @@
     isolation: isolate;
     height: clamp(220px, 44dvh, 460px);
     max-height: none;
-    background: radial-gradient(ellipse at 50% 40%, #fff 12%, #e7e9ed 90%);
+    background: var(--mobile-image-background);
     color: #44464c;
 }
 
@@ -245,8 +252,8 @@
 }
 
 .snowboard-modal--mobile [aria-pressed="true"] .snowboard-modal-size {
-    background: #e6e0fb;
-    color: #2c2443;
+    background: var(--mobile-accent);
+    color: var(--mobile-accent-text);
 }
 
 .snowboard-modal--mobile :is(.snowboard-modal-close, .snowboard-modal-table, .snowboard-modal-sizes, .snowboard-modal-sizes button):focus-visible {

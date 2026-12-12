@@ -130,18 +130,60 @@ test("navigates one document with tabs and follows scrolling", async () => {
     expect(screen.getByRole("tab", { name: "Snowboard" })).toHaveAttribute("aria-selected", "true")
 })
 
-test("marks brands with a 25/26 season while linking to their latest season", async () => {
+test("marks recent catalogs with their latest season on the brands page", async () => {
     window.location.hash = "#/"
     render(<App />)
 
     const capita = await screen.findByRole("link", { name: "CAPiTA" })
     expect(capita).toHaveAttribute("href", "#/capita/W2026_2027")
-    expect(within(capita.parentElement!.parentElement!).getByText("NEW")).toHaveAttribute("title", "25/26 season available")
+    expect(within(capita.parentElement!.parentElement!).getByText("NEW")).toHaveAttribute("title", "26/27 season available")
 
     const gnu = screen.getByRole("link", { name: "GNU" })
     const jones = screen.getByRole("link", { name: "Jones" })
     expect(within(gnu.parentElement!.parentElement!).queryByText("NEW")).not.toBeInTheDocument()
-    expect(within(jones.parentElement!.parentElement!).queryByText("NEW")).not.toBeInTheDocument()
+    expect(jones).toHaveAttribute("href", "#/jones/W2026_2027")
+    expect(within(jones.parentElement!.parentElement!).getByText("NEW")).toHaveAttribute("title", "26/27 season available")
+})
+
+test("opens the mobile home page when media queries only support addListener", async () => {
+    const query = { matches: true, addListener: vi.fn(), removeListener: vi.fn() }
+    vi.stubGlobal("matchMedia", () => query)
+    const scrollTo = vi.spyOn(window, "scrollTo").mockImplementation(() => {})
+    window.history.replaceState(null, "", "#/")
+
+    try {
+        const { unmount } = render(<App />)
+        const catalogs = await screen.findByRole("region", { name: "Catalogs" })
+        expect(within(catalogs).getByRole("link", { name: /CAPiTA/ })).toHaveAttribute("href", "#/capita/W2026_2027")
+        const jones = within(catalogs).getByRole("link", { name: /Jones/ })
+        expect(within(jones).getByText("NEW")).toHaveAttribute("title", "26/27 season available")
+        expect(query.addListener).toHaveBeenCalledWith(expect.any(Function))
+        unmount()
+        expect(query.removeListener).toHaveBeenCalledWith(query.addListener.mock.calls[0][0])
+    } finally {
+        scrollTo.mockRestore()
+        vi.unstubAllGlobals()
+    }
+})
+
+test("mounts the mobile home page in Strict Mode when scrollTo returns a promise", async () => {
+    vi.stubGlobal("matchMedia", () => ({
+        matches: true,
+        addEventListener: vi.fn(),
+        removeEventListener: vi.fn(),
+    }))
+    const scrollTo = vi.spyOn(window, "scrollTo").mockImplementation(() => Promise.resolve())
+    window.history.replaceState(null, "", "#/")
+
+    try {
+        render(<React.StrictMode><App /></React.StrictMode>)
+        const catalogs = await screen.findByRole("region", { name: "Catalogs" })
+        expect(within(catalogs).getByRole("link", { name: /CAPiTA/ })).toBeInTheDocument()
+        expect(scrollTo).toHaveBeenCalledWith(0, 0)
+    } finally {
+        scrollTo.mockRestore()
+        vi.unstubAllGlobals()
+    }
 })
 
 test("toggles rider filters off and clears the query filter", () => {
