@@ -29,7 +29,9 @@ vi.mock("./db/db", () => ({
             }),
             toArray: async () => [
             { brandname: "CAPiTA", season: "W2025_2026" },
-            { brandname: "CAPiTA", season: "W2026_2027" },
+            { brandname: "CAPiTA", season: "W2026_2027", name: "AERONAUT LTD", imageUrl: "/aeronaut-ltd.png" },
+            { brandname: "CAPiTA", season: "W2026_2027", name: "INDOOR SURVIVAL", imageUrl: "/indoor-survival.png" },
+            { brandname: "CAPiTA", season: "W2026_2027", name: "D.O.A.", imageUrl: "/doa.png" },
             { brandname: "GNU", season: "W2024_2025" },
             { brandname: "Jones", season: "W2026_2027" },
         ] },
@@ -38,18 +40,18 @@ vi.mock("./db/db", () => ({
     useSeasons: () => ["W2024_2025", "W2025_2026", "W2026_2027"],
 }))
 
-test("switches the displayed boards when selecting another season", () => {
+test("switches the displayed boards when selecting another season", async () => {
     window.location.hash = "#/CAPiTA/W2026_2027"
     render(<App />)
 
     expect(screen.getByText("CURRENT BOARD")).toBeInTheDocument()
-    expect(within(screen.getByRole("link", { name: "CURRENT BOARD" })).getByTitle("Season 26/27")).toHaveTextContent("26/27")
+    await waitFor(() => expect(document.title).toBe("CAPiTA 26/27 · Snowboards Archive"))
     expect(screen.getByRole("link", { name: "26/27" })).toHaveAttribute("aria-current", "page")
     expect(screen.getByRole("link", { name: "26/27" })).toHaveStyle({ textDecoration: "none" })
     fireEvent.click(screen.getByRole("link", { name: "25/26" }))
 
     expect(screen.getByText("PREVIOUS BOARD")).toBeInTheDocument()
-    expect(within(screen.getByRole("link", { name: "PREVIOUS BOARD" })).getByTitle("Season 25/26")).toHaveTextContent("25/26")
+    expect(document.title).toBe("CAPiTA 25/26 · Snowboards Archive")
     expect(screen.queryByText("CURRENT BOARD")).not.toBeInTheDocument()
     expect(screen.getByRole("link", { name: "25/26" })).toHaveAttribute("aria-current", "page")
 
@@ -73,7 +75,6 @@ test("opens specifications and returns focus to the board after closing", async 
     expect(window.location.hash).toBe("#/capita/W2026_2027/current%20board")
     await screen.findByRole("dialog", { name: "CAPiTA CURRENT BOARD" })
 
-    fireEvent.click(screen.getByRole("tab", { name: "Specifications" }))
     expect(screen.getByRole("columnheader", { name: "Effective edge (mm)" })).toBeInTheDocument()
 
     fireEvent.click(screen.getByRole("button", { name: "Close" }))
@@ -81,82 +82,72 @@ test("opens specifications and returns focus to the board after closing", async 
     await waitFor(() => expect(board).toHaveFocus())
 })
 
-test("navigates one document with tabs and follows scrolling", async () => {
+test("selects a size from the sheet and resets a scrolled table", async () => {
     window.location.hash = "#/capita/W2026_2027/current%20board"
     render(<App />)
     const viewport = await screen.findByRole("region", { name: "Snowboard details" })
-    expect(screen.getByRole("heading", { name: "CAPiTA CURRENT BOARD 26/27" })).toBeInTheDocument()
+    expect(screen.getByRole("heading", { name: "CAPiTA CURRENT BOARD" })).toBeInTheDocument()
+    expect(within(viewport).getByText("2026–2027")).toBeInTheDocument()
+    expect(screen.queryByRole("tab")).not.toBeInTheDocument()
     expect(viewport).toHaveStyle({ flex: "1 1" })
-    const sections = ["Snowboard", "Specifications"].map(name =>
-        within(viewport).getByRole("region", { name }))
-    vi.spyOn(viewport, "getBoundingClientRect").mockImplementation(() => ({ top: 0 }) as DOMRect)
-    sections.forEach((section, index) => {
-        vi.spyOn(section, "getBoundingClientRect").mockImplementation(() =>
-            ({ top: index * 500 - viewport.scrollTop }) as DOMRect)
-    })
-
-    fireEvent.click(screen.getByRole("tab", { name: "Specifications" }))
-    expect(viewport.scrollTop).toBe(500)
-    expect(screen.getByRole("tab", { name: "Specifications" })).toHaveAttribute("aria-selected", "true")
     expect(within(viewport).getByRole("img")).toBeInTheDocument()
     expect(within(viewport).getByRole("columnheader", { name: "Size" })).toHaveStyle({ position: "sticky" })
     expect(within(viewport).getByRole("rowheader", { name: "150" })).toHaveStyle({ position: "sticky" })
     const wideRow = within(viewport).getByRole("rowheader", { name: "153W" }).closest("tr")!
     fireEvent.click(within(wideRow).getAllByRole("cell")[0])
-    expect(within(wideRow).getAllByRole("cell")[0]).toHaveStyle({ backgroundColor: "#f2f2f2" })
+    expect(within(wideRow).getAllByRole("cell")[0]).toHaveStyle({ backgroundColor: "#4b4562" })
     expect(within(viewport).getByRole("img")).toHaveAttribute("src", "/board-153W.png")
     expect(within(viewport).getByRole("button", { name: "153W" })).toHaveAttribute("aria-pressed", "true")
     fireEvent.click(within(viewport).getByRole("button", { name: "150" }))
     expect(within(viewport).queryByRole("checkbox")).not.toBeInTheDocument()
     const regularRow = within(viewport).getByRole("rowheader", { name: "150" }).closest("tr")!
-    expect(within(regularRow).getAllByRole("cell")[0]).toHaveStyle({ backgroundColor: "#f2f2f2" })
-    expect(within(wideRow).getAllByRole("cell")[0]).not.toHaveStyle({ backgroundColor: "#f2f2f2" })
+    expect(within(regularRow).getAllByRole("cell")[0]).toHaveStyle({ backgroundColor: "#4b4562" })
+    expect(within(wideRow).getAllByRole("cell")[0]).not.toHaveStyle({ backgroundColor: "#4b4562" })
 
-    expect(screen.queryByRole("tab", { name: "Technologies" })).not.toBeInTheDocument()
     expect(within(viewport).queryByRole("region", { name: "Technologies" })).not.toBeInTheDocument()
-    // A short final section can reach the bottom before its heading reaches the top.
-    Object.defineProperties(viewport, {
-        clientHeight: { configurable: true, value: 400 },
-        scrollHeight: { configurable: true, value: 700 },
-    })
-    viewport.scrollTop = 300
-    fireEvent.scroll(viewport)
-    expect(screen.getByRole("tab", { name: "Specifications" })).toHaveAttribute("aria-selected", "true")
     const tableScroll = within(viewport).getByRole("region", { name: "Specifications table" })
     tableScroll.scrollLeft = 200
     viewport.scrollTop = 0
     fireEvent.scroll(viewport)
     expect(tableScroll.scrollLeft).toBe(0)
-    expect(screen.getByRole("tab", { name: "Snowboard" })).toHaveAttribute("aria-selected", "true")
 })
 
-test("marks recent catalogs with their latest season on the brands page", async () => {
+test("lists the newest catalogs first and marks the section rather than each season", async () => {
     window.location.hash = "#/"
     render(<App />)
 
-    const capita = await screen.findByRole("link", { name: "CAPiTA" })
-    expect(capita).toHaveAttribute("href", "#/capita/W2026_2027")
-    expect(within(capita.parentElement!.parentElement!).getByText("NEW")).toHaveAttribute("title", "26/27 season available")
-
-    const gnu = screen.getByRole("link", { name: "GNU" })
-    const jones = screen.getByRole("link", { name: "Jones" })
-    expect(within(gnu.parentElement!.parentElement!).queryByText("NEW")).not.toBeInTheDocument()
-    expect(jones).toHaveAttribute("href", "#/jones/W2026_2027")
-    expect(within(jones.parentElement!.parentElement!).getByText("NEW")).toHaveAttribute("title", "26/27 season available")
+    const catalogs = await screen.findByRole("region", { name: /Last Updates/ })
+    expect(document.title).toBe("Snowboards Archive")
+    expect(within(catalogs).getByRole("heading", { name: /Last Updates/ })).toBeInTheDocument()
+    expect(within(catalogs).getByTitle("New catalogs")).toHaveTextContent("NEW")
+    expect(within(catalogs).getAllByRole("link").map(link => link.getAttribute("href"))).toEqual([
+        "#/capita/W2026_2027",
+        "#/jones/W2026_2027",
+        "#/gnu/W2024_2025",
+    ])
+    expect(within(catalogs).queryByTitle("26/27 season available")).not.toBeInTheDocument()
+    const shortcuts = catalogs.querySelector(".catalog-shortcuts-list") as HTMLElement
+    shortcuts.scrollLeft = 80
+    fireEvent.scroll(window)
+    expect(shortcuts.scrollLeft).toBe(0)
+    expect(screen.getByRole("link", { name: "CAPiTA" })).toHaveAttribute("href", "#/capita/W2026_2027")
+    const spotlight = screen.getByRole("link", { name: "View CAPiTA lineup" })
+    expect([...spotlight.querySelectorAll("img")].map(image => image.getAttribute("src"))).toEqual([
+        "/aeronaut-ltd.png",
+        "/indoor-survival.png",
+        "/doa.png",
+    ])
 })
 
-test("opens the mobile home page when media queries only support addListener", async () => {
+test("subscribes to legacy media query listeners for the board sheet", async () => {
     const query = { matches: true, addListener: vi.fn(), removeListener: vi.fn() }
     vi.stubGlobal("matchMedia", () => query)
     const scrollTo = vi.spyOn(window, "scrollTo").mockImplementation(() => {})
-    window.history.replaceState(null, "", "#/")
+    window.history.replaceState(null, "", "#/capita/W2026_2027/current%20board")
 
     try {
         const { unmount } = render(<App />)
-        const catalogs = await screen.findByRole("region", { name: "Catalogs" })
-        expect(within(catalogs).getByRole("link", { name: /CAPiTA/ })).toHaveAttribute("href", "#/capita/W2026_2027")
-        const jones = within(catalogs).getByRole("link", { name: /Jones/ })
-        expect(within(jones).getByText("NEW")).toHaveAttribute("title", "26/27 season available")
+        await screen.findByRole("dialog", { name: "CAPiTA CURRENT BOARD" })
         expect(query.addListener).toHaveBeenCalledWith(expect.any(Function))
         unmount()
         expect(query.removeListener).toHaveBeenCalledWith(query.addListener.mock.calls[0][0])
@@ -177,7 +168,7 @@ test("mounts the mobile home page in Strict Mode when scrollTo returns a promise
 
     try {
         render(<React.StrictMode><App /></React.StrictMode>)
-        const catalogs = await screen.findByRole("region", { name: "Catalogs" })
+        const catalogs = await screen.findByRole("region", { name: /Last Updates/ })
         expect(within(catalogs).getByRole("link", { name: /CAPiTA/ })).toBeInTheDocument()
         expect(scrollTo).toHaveBeenCalledWith(0, 0)
     } finally {
@@ -207,13 +198,24 @@ test("toggles rider filters off and clears the query filter", () => {
     expect(useSnowboards).toHaveBeenLastCalledWith(expect.anything(), { riders: undefined }, expect.anything())
 })
 
+test("returns to the index from the header title", async () => {
+    window.location.hash = "#/CAPiTA/W2026_2027"
+    render(<App />)
+
+    fireEvent.click(screen.getByRole("link", { name: "Snowboards Archive" }))
+    expect(window.location.hash).toBe("#/")
+    await waitFor(() => expect(screen.getByRole("heading", { name: "Snowboards Archive" })).toBeInTheDocument())
+    expect(document.title).toBe("Snowboards Archive")
+})
+
 test("returns to the brands page using the back button", async () => {
     window.location.hash = "#/CAPiTA/W2026_2027"
     render(<App />)
 
-    fireEvent.click(screen.getByRole("button", { name: "Back to brands" }))
+    fireEvent.click(screen.getByRole("link", { name: "Index A–Z" }))
     expect(window.location.hash).toBe("#/")
-    await waitFor(() => expect(screen.getByRole("link", { name: "Snowboards" })).toBeInTheDocument())
+    await waitFor(() => expect(screen.getByRole("heading", { name: "Snowboards Archive" })).toBeInTheDocument())
+    expect(document.title).toBe("Snowboards Archive")
 })
 
 
