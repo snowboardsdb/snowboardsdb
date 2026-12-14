@@ -75,7 +75,10 @@ export function useSnowboards(
         return true
     }
 
-    const list = useLiveQuery(() => db.snowboards.where(query).and(f).sortBy("name"), deps)
+    const list = useLiveQuery(() => {
+        if (!query.brandname) return []
+        return db.snowboards.where(query).and(f).sortBy("name")
+    }, deps)
 
     useEffect(() => {
         if (list) {

@@ -145,6 +145,11 @@ function brandPath(name: string, season: Season) {
     return `/${encodeURIComponent(name.toLowerCase())}/${season}`
 }
 
+function ArchiveWordmark({ heading = false }: { heading?: boolean }) {
+    const title = <Link className="catalog-bar-title" to="/">Snowboards Archive</Link>
+    return heading ? <h1 className="catalog-bar-heading">{title}</h1> : title
+}
+
 function Brands() {
     const [brands, setBrands] = useState<BrandType[]>([])
     const brandnames = useLiveQuery(() => dexsnowboards.brands.toArray())
@@ -251,7 +256,7 @@ function BrandIndex({ groups, brandSeasons }: {
         <main className="catalog catalog-home">
             <header className="catalog-bar">
                 <div className="catalog-page">
-                    <h1 className="catalog-bar-title"><Link to="/">Snowboards Archive</Link></h1>
+                    <ArchiveWordmark heading />
                     <button type="button" aria-controls="brand-index-title" onClick={() => jumpToHeading("brand-index-title")}>
                         Index A–Z
                     </button>
@@ -368,7 +373,7 @@ function TrapezoidBadge({ background, color = "white", title, children, style }:
 function Brand() {
     const { brand: brandParam, season } = useParams()
     const brands = useLiveQuery(() => dexsnowboards.brands.toArray())
-    const brand = brands?.find(item => item.name.toLowerCase() === brandParam?.toLowerCase())?.name || brandParam
+    const brand = brands?.find(item => item.name.toLowerCase() === brandParam?.toLowerCase())?.name
     const navigate = useNavigate()
 
     const query = useMemo(() => ({ brandname: brand, season }), [brand, season])
@@ -397,7 +402,7 @@ function Brand() {
         <Main className="catalog board-list" responsive={false}>
             <header className="catalog-bar">
                 <div className="catalog-page">
-                    <Link className="catalog-bar-title" to="/">Snowboards Archive</Link>
+                    <ArchiveWordmark />
                     <Link className="catalog-back" to="/">
                         <FormPrevious size="18px" aria-hidden="true" />
                         Index A–Z
@@ -405,14 +410,14 @@ function Brand() {
                 </div>
             </header>
             <div className="catalog-page">
-                <h1 className="catalog-title">{brand}</h1>
+                {brand && <h1 className="catalog-title">{brand}</h1>}
                 <Box
                     className="catalog-controls-viewport"
                     role="region"
                     aria-label="Seasons and riders"
                 >
                     <Box className="catalog-controls" direction="column" responsive={false} flex={false}>
-                        {Boolean(seasons?.length) && (
+                        {brand && Boolean(seasons?.length) && (
                             <Box className="catalog-filter-row" direction="row" flex={false} responsive={false} role="group" aria-label="Seasons">
                                 {seasons?.map(val => {
                                     const selected = val === season

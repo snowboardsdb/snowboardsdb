@@ -54,30 +54,13 @@
     min-height: 48px;
 }
 
-.catalog-bar-title {
+.catalog-bar-heading {
     margin: 0;
-    color: inherit;
-    font-size: 20px;
-    font-weight: 680;
-    line-height: 1.15;
+    font: 680 20px/1.15 var(--mobile-font);
     letter-spacing: -0.03em;
-    text-decoration: none;
 }
 
-.catalog-bar .catalog-bar-title a,
-.catalog-bar a.catalog-bar-title {
-    display: inline;
-    min-height: 0;
-    color: inherit;
-    font: inherit;
-    font-size: 20px;
-    font-weight: 680;
-    line-height: 1.15;
-    letter-spacing: inherit;
-    text-decoration: none;
-}
-
-.catalog-bar :is(button, a) {
+.catalog-bar :is(button, a):not(.catalog-bar-title) {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -89,6 +72,21 @@
     color: var(--catalog-link);
     font: 500 13px/1.2 var(--mobile-font);
     text-decoration: none;
+    cursor: pointer;
+}
+
+.catalog-bar a.catalog-bar-title {
+    display: inline;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: 680 20px/1.15 var(--mobile-font);
+    letter-spacing: -0.03em;
+    text-decoration: none;
+    text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
     cursor: pointer;
 }
 
