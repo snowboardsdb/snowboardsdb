@@ -1,119 +1,44 @@
+:root {
+    --mobile-font: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --mobile-accent: #e6e0fb;
+    --mobile-accent-text: #2c2443;
+    --mobile-image-background: radial-gradient(ellipse at 50% 40%, #fff 12%, #e7e9ed 90%);
+}
+
 .snowboard-modal[role="dialog"] {
-    --modal-inset: 24px;
-    border-radius: 16px;
-    height: min(900px, 90dvh);
-}
-
-.snowboard-modal .snowboard-modal-sizes {
-    width: calc(100% + 2 * var(--modal-inset));
-    max-width: none;
-    margin-inline: calc(-1 * var(--modal-inset));
-}
-
-.snowboard-modal .snowboard-modal-sizes-content {
-    padding-inline: var(--modal-inset);
-}
-
-.snowboard-modal .snowboard-modal-hero {
-    position: relative;
-    height: 640px;
-    max-height: 60vh;
-    min-height: 0;
+    --modal-inset: 28px;
+    --sheet-background: #fff;
+    --sheet-text: #18191b;
+    --sheet-secondary-text: #555a62;
+    --table-header-background: #f3f4f6;
+    --table-row-background: #fff;
+    --table-hover-background: #eef0f3;
+    --table-selected-background: #e6e0fb;
+    --table-divider: #e4e6ea;
+    --size-background: #eceef1;
+    --size-hover-background: #e2e4e8;
+    width: min(920px, calc(100vw - 64px));
+    max-width: calc(100vw - 64px);
+    height: min(880px, calc(100dvh - 48px));
+    max-height: calc(100dvh - 48px);
     overflow: hidden;
-}
-
-.snowboard-modal .snowboard-modal-image {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    min-height: 0;
-}
-
-.snowboard-modal-document {
-    min-height: 0;
-    scrollbar-width: thin;
-    scrollbar-color: #00000030 transparent;
-}
-
-@supports selector(::-webkit-scrollbar) {
-    .snowboard-modal-document {
-        scrollbar-width: auto;
-        scrollbar-color: auto;
-    }
-
-    .snowboard-modal-document::-webkit-scrollbar {
-        width: 6px;
-    }
-
-    .snowboard-modal-document::-webkit-scrollbar-track {
-        background: transparent;
-        border: none;
-    }
-
-    .snowboard-modal-document::-webkit-scrollbar-thumb {
-        background: #00000030;
-        border-radius: 999px;
-    }
-
-    .snowboard-modal-document::-webkit-scrollbar-thumb:hover {
-        background: #00000050;
-    }
-
-    .snowboard-modal-document::-webkit-scrollbar-button {
-        display: none;
-    }
-}
-
-.snowboard-specs th,
-.snowboard-specs td {
-    white-space: nowrap;
-}
-
-.snowboard-specs tr > :first-child {
-    background: white;
-    z-index: 2;
-}
-
-.snowboard-modal:not(.snowboard-modal--mobile) .snowboard-specs tbody tr:has([data-selected="true"]):not(:hover) > :first-child {
-    background: #f2f2f2;
-}
-
-.snowboard-modal:not(.snowboard-modal--mobile) .snowboard-specs tbody tr:hover > :is(th, td) {
-    background: #ededed;
-}
-
-.snowboard-modal--mobile[role="dialog"] {
-    --modal-inset: 20px;
-    --sheet-background: #292b30;
-    --sheet-secondary-text: #c4c5ca;
-    --table-header-background: #3c3e44;
-    --table-row-background: #33353b;
-    --table-selected-background: #4b4562;
-    --table-divider: #ffffff1a;
-    --sheet-top-gap: max(12px, env(safe-area-inset-top));
-    height: calc(100dvh - var(--sheet-top-gap));
-    max-height: calc(100dvh - var(--sheet-top-gap));
-    overflow: hidden;
-    border-radius: 28px 28px 0 0;
+    border-radius: 28px;
     background: var(--sheet-background);
-    color: #f8f8fa;
-    font: 17px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: var(--sheet-text);
+    color-scheme: light;
+    font: 16px/1.45 var(--mobile-font);
 }
 
-.snowboard-modal--mobile .snowboard-modal-details {
+.snowboard-modal .snowboard-modal-details {
+    position: relative;
     padding: 0;
 }
 
-.snowboard-modal--mobile .snowboard-modal-header {
+.snowboard-modal .snowboard-modal-close {
     position: absolute;
-    z-index: 3;
-    top: 14px;
-    left: max(14px, env(safe-area-inset-left));
-    padding: 0;
-}
-
-.snowboard-modal--mobile .snowboard-modal-close {
+    z-index: 4;
+    top: 16px;
+    left: 16px;
     display: grid;
     place-items: center;
     width: 44px;
@@ -127,36 +52,64 @@
     color: #fff;
 }
 
-.snowboard-modal--mobile .snowboard-modal-close svg {
+.snowboard-modal .snowboard-modal-close svg {
     fill: currentColor;
     stroke: currentColor;
 }
 
-.snowboard-modal--mobile .snowboard-modal-document {
-    padding: 0 0 max(32px, env(safe-area-inset-bottom));
+.snowboard-modal .snowboard-modal-document {
+    padding: 0 0 32px;
     overflow-x: hidden;
     overscroll-behavior-y: contain;
-    scrollbar-width: none;
-    scroll-padding-block: 66px 16px;
+    scrollbar-width: thin;
+    scrollbar-color: #00000030 transparent;
 }
 
-.snowboard-modal--mobile .snowboard-modal-document::-webkit-scrollbar {
-    display: none;
+@supports selector(::-webkit-scrollbar) {
+    .snowboard-modal .snowboard-modal-document {
+        scrollbar-width: auto;
+        scrollbar-color: auto;
+    }
+
+    .snowboard-modal .snowboard-modal-document::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    .snowboard-modal .snowboard-modal-document::-webkit-scrollbar-track {
+        background: transparent;
+        border: none;
+    }
+
+    .snowboard-modal .snowboard-modal-document::-webkit-scrollbar-thumb {
+        background: #00000030;
+        border-radius: 999px;
+    }
+
+    .snowboard-modal .snowboard-modal-document::-webkit-scrollbar-thumb:hover {
+        background: #00000050;
+    }
+
+    .snowboard-modal .snowboard-modal-document::-webkit-scrollbar-button {
+        display: none;
+    }
 }
 
-.snowboard-modal--mobile .snowboard-modal-overview {
+.snowboard-modal .snowboard-modal-overview {
     padding-bottom: 0;
 }
 
-.snowboard-modal--mobile .snowboard-modal-hero {
+.snowboard-modal .snowboard-modal-hero {
+    position: relative;
     isolation: isolate;
-    height: clamp(220px, 44dvh, 460px);
+    height: clamp(280px, 36vh, 420px);
     max-height: none;
-    background: radial-gradient(ellipse at 50% 40%, #fff 12%, #e7e9ed 90%);
+    min-height: 0;
+    overflow: hidden;
+    background: var(--mobile-image-background);
     color: #44464c;
 }
 
-.snowboard-modal--mobile .snowboard-modal-hero::after {
+.snowboard-modal .snowboard-modal-hero::after {
     content: "";
     position: absolute;
     inset: auto 0 0;
@@ -173,110 +126,136 @@
     pointer-events: none;
 }
 
-.snowboard-modal--mobile .snowboard-modal-image {
+.snowboard-modal .snowboard-modal-image {
+    position: absolute;
+    inset: 0;
     box-sizing: border-box;
-    padding: 16px 24px 48px;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    padding: 20px 32px 56px;
     mix-blend-mode: multiply;
 }
 
-.snowboard-modal--mobile .snowboard-modal-identity,
-.snowboard-modal--mobile .snowboard-modal-section {
+.snowboard-modal .snowboard-modal-identity,
+.snowboard-modal .snowboard-modal-section {
     min-width: 0;
     padding-inline: var(--modal-inset);
+    color: var(--sheet-text);
 }
 
-.snowboard-modal--mobile .snowboard-modal-title {
+.snowboard-modal .snowboard-modal-title {
     margin: 0;
-    font-size: clamp(30px, 8.5vw, 46px);
+    max-width: none;
+    color: inherit;
+    font-size: 40px;
     font-weight: 750;
     line-height: 1.08;
     letter-spacing: -0.035em;
     overflow-wrap: anywhere;
-    max-width: none;
 }
 
-.snowboard-modal--mobile .snowboard-modal-season {
+.snowboard-modal .snowboard-modal-season {
     margin-block: 16px 0;
 }
 
-.snowboard-modal--mobile .snowboard-modal-season dt,
-.snowboard-modal--mobile .snowboard-modal-size-label {
+.snowboard-modal .snowboard-modal-season dt,
+.snowboard-modal .snowboard-modal-size-label {
     color: var(--sheet-secondary-text);
     font-size: 14px;
     font-weight: 500;
 }
 
-.snowboard-modal--mobile .snowboard-modal-season dd {
+.snowboard-modal .snowboard-modal-season dd {
     margin: 2px 0 0;
     font-variant-numeric: tabular-nums;
 }
 
-.snowboard-modal--mobile .snowboard-modal-size-picker {
+.snowboard-modal .snowboard-modal-size-picker {
     margin-top: 16px;
 }
 
-.snowboard-modal--mobile .snowboard-modal-sizes {
+.snowboard-modal .snowboard-modal-sizes {
+    width: calc(100% + 2 * var(--modal-inset));
+    max-width: none;
     margin-top: 4px;
+    margin-inline: calc(-1 * var(--modal-inset));
 }
 
-.snowboard-modal--mobile .snowboard-modal-sizes-content {
+.snowboard-modal .snowboard-modal-sizes-content {
     justify-content: flex-start;
     gap: 6px;
+    padding-inline: var(--modal-inset);
 }
 
-.snowboard-modal--mobile .snowboard-modal-sizes button {
+.snowboard-modal .snowboard-modal-sizes button {
     border-radius: 999px;
     -webkit-tap-highlight-color: transparent;
 }
 
-.snowboard-modal--mobile .snowboard-modal-sizes button:active {
+.snowboard-modal .snowboard-modal-sizes button:hover .snowboard-modal-size {
+    background: var(--size-hover-background);
+}
+
+.snowboard-modal .snowboard-modal-sizes button:active {
     opacity: 0.75;
 }
 
-.snowboard-modal--mobile .snowboard-modal-size {
+.snowboard-modal .snowboard-modal-size {
     min-width: 44px;
     min-height: 44px;
     padding: 0 12px;
     align-items: center;
     justify-content: center;
-    background: #3d3f46;
+    background: var(--size-background);
     color: inherit;
     font-variant-numeric: tabular-nums;
 }
 
-.snowboard-modal--mobile [aria-pressed="true"] .snowboard-modal-size {
-    background: #e6e0fb;
-    color: #2c2443;
+.snowboard-modal [aria-pressed="true"] .snowboard-modal-size,
+.snowboard-modal [aria-pressed="true"]:hover .snowboard-modal-size {
+    background: var(--mobile-accent);
+    color: var(--mobile-accent-text);
 }
 
-.snowboard-modal--mobile :is(.snowboard-modal-close, .snowboard-modal-table, .snowboard-modal-sizes, .snowboard-modal-sizes button):focus-visible {
+.snowboard-modal :is(.snowboard-modal-close, .snowboard-modal-table, .snowboard-modal-sizes, .snowboard-modal-sizes button):focus-visible {
     outline: 2px solid #c4afff;
     outline-offset: 2px;
 }
 
-.snowboard-modal--mobile .snowboard-modal-section {
+.snowboard-modal .snowboard-modal-section {
     margin-top: 28px;
     padding-bottom: 0;
 }
 
-.snowboard-modal--mobile .snowboard-modal-section-title {
+.snowboard-modal .snowboard-modal-section-title {
     margin: 0 0 12px;
+    color: inherit;
     font-size: 23px;
     line-height: 1.2;
     letter-spacing: -0.02em;
 }
 
-.snowboard-modal--mobile .snowboard-modal-table {
+.snowboard-modal .snowboard-modal-table {
     border: 1px solid var(--table-divider);
     border-radius: 14px;
     overscroll-behavior-x: contain;
 }
 
-.snowboard-modal--mobile .snowboard-specs {
+.snowboard-specs th,
+.snowboard-specs td {
+    white-space: nowrap;
+}
+
+.snowboard-specs tr > :first-child {
+    z-index: 2;
+}
+
+.snowboard-modal .snowboard-specs {
     font-variant-numeric: tabular-nums;
 }
 
-.snowboard-modal--mobile .snowboard-specs :is(th, td) {
+.snowboard-modal .snowboard-specs :is(th, td) {
     padding: 12px;
     color: inherit;
     font-size: 14px;
@@ -284,29 +263,111 @@
     border-bottom: 1px solid var(--table-divider);
 }
 
-.snowboard-modal--mobile .snowboard-specs [data-selected] {
+.snowboard-modal .snowboard-specs [data-selected] {
     font-size: inherit;
     line-height: inherit;
 }
 
-.snowboard-modal--mobile .snowboard-specs thead th {
+.snowboard-modal .snowboard-specs thead th {
     background: var(--table-header-background);
 }
 
-.snowboard-modal--mobile .snowboard-specs tbody tr > :is(th, td) {
+.snowboard-modal .snowboard-specs tbody tr > :is(th, td) {
     background: var(--table-row-background);
 }
 
-.snowboard-modal--mobile .snowboard-specs tbody tr:has([data-selected="true"]) > :is(th, td) {
+.snowboard-modal .snowboard-specs tbody tr:hover > :is(th, td) {
+    background: var(--table-hover-background);
+}
+
+.snowboard-modal .snowboard-specs tbody tr:has([data-selected="true"]) > :is(th, td) {
     background: var(--table-selected-background);
 }
 
-.snowboard-modal--mobile .snowboard-specs tbody tr:last-child > :is(th, td) {
+.snowboard-modal .snowboard-specs tbody tr:last-child > :is(th, td) {
     border-bottom: 0;
 }
 
-@media (min-width: 1024px) {
-    .snowboard-modal[role="dialog"] {
-        max-width: 50vw;
-    }
+.snowboard-modal--mobile[role="dialog"] {
+    --modal-inset: 20px;
+    --sheet-top-gap: max(12px, env(safe-area-inset-top));
+    --sheet-background: #292b30;
+    --sheet-text: #f8f8fa;
+    --sheet-secondary-text: #c4c5ca;
+    --table-header-background: #3c3e44;
+    --table-row-background: #33353b;
+    --table-hover-background: #3c3e44;
+    --table-selected-background: #4b4562;
+    --table-divider: #ffffff1a;
+    --size-background: #3d3f46;
+    --size-hover-background: #4a4c54;
+    color: var(--sheet-text);
+    color-scheme: dark;
+    width: 100%;
+    max-width: 100%;
+    height: calc(100dvh - var(--sheet-top-gap));
+    max-height: calc(100dvh - var(--sheet-top-gap));
+    border-radius: 28px 28px 0 0;
+    font-size: 17px;
+}
+
+.snowboard-modal--mobile .snowboard-modal-close {
+    top: 14px;
+    right: auto;
+    left: max(14px, env(safe-area-inset-left));
+}
+
+.snowboard-modal--mobile .snowboard-modal-document {
+    padding-bottom: max(32px, env(safe-area-inset-bottom));
+    scrollbar-width: none;
+    scroll-padding-block: 66px 16px;
+}
+
+.snowboard-modal--mobile .snowboard-modal-document::-webkit-scrollbar {
+    display: none;
+}
+
+.snowboard-modal--mobile .snowboard-modal-hero {
+    height: clamp(220px, 44dvh, 460px);
+}
+
+.snowboard-modal--mobile .snowboard-modal-image {
+    padding: 16px 24px 48px;
+}
+
+.snowboard-modal--mobile .snowboard-modal-title {
+    font-size: clamp(30px, 8.5vw, 46px);
+}
+
+.snowboard-modal:not(.snowboard-modal--mobile) .snowboard-modal-hero {
+    height: clamp(460px, 54vh, 600px);
+}
+
+.snowboard-modal:not(.snowboard-modal--mobile) .snowboard-modal-hero::after {
+    height: 88px;
+}
+
+.snowboard-modal:not(.snowboard-modal--mobile) .snowboard-modal-image {
+    padding: 8px 16px 24px;
+}
+
+.snowboard-modal:not(.snowboard-modal--mobile) .snowboard-modal-title {
+    font-size: 32px;
+}
+
+.snowboard-modal:not(.snowboard-modal--mobile) .snowboard-modal-section-title {
+    font-size: 20px;
+}
+
+.snowboard-modal:not(.snowboard-modal--mobile) .snowboard-modal-section {
+    margin-top: 20px;
+}
+
+.snowboard-modal:not(.snowboard-modal--mobile) .snowboard-modal-season {
+    margin-block: 10px 0;
+}
+
+.snowboard-modal:not(.snowboard-modal--mobile) .snowboard-modal-size {
+    min-width: 36px;
+    min-height: 36px;
 }

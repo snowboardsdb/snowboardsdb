@@ -46,6 +46,7 @@ export function SizeList({ sizes, name, onSelectSize }: { sizes: string[], name:
                     <Button key={`${index}-${size}`} plain disabled={!onSelectSize}
                         aria-label={`Open ${name}, size ${size}`} onClick={() => onSelectSize?.(size)}>
                         <Box
+                            className="snowboard-size-pill"
                             flex={false}
                             responsive={false}
                             pad={{ horizontal: "xsmall" }}

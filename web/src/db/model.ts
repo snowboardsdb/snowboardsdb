@@ -52,6 +52,8 @@ export type Spec = {
     flex?: number,
     weightMin?: number,
     weightMax?: number,
+    weightMaxOpenEnded?: boolean,
+    boardWeight?: number,
     bootSize?: string,
 }
 
