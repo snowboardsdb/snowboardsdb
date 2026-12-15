@@ -63,37 +63,11 @@
     padding: 0 0 32px;
     overflow-x: hidden;
     overscroll-behavior-y: contain;
-    scrollbar-width: thin;
-    scrollbar-color: #00000030 transparent;
+    scrollbar-width: none;
 }
 
-@supports selector(::-webkit-scrollbar) {
-    .snowboard-modal .snowboard-modal-document {
-        scrollbar-width: auto;
-        scrollbar-color: auto;
-    }
-
-    .snowboard-modal .snowboard-modal-document::-webkit-scrollbar {
-        width: 6px;
-    }
-
-    .snowboard-modal .snowboard-modal-document::-webkit-scrollbar-track {
-        background: transparent;
-        border: none;
-    }
-
-    .snowboard-modal .snowboard-modal-document::-webkit-scrollbar-thumb {
-        background: #00000030;
-        border-radius: 999px;
-    }
-
-    .snowboard-modal .snowboard-modal-document::-webkit-scrollbar-thumb:hover {
-        background: #00000050;
-    }
-
-    .snowboard-modal .snowboard-modal-document::-webkit-scrollbar-button {
-        display: none;
-    }
+.snowboard-modal .snowboard-modal-document::-webkit-scrollbar {
+    display: none;
 }
 
 .snowboard-modal .snowboard-modal-overview {
@@ -321,12 +295,7 @@
 
 .snowboard-modal--mobile .snowboard-modal-document {
     padding-bottom: max(32px, env(safe-area-inset-bottom));
-    scrollbar-width: none;
     scroll-padding-block: 66px 16px;
-}
-
-.snowboard-modal--mobile .snowboard-modal-document::-webkit-scrollbar {
-    display: none;
 }
 
 .snowboard-modal--mobile .snowboard-modal-hero {
