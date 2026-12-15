@@ -23,13 +23,13 @@ vi.mock("./db/db", () => ({
     useBrands: () => [{ name: "CAPiTA" }, { name: "GNU" }, { name: "Jones" }],
     useCatalogs: () => [
         {
-            brandname: "CAPiTA", slug: "capita", latest: "W2026_2027", added: "2026-10-08",
+            brandname: "CAPiTA", slug: "capita", latest: "W2026_2027", updated: "2026-10-08",
             seasons: ["W2024_2025", "W2025_2026", "W2026_2027"], count: 3,
             sample: { brandname: "CAPiTA", season: "W2026_2027", name: "THE MATRIARCH", slug: "the-matriarch", imageUrl: "/the-matriarch.png" },
             updates: [
-                { season: "W2026_2027", added: "2026-10-08", sample: { brandname: "CAPiTA", season: "W2026_2027", name: "THE MATRIARCH", slug: "the-matriarch", imageUrl: "/the-matriarch.png" } },
-                { season: "W2025_2026", added: "2026-10-09", sample: { brandname: "CAPiTA", season: "W2025_2026", name: "DARK HORSE", slug: "dark-horse", imageUrl: "/dark-horse.png" } },
-                { season: "W2024_2025", added: "2026-10-09", sample: { brandname: "CAPiTA", season: "W2024_2025", name: "AERONAUT", slug: "aeronaut", imageUrl: "/aeronaut.png" } },
+                { season: "W2026_2027", updated: "2026-10-08", sample: { brandname: "CAPiTA", season: "W2026_2027", name: "THE MATRIARCH", slug: "the-matriarch", imageUrl: "/the-matriarch.png" } },
+                { season: "W2025_2026", updated: "2026-10-09", sample: { brandname: "CAPiTA", season: "W2025_2026", name: "DARK HORSE", slug: "dark-horse", imageUrl: "/dark-horse.png" } },
+                { season: "W2024_2025", updated: "2026-10-09", sample: { brandname: "CAPiTA", season: "W2024_2025", name: "AERONAUT", slug: "aeronaut", imageUrl: "/aeronaut.png" } },
             ],
             spotlight: [
                 { brandname: "CAPiTA", season: "W2026_2027", name: "THE MATRIARCH", slug: "the-matriarch", imageUrl: "/the-matriarch.png" },
@@ -38,17 +38,17 @@ vi.mock("./db/db", () => ({
             ],
         },
         {
-            brandname: "Jones", slug: "jones", latest: "W2026_2027", added: "2026-12-01", seasons: ["W2026_2027"], count: 1,
+            brandname: "Jones", slug: "jones", latest: "W2026_2027", updated: "2026-12-01", seasons: ["W2026_2027"], count: 1,
             sample: { brandname: "Jones", season: "W2026_2027", name: "", slug: "jones-sample" },
             updates: [
-                { season: "W2026_2027", added: "2026-12-01", sample: { brandname: "Jones", season: "W2026_2027", name: "", slug: "jones-sample" } },
+                { season: "W2026_2027", updated: "2026-12-01", sample: { brandname: "Jones", season: "W2026_2027", name: "", slug: "jones-sample" } },
             ],
         },
         {
-            brandname: "GNU", slug: "gnu", latest: "W2024_2025", added: "2026-10-06", seasons: ["W2024_2025"], count: 1,
+            brandname: "GNU", slug: "gnu", latest: "W2024_2025", updated: "2026-10-06", seasons: ["W2024_2025"], count: 1,
             sample: { brandname: "GNU", season: "W2024_2025", name: "", slug: "gnu-sample" },
             updates: [
-                { season: "W2024_2025", added: "2026-10-06", sample: { brandname: "GNU", season: "W2024_2025", name: "", slug: "gnu-sample" } },
+                { season: "W2024_2025", updated: "2026-10-06", sample: { brandname: "GNU", season: "W2024_2025", name: "", slug: "gnu-sample" } },
             ],
         },
     ],
@@ -142,7 +142,7 @@ test("selects a size from the sheet and resets a scrolled table", async () => {
     expect(tableScroll.scrollLeft).toBe(0)
 })
 
-test("lists catalogs by the date they were added, newest first", async () => {
+test("lists catalogs by the date they were updated, newest first", async () => {
     window.location.hash = "#/"
     render(<App />)
 

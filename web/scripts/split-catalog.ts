@@ -35,36 +35,44 @@ function cardOf(board: Snowboard) {
     return { ...card, slug: slug(board.name) }
 }
 
-export async function splitCatalog(sourceDir: string, outDir: string) {
-    const added = JSON.parse(await readFile(path.join(sourceDir, "added.json"), "utf8")) as Record<string, Record<string, string>>
-    const addedOn = (brandSlug: string, season: string) => {
-        const date = added[brandSlug]?.[season]
-        if (!date) throw new Error(`Missing added date for ${brandSlug} ${season}`)
-        return date
+// A season file is { updated, boards }. `updated` (YYYY-MM-DD) is the last change to that catalog; Last Updates sorts on it.
+function readSeasonFile(file: string, raw: unknown): { updated: string, boards: Snowboard[] } {
+    const record = raw && typeof raw === "object" && !Array.isArray(raw) ? raw as { updated?: unknown, boards?: unknown } : undefined
+    const updated = record?.updated
+    if (typeof updated !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(updated) || !Array.isArray(record?.boards)) {
+        throw new Error(`${file} must be { "updated": "YYYY-MM-DD", "boards": [...] }. Set updated when this season catalog changes so Last Updates can sort it.`)
     }
+    return { updated, boards: record.boards as Snowboard[] }
+}
+
+export async function splitCatalog(sourceDir: string, outDir: string) {
     const files = (await readdir(sourceDir))
-        .filter(name => name.endsWith(".json") && name !== "brands.json" && name !== "added.json")
+        .filter(name => name.endsWith(".json") && name !== "brands.json")
         .sort()
 
     const groups = new Map<string, {
         brandname: string
         seasons: Snowboard["season"][]
-        bySeason: Map<string, Snowboard[]>
+        bySeason: Map<string, { updated: string, boards: Snowboard[] }>
     }>()
 
     for (const file of files) {
-        const boards = JSON.parse(await readFile(path.join(sourceDir, file), "utf8")) as Snowboard[]
-        for (const board of boards) {
-            let group = groups.get(board.brandname)
-            if (!group) {
-                group = { brandname: board.brandname, seasons: [], bySeason: new Map() }
-                groups.set(board.brandname, group)
-            }
-            if (!group.seasons.includes(board.season)) group.seasons.push(board.season)
-            const list = group.bySeason.get(board.season) ?? []
-            list.push(board)
-            group.bySeason.set(board.season, list)
+        const { updated, boards } = readSeasonFile(file, JSON.parse(await readFile(path.join(sourceDir, file), "utf8")))
+        const seasons = new Set(boards.map(board => board.season))
+        if (seasons.size !== 1) throw new Error(`${file} must contain one season`)
+        const season = boards[0]?.season
+        if (!season) throw new Error(`${file} has no boards`)
+        const brandname = boards[0].brandname
+        let group = groups.get(brandname)
+        if (!group) {
+            group = { brandname, seasons: [], bySeason: new Map() }
+            groups.set(brandname, group)
         }
+        if (!group.seasons.includes(season)) group.seasons.push(season)
+        const existing = group.bySeason.get(season)
+        if (existing && existing.updated !== updated) throw new Error(`${file} updated date ${updated} does not match ${existing.updated}`)
+        if (existing) existing.boards.push(...boards)
+        else group.bySeason.set(season, { updated, boards: [...boards] })
     }
 
     await rm(outDir, { recursive: true, force: true, maxRetries: 5, retryDelay: 50 })
@@ -74,32 +82,33 @@ export async function splitCatalog(sourceDir: string, outDir: string) {
     for (const group of [...groups.values()].sort((left, right) => left.brandname.localeCompare(right.brandname))) {
         const latest = [...group.seasons].sort().at(-1)
         if (!latest) continue
-        const latestBoards = group.bySeason.get(latest) ?? []
+        const latestEntry = group.bySeason.get(latest)
+        const latestBoards = latestEntry?.boards ?? []
         const sample = latestBoards[0]
-        if (!sample) continue
+        if (!latestEntry || !sample) continue
         const spotlight = (spotlightNames[group.brandname] ?? []).flatMap(name => {
             const board = latestBoards.find(item => item.name === name)
             return board ? [sampleOf(board)] : []
         })
         const brandSlug = slug(group.brandname)
-        const updates = [...group.bySeason.entries()].map(([season, boards]) => ({
+        const updates = [...group.bySeason.entries()].map(([season, entry]) => ({
             season,
-            added: addedOn(brandSlug, season),
-            sample: sampleOf(boards[0]),
+            updated: entry.updated,
+            sample: sampleOf(entry.boards[0]),
         }))
         catalogs.push({
             brandname: group.brandname,
             slug: brandSlug,
             latest,
             seasons: group.seasons,
-            added: addedOn(brandSlug, latest),
+            updated: latestEntry.updated,
             count: latestBoards.length,
             sample: sampleOf(sample),
             updates,
             ...(spotlight.length ? { spotlight } : {}),
         })
 
-        for (const [season, boards] of group.bySeason) {
+        for (const [season, { boards }] of group.bySeason) {
             const seen = new Set<string>()
             const lineupDir = path.join(outDir, "lineups", brandSlug)
             const boardDir = path.join(outDir, "boards", brandSlug, season)

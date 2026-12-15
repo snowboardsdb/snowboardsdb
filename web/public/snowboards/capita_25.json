@@ -1,4 +1,6 @@
-[
+{
+  "updated": "2026-10-09",
+  "boards": [
   {
     "brandname": "CAPiTA",
     "name": "AERONAUT",
@@ -3633,3 +3635,4 @@
     "imageUrl": "https://storage.yandexcloud.net/snowboardsdb/images/CAPiTA/W2024_2025/R-SERIES/CAPiTA_W2024_2025_R-SERIES.png"
   }
 ]
+}

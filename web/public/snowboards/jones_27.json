@@ -1,4 +1,6 @@
-[
+{
+  "updated": "2026-12-01",
+  "boards": [
   {
     "brandname": "Jones",
     "name": "TwinCraft",
@@ -6423,3 +6425,4 @@
     "sourceUrl": "https://www.hasco.co.jp/jonessnowboards/products_list/solution-junior-splitboard/"
   }
 ]
+}

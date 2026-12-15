@@ -1,4 +1,4 @@
-import { mkdtemp, readFile, rm } from "node:fs/promises"
+import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
@@ -18,6 +18,20 @@ test("slug keeps letters, digits, and single hyphens", () => {
     expect(slug("Mind Expander 2.0")).toBe("mind-expander-2-0")
     expect(slug("lib-tech")).toBe("lib-tech")
     expect(slug("current board")).toBe("current-board")
+})
+
+test("a season file without an updated date is rejected", async () => {
+    const sourceDir = await mkdtemp(path.join(tmpdir(), "snowboards-source-"))
+    const outDir = await mkdtemp(path.join(tmpdir(), "snowboards-catalog-"))
+    try {
+        await writeFile(path.join(sourceDir, "demo.json"), JSON.stringify([
+            { brandname: "Demo", name: "One", season: "W2026_2027", riders: ["MEN"], sizes: [], specs: {} },
+        ]))
+        await expect(splitCatalog(sourceDir, outDir)).rejects.toThrow(/updated/)
+    } finally {
+        await rm(sourceDir, { recursive: true, force: true })
+        await rm(outDir, { recursive: true, force: true })
+    }
 })
 
 test("rider options follow the boards in a season", () => {
@@ -54,16 +68,16 @@ test("splits source files into an index, lineups without specs, and one file per
             sample: { name: "THE MATRIARCH", slug: "the-matriarch" },
         })
         expect(capita?.spotlight?.map(board => board.name)).toEqual(["THE MATRIARCH", "SIDEWINDER", "MIA BROOKES PRO"])
-        expect(jones).toMatchObject({ sample: { name: "TwinCraft" }, added: "2026-12-01" })
-        expect(libTech).toMatchObject({ latest: "W2026_2027", added: "2026-12-14", sample: { name: "Apex Orca II" } })
-        expect(capita?.added).toBe("2026-10-08")
+        expect(jones).toMatchObject({ sample: { name: "TwinCraft" }, updated: "2026-12-01" })
+        expect(libTech).toMatchObject({ latest: "W2026_2027", updated: "2026-12-14", sample: { name: "Apex Orca II" } })
+        expect(capita?.updated).toBe("2026-10-08")
         expect(catalogs.find(catalog => catalog.slug === "gnu")).toMatchObject({
             latest: "W2026_2027",
             count: 25,
-            added: "2026-12-15",
+            updated: "2026-12-15",
             sample: { name: "S Corp", slug: "s-corp" },
         })
-        expect(catalogs.find(catalog => catalog.slug === "roxy")?.added).toBe("2026-10-06")
+        expect(catalogs.find(catalog => catalog.slug === "roxy")?.updated).toBe("2026-10-06")
         expect(lastUpdates(catalogs).map(item => `${item.name} ${item.season}`)).toEqual([
             "Gnu W2026_2027",
             "Lib Tech W2026_2027",

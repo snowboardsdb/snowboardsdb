@@ -1,4 +1,6 @@
-[
+{
+  "updated": "2026-12-15",
+  "boards": [
   {
     "brandname": "Gnu",
     "name": "S Corp",
@@ -2890,3 +2892,4 @@
     "sourceUrl": "https://www.gnu.com/playdate"
   }
 ]
+}

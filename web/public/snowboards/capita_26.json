@@ -1,4 +1,6 @@
-[
+{
+  "updated": "2026-10-09",
+  "boards": [
   {
     "brandname": "CAPiTA",
     "name": "DARK HORSE",
@@ -3564,3 +3566,4 @@
     "sourceUrl": "https://golgoda.com/PDF/25-26%20CAPiTA_compressed.pdf#page=147"
   }
 ]
+}

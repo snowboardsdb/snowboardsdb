@@ -1,4 +1,6 @@
-[
+{
+  "updated": "2026-10-08",
+  "boards": [
   {
     "brandname": "CAPiTA",
     "name": "THE MATRIARCH",
@@ -4709,3 +4711,4 @@
     }
   }
 ]
+}

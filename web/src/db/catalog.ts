@@ -11,7 +11,7 @@ export type CatalogSample = {
 
 export type CatalogUpdate = {
     season: Season
-    added: string
+    updated: string
     sample: CatalogSample
 }
 
@@ -20,7 +20,7 @@ export type CatalogEntry = {
     slug: string
     latest: Season
     seasons: Season[]
-    added: string
+    updated: string
     count: number
     sample: CatalogSample
     spotlight?: CatalogSample[]
@@ -31,10 +31,10 @@ export function lastUpdates<T extends { brandname: string, updates?: CatalogUpda
     return catalogs.flatMap(catalog => (catalog.updates ?? []).map(update => ({
         name: catalog.brandname,
         season: update.season,
-        added: update.added,
+        updated: update.updated,
         sample: update.sample,
     }))).sort((left, right) => {
-        if (left.added !== right.added) return left.added < right.added ? 1 : -1
+        if (left.updated !== right.updated) return left.updated < right.updated ? 1 : -1
         const byName = left.name.localeCompare(right.name)
         if (byName) return byName
         return left.season < right.season ? -1 : left.season > right.season ? 1 : 0
