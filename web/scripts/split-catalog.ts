@@ -5,7 +5,19 @@ import type { Snowboard } from "../src/db/model.ts"
 import { slug } from "../src/db/slug.ts"
 
 const spotlightNames: Record<string, string[]> = {
-    CAPiTA: ["AERONAUT LTD", "INDOOR SURVIVAL", "D.O.A."],
+    CAPiTA: ["THE MATRIARCH", "SIDEWINDER", "MIA BROOKES PRO"],
+}
+
+const riderFeatureNames: Record<string, Record<string, string>> = {
+    "capita/W2024_2025": { MEN: "AERONAUT", WOMEN: "PARADISE", YOUTH: "CHILDREN OF THE GNAR" },
+    "capita/W2025_2026": { MEN: "DARK HORSE", WOMEN: "BIRDS OF A FEATHER", YOUTH: "CHILDREN OF THE GNAR" },
+    "capita/W2026_2027": { WOMEN: "MIA BROOKES PRO", YOUTH: "YOUTH BRIGADE" },
+    "lib-tech/W2022_2023": { MEN: "Jamie Lynn '96", WOMEN: "No. 43", YOUTH: "T.Ripper" },
+    "lib-tech/W2026_2027": { MEN: "Apex Orca II", WOMEN: "Dynamiss", YOUTH: "Off Ramp S" },
+    "gnu/W2022_2023": { MEN: "4x4", WOMEN: "Ladies Choice", YOUTH: "Young Money" },
+    "gnu/W2026_2027": { MEN: "S Corp", WOMEN: "Pepper", YOUTH: "Money S" },
+    "jones/W2022_2023": { MEN: "Tweaker", WOMEN: "Airheart 2.0", YOUTH: "Ultra Prodigy" },
+    "jones/W2026_2027": { MEN: "TwinCraft", WOMEN: "Women's Tweaker 2.0", YOUTH: "Flagship Junior" },
 }
 
 function sampleOf(board: Snowboard) {
@@ -88,11 +100,18 @@ export async function splitCatalog(sourceDir: string, outDir: string) {
             const boardDir = path.join(outDir, "boards", brandSlug, season)
             await mkdir(lineupDir, { recursive: true })
             await mkdir(boardDir, { recursive: true })
-            const cards = boards.map(cardOf).sort((left, right) => left.name.localeCompare(right.name))
+            const [lead, ...rest] = boards.map(cardOf)
+            rest.sort((left, right) => left.name.localeCompare(right.name))
+            const cards = lead ? [lead, ...rest] : rest
+            const features = Object.fromEntries(Object.entries(riderFeatureNames[`${brandSlug}/${season}`] ?? {}).flatMap(([rider, name]) => {
+                const board = cards.find(card => card.name === name)
+                return board ? [[rider, board.slug]] : []
+            }))
             await writeFile(path.join(lineupDir, `${season}.json`), JSON.stringify({
                 brandname: group.brandname,
                 slug: brandSlug,
                 season,
+                ...(Object.keys(features).length ? { features } : {}),
                 boards: cards,
             }))
             for (const board of boards) {

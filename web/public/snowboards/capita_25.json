@@ -1,137 +1,6 @@
 [
   {
     "brandname": "CAPiTA",
-    "name": "SUPER D.O.A.",
-    "season": "W2024_2025",
-    "riders": [
-      "MEN"
-    ],
-    "sizes": [
-      "152",
-      "154",
-      "156",
-      "158",
-      "160",
-      "155W",
-      "158W",
-      "161W",
-      "163W"
-    ],
-    "specs": {
-      "152": {
-        "size": 152,
-        "wide": false,
-        "effectiveEdge": 1207,
-        "sidecut": 7.8,
-        "noseWidth": 29.2,
-        "tailWidth": 29.2,
-        "waistWidth": 24.8,
-        "referenceStance": 53.3,
-        "weightMin": 50,
-        "weightMax": 68
-      },
-      "154": {
-        "size": 154,
-        "wide": false,
-        "effectiveEdge": 1222,
-        "sidecut": 7.9,
-        "noseWidth": 29.5,
-        "tailWidth": 29.5,
-        "waistWidth": 25.0,
-        "referenceStance": 53.3,
-        "weightMin": 54,
-        "weightMax": 81
-      },
-      "156": {
-        "size": 156,
-        "wide": false,
-        "effectiveEdge": 1233,
-        "sidecut": 8.0,
-        "noseWidth": 29.7,
-        "tailWidth": 29.7,
-        "waistWidth": 25.2,
-        "referenceStance": 55.9,
-        "weightMin": 59,
-        "weightMax": 86
-      },
-      "158": {
-        "size": 158,
-        "wide": false,
-        "effectiveEdge": 1256,
-        "sidecut": 8.1,
-        "noseWidth": 30.0,
-        "tailWidth": 30.0,
-        "waistWidth": 25.4,
-        "referenceStance": 55.9,
-        "weightMin": 63,
-        "weightMax": 90
-      },
-      "160": {
-        "size": 160,
-        "wide": false,
-        "effectiveEdge": 1270,
-        "sidecut": 8.2,
-        "noseWidth": 30.4,
-        "tailWidth": 30.4,
-        "waistWidth": 25.7,
-        "referenceStance": 58.4,
-        "weightMin": 72,
-        "weightMax": 100
-      },
-      "155W": {
-        "size": 155,
-        "wide": true,
-        "effectiveEdge": 1205,
-        "sidecut": 8.1,
-        "noseWidth": 30.2,
-        "tailWidth": 30.2,
-        "waistWidth": 25.8,
-        "referenceStance": 55.9,
-        "weightMin": 59,
-        "weightMax": 86
-      },
-      "158W": {
-        "size": 158,
-        "wide": true,
-        "effectiveEdge": 1249,
-        "sidecut": 8.2,
-        "noseWidth": 30.5,
-        "tailWidth": 30.5,
-        "waistWidth": 26.0,
-        "referenceStance": 55.9,
-        "weightMin": 63,
-        "weightMax": 90
-      },
-      "161W": {
-        "size": 161,
-        "wide": true,
-        "effectiveEdge": 1280,
-        "sidecut": 8.3,
-        "noseWidth": 30.9,
-        "tailWidth": 30.9,
-        "waistWidth": 26.2,
-        "referenceStance": 58.4,
-        "weightMin": 72,
-        "weightMax": 100
-      },
-      "163W": {
-        "size": 163,
-        "wide": true,
-        "effectiveEdge": 1294,
-        "sidecut": 8.4,
-        "noseWidth": 31.1,
-        "tailWidth": 31.1,
-        "waistWidth": 26.3,
-        "referenceStance": 58.4,
-        "weightMin": 77,
-        "weightMax": 104
-      }
-    },
-    "type": "SNOWBOARD",
-    "imageUrl": "https://storage.yandexcloud.net/snowboardsdb/images/CAPiTA/W2024_2025/SUPER%20D.O.A./CAPiTA_W2024_2025_SUPER%20D.O.A..png"
-  },
-  {
-    "brandname": "CAPiTA",
     "name": "AERONAUT",
     "season": "W2024_2025",
     "riders": [
@@ -269,6 +138,137 @@
     },
     "type": "SNOWBOARD",
     "imageUrl": "https://storage.yandexcloud.net/snowboardsdb/images/CAPiTA/W2024_2025/AERONAUT/CAPiTA_W2024_2025_AERONAUT.png"
+  },
+  {
+    "brandname": "CAPiTA",
+    "name": "SUPER D.O.A.",
+    "season": "W2024_2025",
+    "riders": [
+      "MEN"
+    ],
+    "sizes": [
+      "152",
+      "154",
+      "156",
+      "158",
+      "160",
+      "155W",
+      "158W",
+      "161W",
+      "163W"
+    ],
+    "specs": {
+      "152": {
+        "size": 152,
+        "wide": false,
+        "effectiveEdge": 1207,
+        "sidecut": 7.8,
+        "noseWidth": 29.2,
+        "tailWidth": 29.2,
+        "waistWidth": 24.8,
+        "referenceStance": 53.3,
+        "weightMin": 50,
+        "weightMax": 68
+      },
+      "154": {
+        "size": 154,
+        "wide": false,
+        "effectiveEdge": 1222,
+        "sidecut": 7.9,
+        "noseWidth": 29.5,
+        "tailWidth": 29.5,
+        "waistWidth": 25.0,
+        "referenceStance": 53.3,
+        "weightMin": 54,
+        "weightMax": 81
+      },
+      "156": {
+        "size": 156,
+        "wide": false,
+        "effectiveEdge": 1233,
+        "sidecut": 8.0,
+        "noseWidth": 29.7,
+        "tailWidth": 29.7,
+        "waistWidth": 25.2,
+        "referenceStance": 55.9,
+        "weightMin": 59,
+        "weightMax": 86
+      },
+      "158": {
+        "size": 158,
+        "wide": false,
+        "effectiveEdge": 1256,
+        "sidecut": 8.1,
+        "noseWidth": 30.0,
+        "tailWidth": 30.0,
+        "waistWidth": 25.4,
+        "referenceStance": 55.9,
+        "weightMin": 63,
+        "weightMax": 90
+      },
+      "160": {
+        "size": 160,
+        "wide": false,
+        "effectiveEdge": 1270,
+        "sidecut": 8.2,
+        "noseWidth": 30.4,
+        "tailWidth": 30.4,
+        "waistWidth": 25.7,
+        "referenceStance": 58.4,
+        "weightMin": 72,
+        "weightMax": 100
+      },
+      "155W": {
+        "size": 155,
+        "wide": true,
+        "effectiveEdge": 1205,
+        "sidecut": 8.1,
+        "noseWidth": 30.2,
+        "tailWidth": 30.2,
+        "waistWidth": 25.8,
+        "referenceStance": 55.9,
+        "weightMin": 59,
+        "weightMax": 86
+      },
+      "158W": {
+        "size": 158,
+        "wide": true,
+        "effectiveEdge": 1249,
+        "sidecut": 8.2,
+        "noseWidth": 30.5,
+        "tailWidth": 30.5,
+        "waistWidth": 26.0,
+        "referenceStance": 55.9,
+        "weightMin": 63,
+        "weightMax": 90
+      },
+      "161W": {
+        "size": 161,
+        "wide": true,
+        "effectiveEdge": 1280,
+        "sidecut": 8.3,
+        "noseWidth": 30.9,
+        "tailWidth": 30.9,
+        "waistWidth": 26.2,
+        "referenceStance": 58.4,
+        "weightMin": 72,
+        "weightMax": 100
+      },
+      "163W": {
+        "size": 163,
+        "wide": true,
+        "effectiveEdge": 1294,
+        "sidecut": 8.4,
+        "noseWidth": 31.1,
+        "tailWidth": 31.1,
+        "waistWidth": 26.3,
+        "referenceStance": 58.4,
+        "weightMin": 77,
+        "weightMax": 104
+      }
+    },
+    "type": "SNOWBOARD",
+    "imageUrl": "https://storage.yandexcloud.net/snowboardsdb/images/CAPiTA/W2024_2025/SUPER%20D.O.A./CAPiTA_W2024_2025_SUPER%20D.O.A..png"
   },
   {
     "brandname": "CAPiTA",

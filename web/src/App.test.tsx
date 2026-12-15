@@ -25,11 +25,11 @@ vi.mock("./db/db", () => ({
         {
             brandname: "CAPiTA", slug: "capita", latest: "W2026_2027", added: "2026-10-08",
             seasons: ["W2024_2025", "W2025_2026", "W2026_2027"], count: 3,
-            sample: { brandname: "CAPiTA", season: "W2026_2027", name: "AERONAUT LTD", slug: "aeronaut-ltd", imageUrl: "/aeronaut-ltd.png" },
+            sample: { brandname: "CAPiTA", season: "W2026_2027", name: "THE MATRIARCH", slug: "the-matriarch", imageUrl: "/the-matriarch.png" },
             spotlight: [
-                { brandname: "CAPiTA", season: "W2026_2027", name: "AERONAUT LTD", slug: "aeronaut-ltd", imageUrl: "/aeronaut-ltd.png" },
-                { brandname: "CAPiTA", season: "W2026_2027", name: "INDOOR SURVIVAL", slug: "indoor-survival", imageUrl: "/indoor-survival.png" },
-                { brandname: "CAPiTA", season: "W2026_2027", name: "D.O.A.", slug: "d-o-a", imageUrl: "/doa.png" },
+                { brandname: "CAPiTA", season: "W2026_2027", name: "THE MATRIARCH", slug: "the-matriarch", imageUrl: "/the-matriarch.png" },
+                { brandname: "CAPiTA", season: "W2026_2027", name: "SIDEWINDER", slug: "sidewinder", imageUrl: "/sidewinder.png" },
+                { brandname: "CAPiTA", season: "W2026_2027", name: "MIA BROOKES PRO", slug: "mia-brookes-pro", imageUrl: "/mia-brookes-pro.png" },
             ],
         },
         {
@@ -143,9 +143,9 @@ test("lists catalogs by the date they were added, newest first", async () => {
     expect(screen.getByRole("link", { name: "CAPiTA" })).toHaveAttribute("href", "#/capita/W2026_2027")
     const spotlight = screen.getByRole("link", { name: "View CAPiTA lineup" })
     expect([...spotlight.querySelectorAll("img")].map(image => image.getAttribute("src"))).toEqual([
-        "/aeronaut-ltd.png",
-        "/indoor-survival.png",
-        "/doa.png",
+        "/the-matriarch.png",
+        "/sidewinder.png",
+        "/mia-brookes-pro.png",
     ])
 })
 

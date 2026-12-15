@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url"
 
 import { expect, test } from "vitest"
 
-import { boardUrl, lineupUrl } from "./catalog"
+import { boardUrl, lineupUrl, withRiderFeature } from "./catalog"
 import { splitCatalog } from "../../scripts/split-catalog.ts"
 import { slug } from "./slug"
 
@@ -18,6 +18,13 @@ test("slug keeps letters, digits, and single hyphens", () => {
     expect(slug("Mind Expander 2.0")).toBe("mind-expander-2-0")
     expect(slug("lib-tech")).toBe("lib-tech")
     expect(slug("current board")).toBe("current-board")
+})
+
+test("rider feature moves the named board to the front of a filtered lineup", () => {
+    const boards = [{ slug: "artemis" }, { slug: "mia-brookes-pro" }, { slug: "paradise" }]
+    expect(withRiderFeature(boards, "mia-brookes-pro").map(board => board.slug)).toEqual(["mia-brookes-pro", "artemis", "paradise"])
+    expect(withRiderFeature(boards, "missing")).toBe(boards)
+    expect(withRiderFeature(boards)).toBe(boards)
 })
 
 test("catalog urls slugify brand and board names", () => {
@@ -39,19 +46,59 @@ test("splits source files into an index, lineups without specs, and one file per
             latest: "W2026_2027",
             seasons: ["W2024_2025", "W2025_2026", "W2026_2027"],
             count: 39,
-            sample: { name: "SIDEWINDER", slug: "sidewinder" },
+            sample: { name: "THE MATRIARCH", slug: "the-matriarch" },
         })
-        expect(capita?.spotlight?.map(board => board.name)).toEqual(["AERONAUT LTD", "INDOOR SURVIVAL", "D.O.A."])
-        expect(jones).toMatchObject({ sample: { name: "Mind Expander 2.0" }, added: "2026-12-01" })
-        expect(libTech).toMatchObject({ latest: "W2026_2027", added: "2026-12-14" })
+        expect(capita?.spotlight?.map(board => board.name)).toEqual(["THE MATRIARCH", "SIDEWINDER", "MIA BROOKES PRO"])
+        expect(jones).toMatchObject({ sample: { name: "TwinCraft" }, added: "2026-12-01" })
+        expect(libTech).toMatchObject({ latest: "W2026_2027", added: "2026-12-14", sample: { name: "Apex Orca II" } })
         expect(capita?.added).toBe("2026-10-08")
-        expect(catalogs.find(catalog => catalog.slug === "gnu")?.added).toBe("2026-10-06")
+        expect(catalogs.find(catalog => catalog.slug === "gnu")).toMatchObject({
+            latest: "W2026_2027",
+            count: 25,
+            added: "2026-12-15",
+            sample: { name: "S Corp", slug: "s-corp" },
+        })
         expect(catalogs.find(catalog => catalog.slug === "roxy")?.added).toBe("2026-10-06")
 
         const lineup = JSON.parse(await readFile(path.join(outDir, "lineups/capita/W2026_2027.json"), "utf8"))
         expect(lineup.boards).toHaveLength(39)
         expect(lineup.boards.every((board: object) => !("specs" in board) && !("imagesBySize" in board))).toBe(true)
-        expect(lineup.boards[0]).toHaveProperty("slug")
+        expect(lineup.boards[0].name).toBe("THE MATRIARCH")
+        expect(lineup.features).toEqual({ WOMEN: "mia-brookes-pro", YOUTH: "youth-brigade" })
+        const capitaRest = lineup.boards.slice(1).map((board: { name: string }) => board.name)
+        expect(capitaRest).toEqual([...capitaRest].sort((left, right) => left.localeCompare(right)))
+
+        const capita25 = JSON.parse(await readFile(path.join(outDir, "lineups/capita/W2024_2025.json"), "utf8"))
+        expect(capita25.boards[0].name).toBe("AERONAUT")
+        expect(capita25.features).toEqual({ MEN: "aeronaut", WOMEN: "paradise", YOUTH: "children-of-the-gnar" })
+
+        const capita26 = JSON.parse(await readFile(path.join(outDir, "lineups/capita/W2025_2026.json"), "utf8"))
+        expect(capita26.boards[0].name).toBe("DARK HORSE")
+        expect(capita26.features).toEqual({ MEN: "dark-horse", WOMEN: "birds-of-a-feather", YOUTH: "children-of-the-gnar" })
+
+        const jones23 = JSON.parse(await readFile(path.join(outDir, "lineups/jones/W2022_2023.json"), "utf8"))
+        expect(jones23.boards[0].name).toBe("Tweaker")
+        expect(jones23.features).toEqual({ MEN: "tweaker", WOMEN: "airheart-2-0", YOUTH: "ultra-prodigy" })
+
+        const jonesLineup = JSON.parse(await readFile(path.join(outDir, "lineups/jones/W2026_2027.json"), "utf8"))
+        expect(jonesLineup.boards[0].name).toBe("TwinCraft")
+        expect(jonesLineup.features).toEqual({ MEN: "twincraft", WOMEN: "women-s-tweaker-2-0", YOUTH: "flagship-junior" })
+
+        const lib23 = JSON.parse(await readFile(path.join(outDir, "lineups/lib-tech/W2022_2023.json"), "utf8"))
+        expect(lib23.boards[0].name).toBe("Jamie Lynn '96")
+        expect(lib23.features).toEqual({ MEN: "jamie-lynn-96", WOMEN: "no-43", YOUTH: "t-ripper" })
+
+        const libLineup = JSON.parse(await readFile(path.join(outDir, "lineups/lib-tech/W2026_2027.json"), "utf8"))
+        expect(libLineup.boards[0].name).toBe("Apex Orca II")
+        expect(libLineup.features).toEqual({ MEN: "apex-orca-ii", WOMEN: "dynamiss", YOUTH: "off-ramp-s" })
+
+        const gnu23 = JSON.parse(await readFile(path.join(outDir, "lineups/gnu/W2022_2023.json"), "utf8"))
+        expect(gnu23.boards[0].name).toBe("4x4")
+        expect(gnu23.features).toEqual({ MEN: "4x4", WOMEN: "ladies-choice", YOUTH: "young-money" })
+
+        const gnuLineup = JSON.parse(await readFile(path.join(outDir, "lineups/gnu/W2026_2027.json"), "utf8"))
+        expect(gnuLineup.boards[0].name).toBe("S Corp")
+        expect(gnuLineup.features).toEqual({ MEN: "s-corp", WOMEN: "pepper", YOUTH: "money-s" })
 
         const board = JSON.parse(await readFile(path.join(outDir, "boards/capita/W2026_2027/d-o-a.json"), "utf8"))
         expect(board.name).toBe("D.O.A.")

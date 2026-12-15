@@ -1,87 +1,6 @@
 [
   {
     "brandname": "CAPiTA",
-    "name": "SIDEWINDER",
-    "season": "W2026_2027",
-    "riders": [
-      "MEN"
-    ],
-    "sizes": [
-      "153",
-      "156",
-      "159",
-      "162"
-    ],
-    "specs": {
-      "153": {
-        "size": 153,
-        "wide": false,
-        "effectiveEdge": 1179,
-        "sidecut": "6.6/6.25",
-        "noseWidth": 31.4,
-        "tailWidth": 29.9,
-        "waistWidth": 25.4,
-        "taper": 15.0,
-        "referenceStance": 53.3,
-        "weightMin": 54,
-        "weightMax": 81,
-        "bootSize": "M 6–9.5"
-      },
-      "156": {
-        "size": 156,
-        "wide": false,
-        "effectiveEdge": 1202,
-        "sidecut": "6.8/6.4",
-        "noseWidth": 31.7,
-        "tailWidth": 30.2,
-        "waistWidth": 25.6,
-        "taper": 15.0,
-        "referenceStance": 55.9,
-        "weightMin": 59,
-        "weightMax": 86,
-        "bootSize": "M 8–10"
-      },
-      "159": {
-        "size": 159,
-        "wide": false,
-        "effectiveEdge": 1225,
-        "sidecut": "7.0/6.5",
-        "noseWidth": 32.0,
-        "tailWidth": 30.5,
-        "waistWidth": 25.8,
-        "taper": 15.0,
-        "referenceStance": 55.9,
-        "weightMin": 65,
-        "weightMax": 93,
-        "bootSize": "M 8–10+"
-      },
-      "162": {
-        "size": 162,
-        "wide": false,
-        "effectiveEdge": 1248,
-        "sidecut": "7.1/6.6",
-        "noseWidth": 32.3,
-        "tailWidth": 30.8,
-        "waistWidth": 26.0,
-        "taper": 15.0,
-        "referenceStance": 58.4,
-        "weightMin": 70,
-        "weightMax": 97,
-        "bootSize": "M 10+"
-      }
-    },
-    "type": "SNOWBOARD",
-    "imageUrl": "https://storage.yandexcloud.net/snowboardsdb/images/CAPiTA/W2026_2027/SIDEWINDER/CAPiTA_W2026_2027_SIDEWINDER_153.png",
-    "sourceUrl": "https://capitasnowboarding.com/products/capita-sidewinder-mens-snowboard-2027",
-    "imagesBySize": {
-      "153": "https://storage.yandexcloud.net/snowboardsdb/images/CAPiTA/W2026_2027/SIDEWINDER/CAPiTA_W2026_2027_SIDEWINDER_153.png",
-      "156": "https://storage.yandexcloud.net/snowboardsdb/images/CAPiTA/W2026_2027/SIDEWINDER/CAPiTA_W2026_2027_SIDEWINDER_156.png",
-      "159": "https://storage.yandexcloud.net/snowboardsdb/images/CAPiTA/W2026_2027/SIDEWINDER/CAPiTA_W2026_2027_SIDEWINDER_159.png",
-      "162": "https://storage.yandexcloud.net/snowboardsdb/images/CAPiTA/W2026_2027/SIDEWINDER/CAPiTA_W2026_2027_SIDEWINDER_162.png"
-    }
-  },
-  {
-    "brandname": "CAPiTA",
     "name": "THE MATRIARCH",
     "season": "W2026_2027",
     "riders": [
@@ -175,6 +94,87 @@
       "161": "https://storage.yandexcloud.net/snowboardsdb/images/CAPiTA/W2026_2027/THE%20MATRIARCH/CAPiTA_W2026_2027_THE%20MATRIARCH_161.png",
       "157W": "https://storage.yandexcloud.net/snowboardsdb/images/CAPiTA/W2026_2027/THE%20MATRIARCH/CAPiTA_W2026_2027_THE%20MATRIARCH_157W.png",
       "160W": "https://storage.yandexcloud.net/snowboardsdb/images/CAPiTA/W2026_2027/THE%20MATRIARCH/CAPiTA_W2026_2027_THE%20MATRIARCH_160W.png"
+    }
+  },
+  {
+    "brandname": "CAPiTA",
+    "name": "SIDEWINDER",
+    "season": "W2026_2027",
+    "riders": [
+      "MEN"
+    ],
+    "sizes": [
+      "153",
+      "156",
+      "159",
+      "162"
+    ],
+    "specs": {
+      "153": {
+        "size": 153,
+        "wide": false,
+        "effectiveEdge": 1179,
+        "sidecut": "6.6/6.25",
+        "noseWidth": 31.4,
+        "tailWidth": 29.9,
+        "waistWidth": 25.4,
+        "taper": 15.0,
+        "referenceStance": 53.3,
+        "weightMin": 54,
+        "weightMax": 81,
+        "bootSize": "M 6–9.5"
+      },
+      "156": {
+        "size": 156,
+        "wide": false,
+        "effectiveEdge": 1202,
+        "sidecut": "6.8/6.4",
+        "noseWidth": 31.7,
+        "tailWidth": 30.2,
+        "waistWidth": 25.6,
+        "taper": 15.0,
+        "referenceStance": 55.9,
+        "weightMin": 59,
+        "weightMax": 86,
+        "bootSize": "M 8–10"
+      },
+      "159": {
+        "size": 159,
+        "wide": false,
+        "effectiveEdge": 1225,
+        "sidecut": "7.0/6.5",
+        "noseWidth": 32.0,
+        "tailWidth": 30.5,
+        "waistWidth": 25.8,
+        "taper": 15.0,
+        "referenceStance": 55.9,
+        "weightMin": 65,
+        "weightMax": 93,
+        "bootSize": "M 8–10+"
+      },
+      "162": {
+        "size": 162,
+        "wide": false,
+        "effectiveEdge": 1248,
+        "sidecut": "7.1/6.6",
+        "noseWidth": 32.3,
+        "tailWidth": 30.8,
+        "waistWidth": 26.0,
+        "taper": 15.0,
+        "referenceStance": 58.4,
+        "weightMin": 70,
+        "weightMax": 97,
+        "bootSize": "M 10+"
+      }
+    },
+    "type": "SNOWBOARD",
+    "imageUrl": "https://storage.yandexcloud.net/snowboardsdb/images/CAPiTA/W2026_2027/SIDEWINDER/CAPiTA_W2026_2027_SIDEWINDER_153.png",
+    "sourceUrl": "https://capitasnowboarding.com/products/capita-sidewinder-mens-snowboard-2027",
+    "imagesBySize": {
+      "153": "https://storage.yandexcloud.net/snowboardsdb/images/CAPiTA/W2026_2027/SIDEWINDER/CAPiTA_W2026_2027_SIDEWINDER_153.png",
+      "156": "https://storage.yandexcloud.net/snowboardsdb/images/CAPiTA/W2026_2027/SIDEWINDER/CAPiTA_W2026_2027_SIDEWINDER_156.png",
+      "159": "https://storage.yandexcloud.net/snowboardsdb/images/CAPiTA/W2026_2027/SIDEWINDER/CAPiTA_W2026_2027_SIDEWINDER_159.png",
+      "162": "https://storage.yandexcloud.net/snowboardsdb/images/CAPiTA/W2026_2027/SIDEWINDER/CAPiTA_W2026_2027_SIDEWINDER_162.png"
     }
   },
   {

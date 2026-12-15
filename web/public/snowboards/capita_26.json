@@ -1,6 +1,151 @@
 [
   {
     "brandname": "CAPiTA",
+    "name": "DARK HORSE",
+    "season": "W2025_2026",
+    "riders": [
+      "MEN"
+    ],
+    "sizes": [
+      "148",
+      "150",
+      "152",
+      "154",
+      "156",
+      "158",
+      "154W",
+      "156W",
+      "158W",
+      "160W"
+    ],
+    "specs": {
+      "148": {
+        "size": 148,
+        "wide": false,
+        "effectiveEdge": 1150,
+        "sidecut": 7.7,
+        "noseWidth": 29.0,
+        "tailWidth": 29.0,
+        "waistWidth": 24.8,
+        "referenceStance": 50.8,
+        "weightMin": 40,
+        "weightMax": 63
+      },
+      "150": {
+        "size": 150,
+        "wide": false,
+        "effectiveEdge": 1170,
+        "sidecut": 7.8,
+        "noseWidth": 29.3,
+        "tailWidth": 29.3,
+        "waistWidth": 25.0,
+        "referenceStance": 53.3,
+        "weightMin": 45,
+        "weightMax": 68
+      },
+      "152": {
+        "size": 152,
+        "wide": false,
+        "effectiveEdge": 1185,
+        "sidecut": 7.9,
+        "noseWidth": 29.5,
+        "tailWidth": 29.5,
+        "waistWidth": 25.2,
+        "referenceStance": 53.3,
+        "weightMin": 49,
+        "weightMax": 72
+      },
+      "154": {
+        "size": 154,
+        "wide": false,
+        "effectiveEdge": 1188,
+        "sidecut": 8.0,
+        "noseWidth": 29.7,
+        "tailWidth": 29.7,
+        "waistWidth": 25.3,
+        "referenceStance": 53.3,
+        "weightMin": 54,
+        "weightMax": 81
+      },
+      "156": {
+        "size": 156,
+        "wide": false,
+        "effectiveEdge": 1220,
+        "sidecut": 8.1,
+        "noseWidth": 29.9,
+        "tailWidth": 29.9,
+        "waistWidth": 25.5,
+        "referenceStance": 55.9,
+        "weightMin": 59,
+        "weightMax": 86
+      },
+      "158": {
+        "size": 158,
+        "wide": false,
+        "effectiveEdge": 1245,
+        "sidecut": 8.3,
+        "noseWidth": 30.2,
+        "tailWidth": 30.2,
+        "waistWidth": 25.8,
+        "referenceStance": 55.9,
+        "weightMin": 63,
+        "weightMax": 90
+      },
+      "154W": {
+        "size": 154,
+        "wide": true,
+        "effectiveEdge": 1200,
+        "sidecut": 8.0,
+        "noseWidth": 30.1,
+        "tailWidth": 30.1,
+        "waistWidth": 25.8,
+        "referenceStance": 53.3,
+        "weightMin": 54,
+        "weightMax": 81
+      },
+      "156W": {
+        "size": 156,
+        "wide": true,
+        "effectiveEdge": 1220,
+        "sidecut": 8.1,
+        "noseWidth": 30.4,
+        "tailWidth": 30.4,
+        "waistWidth": 26.0,
+        "referenceStance": 55.9,
+        "weightMin": 59,
+        "weightMax": 86
+      },
+      "158W": {
+        "size": 158,
+        "wide": true,
+        "effectiveEdge": 1230,
+        "sidecut": 8.3,
+        "noseWidth": 30.8,
+        "tailWidth": 30.8,
+        "waistWidth": 26.4,
+        "referenceStance": 55.9,
+        "weightMin": 63,
+        "weightMax": 90
+      },
+      "160W": {
+        "size": 160,
+        "wide": true,
+        "effectiveEdge": 1250,
+        "sidecut": 8.5,
+        "noseWidth": 31.2,
+        "tailWidth": 31.2,
+        "waistWidth": 26.8,
+        "referenceStance": 58.4,
+        "weightMin": 68,
+        "weightMax": 95
+      }
+    },
+    "type": "SNOWBOARD",
+    "imageUrl": "https://storage.yandexcloud.net/snowboardsdb/images/CAPiTA/W2025_2026/DARK%20HORSE/CAPiTA_W2025_2026_DARK%20HORSE.png",
+    "sourceUrl": "https://golgoda.com/PDF/25-26%20CAPiTA_compressed.pdf#page=64"
+  },
+  {
+    "brandname": "CAPiTA",
     "name": "MEGA DEATH",
     "season": "W2025_2026",
     "riders": [
@@ -1544,151 +1689,6 @@
     "type": "SNOWBOARD",
     "imageUrl": "https://storage.yandexcloud.net/snowboardsdb/images/CAPiTA/W2025_2026/ULTRAFEAR/CAPiTA_W2025_2026_ULTRAFEAR.png",
     "sourceUrl": "https://golgoda.com/PDF/25-26%20CAPiTA_compressed.pdf#page=60"
-  },
-  {
-    "brandname": "CAPiTA",
-    "name": "DARK HORSE",
-    "season": "W2025_2026",
-    "riders": [
-      "MEN"
-    ],
-    "sizes": [
-      "148",
-      "150",
-      "152",
-      "154",
-      "156",
-      "158",
-      "154W",
-      "156W",
-      "158W",
-      "160W"
-    ],
-    "specs": {
-      "148": {
-        "size": 148,
-        "wide": false,
-        "effectiveEdge": 1150,
-        "sidecut": 7.7,
-        "noseWidth": 29.0,
-        "tailWidth": 29.0,
-        "waistWidth": 24.8,
-        "referenceStance": 50.8,
-        "weightMin": 40,
-        "weightMax": 63
-      },
-      "150": {
-        "size": 150,
-        "wide": false,
-        "effectiveEdge": 1170,
-        "sidecut": 7.8,
-        "noseWidth": 29.3,
-        "tailWidth": 29.3,
-        "waistWidth": 25.0,
-        "referenceStance": 53.3,
-        "weightMin": 45,
-        "weightMax": 68
-      },
-      "152": {
-        "size": 152,
-        "wide": false,
-        "effectiveEdge": 1185,
-        "sidecut": 7.9,
-        "noseWidth": 29.5,
-        "tailWidth": 29.5,
-        "waistWidth": 25.2,
-        "referenceStance": 53.3,
-        "weightMin": 49,
-        "weightMax": 72
-      },
-      "154": {
-        "size": 154,
-        "wide": false,
-        "effectiveEdge": 1188,
-        "sidecut": 8.0,
-        "noseWidth": 29.7,
-        "tailWidth": 29.7,
-        "waistWidth": 25.3,
-        "referenceStance": 53.3,
-        "weightMin": 54,
-        "weightMax": 81
-      },
-      "156": {
-        "size": 156,
-        "wide": false,
-        "effectiveEdge": 1220,
-        "sidecut": 8.1,
-        "noseWidth": 29.9,
-        "tailWidth": 29.9,
-        "waistWidth": 25.5,
-        "referenceStance": 55.9,
-        "weightMin": 59,
-        "weightMax": 86
-      },
-      "158": {
-        "size": 158,
-        "wide": false,
-        "effectiveEdge": 1245,
-        "sidecut": 8.3,
-        "noseWidth": 30.2,
-        "tailWidth": 30.2,
-        "waistWidth": 25.8,
-        "referenceStance": 55.9,
-        "weightMin": 63,
-        "weightMax": 90
-      },
-      "154W": {
-        "size": 154,
-        "wide": true,
-        "effectiveEdge": 1200,
-        "sidecut": 8.0,
-        "noseWidth": 30.1,
-        "tailWidth": 30.1,
-        "waistWidth": 25.8,
-        "referenceStance": 53.3,
-        "weightMin": 54,
-        "weightMax": 81
-      },
-      "156W": {
-        "size": 156,
-        "wide": true,
-        "effectiveEdge": 1220,
-        "sidecut": 8.1,
-        "noseWidth": 30.4,
-        "tailWidth": 30.4,
-        "waistWidth": 26.0,
-        "referenceStance": 55.9,
-        "weightMin": 59,
-        "weightMax": 86
-      },
-      "158W": {
-        "size": 158,
-        "wide": true,
-        "effectiveEdge": 1230,
-        "sidecut": 8.3,
-        "noseWidth": 30.8,
-        "tailWidth": 30.8,
-        "waistWidth": 26.4,
-        "referenceStance": 55.9,
-        "weightMin": 63,
-        "weightMax": 90
-      },
-      "160W": {
-        "size": 160,
-        "wide": true,
-        "effectiveEdge": 1250,
-        "sidecut": 8.5,
-        "noseWidth": 31.2,
-        "tailWidth": 31.2,
-        "waistWidth": 26.8,
-        "referenceStance": 58.4,
-        "weightMin": 68,
-        "weightMax": 95
-      }
-    },
-    "type": "SNOWBOARD",
-    "imageUrl": "https://storage.yandexcloud.net/snowboardsdb/images/CAPiTA/W2025_2026/DARK%20HORSE/CAPiTA_W2025_2026_DARK%20HORSE.png",
-    "sourceUrl": "https://golgoda.com/PDF/25-26%20CAPiTA_compressed.pdf#page=64"
   },
   {
     "brandname": "CAPiTA",

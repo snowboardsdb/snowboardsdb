@@ -29,6 +29,14 @@ export type LineupFile = {
     slug: string
     season: Season
     boards: LineupCard[]
+    features?: Record<string, string>
+}
+
+export function withRiderFeature<T extends { slug: string }>(boards: T[], featureSlug?: string): T[] {
+    if (!featureSlug) return boards
+    const index = boards.findIndex(board => board.slug === featureSlug)
+    if (index <= 0) return boards
+    return [boards[index], ...boards.slice(0, index), ...boards.slice(index + 1)]
 }
 
 export function lineupUrl(brand: string, season: string) {

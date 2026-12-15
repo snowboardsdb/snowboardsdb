@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react"
 
-import { boardUrl, CatalogEntry, lineupUrl, LineupFile } from "./catalog"
+import { boardUrl, CatalogEntry, lineupUrl, LineupFile, withRiderFeature } from "./catalog"
 import { Brand, Season, Snowboard } from "./model"
 import { slug } from "./slug"
 
@@ -60,13 +60,13 @@ export function useSnowboards(
     const lineup = useJson<LineupFile>(key && query.season ? lineupUrl(key, query.season) : undefined)
 
     return useMemo(() => {
-        const boards = [...(lineup?.boards ?? [])]
-        boards.sort((left, right) => left.name.localeCompare(right.name))
-        return boards.filter(board => {
+        const boards = (lineup?.boards ?? []).filter(board => {
             if (!board.riders) return true
             if (filter.riders) return board.riders.some(rider => filter.riders?.includes(rider))
             return true
         })
+        const rider = filter.riders?.length === 1 ? filter.riders[0] : undefined
+        return withRiderFeature(boards, rider ? lineup?.features?.[rider] : undefined)
     }, [lineup, filter])
 }
 
