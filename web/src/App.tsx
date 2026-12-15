@@ -404,41 +404,43 @@ function Brand() {
             </header>
             <div className="catalog-page">
                 {brand && <h1 className="catalog-title">{brand}</h1>}
-                <Box
-                    className="catalog-controls-viewport"
-                    role="region"
-                    aria-label="Seasons and riders"
-                >
-                    <Box className="catalog-controls" direction="column" responsive={false} flex={false}>
-                        {brandSlug && Boolean(seasonFilters.length) && (
-                            <Box className="catalog-filter-row" direction="row" flex={false} responsive={false} role="group" aria-label="Seasons">
-                                {seasonFilters.map(val => {
-                                    const selected = val === season
-                                    return (
-                                        <AnchorLink
-                                            to={`/${brandSlug}/${val}`}
-                                            key={val}
-                                            aria-current={selected ? "page" : undefined}
-                                            style={{ textDecoration: "none", flexShrink: 0 }}
-                                            label={
-                                                <Box className="catalog-filter-pill" responsive={false}>
-                                                    <Text size="small" weight="bold">{seasonName(val)}</Text>
-                                                </Box>
-                                            }
-                                        />
-                                    )
-                                })}
-                            </Box>
-                        )}
-                        {riders && riders.length > 0 && (
-                            <Riders
-                                options={riders}
-                                value={filter.riders?.[0]}
-                                onChangeRiders={rider => setFilter({ ...filter, riders: rider ? [rider] : undefined })}
-                            />
-                        )}
-                    </Box>
+            </div>
+            <Box
+                className="catalog-controls-viewport"
+                role="region"
+                aria-label="Seasons and riders"
+            >
+                <Box className="catalog-page catalog-controls" direction="column" responsive={false} flex={false}>
+                    {brandSlug && Boolean(seasonFilters.length) && (
+                        <Box className="catalog-filter-row" direction="row" flex={false} responsive={false} role="group" aria-label="Seasons">
+                            {seasonFilters.map(val => {
+                                const selected = val === season
+                                return (
+                                    <AnchorLink
+                                        to={`/${brandSlug}/${val}`}
+                                        key={val}
+                                        aria-current={selected ? "page" : undefined}
+                                        style={{ textDecoration: "none", flexShrink: 0 }}
+                                        label={
+                                            <Box className="catalog-filter-pill" responsive={false}>
+                                                <Text size="small" weight="bold">{seasonName(val)}</Text>
+                                            </Box>
+                                        }
+                                    />
+                                )
+                            })}
+                        </Box>
+                    )}
+                    {riders && riders.length > 0 && (
+                        <Riders
+                            options={riders}
+                            value={filter.riders?.[0]}
+                            onChangeRiders={rider => setFilter({ ...filter, riders: rider ? [rider] : undefined })}
+                        />
+                    )}
                 </Box>
+            </Box>
+            <div className="catalog-page">
                 <div className="catalog-lineup-heading">
                     <h2>Lineup</h2>
                     <span>{snowboards.length} {snowboards.length === 1 ? "model" : "models"}</span>

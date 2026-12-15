@@ -425,13 +425,13 @@
     flex-direction: column;
     align-items: stretch;
     min-width: 0;
+    padding-inline: 0;
 }
 
 .board-list .catalog-filter-row {
     display: flex;
     gap: 19px;
     min-width: 0;
-    margin-inline: calc(-1 * var(--catalog-gutter));
     padding: 0 var(--catalog-gutter);
     border-bottom: 1px solid #e9ecef;
 }
@@ -678,15 +678,17 @@
         column-gap: 32px;
     }
 
+    .board-list .catalog-controls-viewport {
+        border-bottom: 1px solid #e9ecef;
+    }
+
     .board-list .catalog-controls {
         flex-direction: row;
-        align-items: stretch;
-        border-bottom: 1px solid #e9ecef;
+        padding-inline: var(--catalog-gutter);
     }
 
     .board-list .catalog-filter-row {
         width: auto;
-        margin-inline: 0;
         padding-inline: 0;
         border-bottom: 0;
     }
