@@ -130,14 +130,14 @@ test("selects a size from the sheet and resets a scrolled table", async () => {
     expect(within(viewport).getByRole("rowheader", { name: "150" })).toHaveStyle({ position: "sticky" })
     const wideRow = within(viewport).getByRole("rowheader", { name: "153W" }).closest("tr")!
     fireEvent.click(within(wideRow).getAllByRole("cell")[0])
-    expect(within(wideRow).getAllByRole("cell")[0]).toHaveStyle({ backgroundColor: "#4b4562" })
+    expect(within(wideRow).getByText("153W")).toHaveAttribute("data-selected", "true")
     expect(within(viewport).getByRole("img")).toHaveAttribute("src", "/board-153W.png")
     expect(within(viewport).getByRole("button", { name: "153W" })).toHaveAttribute("aria-pressed", "true")
     fireEvent.click(within(viewport).getByRole("button", { name: "150" }))
     expect(within(viewport).queryByRole("checkbox")).not.toBeInTheDocument()
     const regularRow = within(viewport).getByRole("rowheader", { name: "150" }).closest("tr")!
-    expect(within(regularRow).getAllByRole("cell")[0]).toHaveStyle({ backgroundColor: "#4b4562" })
-    expect(within(wideRow).getAllByRole("cell")[0]).not.toHaveStyle({ backgroundColor: "#4b4562" })
+    expect(within(regularRow).getByText("150")).toHaveAttribute("data-selected", "true")
+    expect(within(wideRow).getByText("153W")).toHaveAttribute("data-selected", "false")
 
     expect(within(viewport).queryByRole("region", { name: "Technologies" })).not.toBeInTheDocument()
     const tableScroll = within(viewport).getByRole("region", { name: "Specifications table" })

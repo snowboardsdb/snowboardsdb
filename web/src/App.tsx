@@ -525,7 +525,6 @@ function SnowboardDetails({
                         style={{ flexShrink: 0 }}
                         onClick={() => setSelectedSize(size)}>
                         <Box className="snowboard-modal-size"
-                            pad={{ vertical: "xsmall", horizontal: "medium" }}
                             round={{ size: "medium" }}
                             responsive={false}
                         >
@@ -641,12 +640,9 @@ function SpecsTable({ specs, sizes, capita, jones, libtech, selectedSize, onSele
     const visibleColumns = jones
         ? columns.filter(column => data.some(row => row[column.property as keyof SpecRow] !== undefined))
         : columns
-    const selectedRow = data.find(row => row.sizeKey === selectedSize)
-
     return (
         <DataTable className="snowboard-specs" columns={visibleColumns}
             data={data}
-            rowProps={selectedRow ? { [selectedRow.sizeLabel]: { background: "#4b4562" } } : undefined}
             onClickRow={({ datum }) => onSelectSize(datum.sizeKey)}
             primaryKey="sizeLabel" sortable={false} />
     )

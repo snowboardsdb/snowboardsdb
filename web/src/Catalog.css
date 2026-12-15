@@ -8,7 +8,7 @@
     --catalog-text: #18191b;
     --catalog-secondary-text: #555a62;
     --catalog-border: #dce0e5;
-    --catalog-link: #075bb5;
+    --catalog-link: var(--catalog-accent);
     box-sizing: border-box;
     min-height: 100dvh;
     padding: 0 0 max(32px, env(safe-area-inset-bottom));
@@ -259,8 +259,8 @@
     min-height: 36px;
     padding-inline: 16px;
     border-radius: 999px;
-    background: #0066ce;
-    color: #fff;
+    background: var(--catalog-accent);
+    color: var(--catalog-on-accent);
     font-size: 13px;
     font-weight: 550;
 }
