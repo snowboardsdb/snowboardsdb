@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react"
+import React, { useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react"
 import { HashRouter, Link, LinkProps, Routes, Route, useParams, useNavigate, useLocation, matchPath, Location} from "react-router-dom"
 
 import { Anchor, AnchorProps, Box, Button, Grid, Grommet, Heading, Image, Layer, Main, Text, ThemeContext } from "grommet"
@@ -111,6 +111,17 @@ function BoardModal() {
     const mobile = useMobileLayout()
     const state = location.state as BoardLocationState | null
     const snowboard = useSnowboard(brand, season, name)
+
+    useLayoutEffect(() => {
+        if (!mobile) return
+
+        const root = document.documentElement
+        root.style.setProperty("--snowboard-overlay-top", `${window.scrollY}px`)
+        return () => {
+            root.style.removeProperty("--snowboard-overlay-top")
+        }
+    }, [mobile])
+
     const close = () => {
         if (state?.backgroundLocation) navigate(-1)
         else navigate(`/${slug(brand!)}/${season}`, { replace: true })
