@@ -10,6 +10,7 @@
 .snowboard-modal[role="dialog"] {
     --modal-inset: 28px;
     --sheet-background: #fff;
+    --sheet-hero-edge: #eef0f2;
     --sheet-text: #18191b;
     --sheet-secondary-text: #555a62;
     --table-header-background: #f3f4f6;
@@ -64,10 +65,19 @@
 }
 
 .snowboard-modal .snowboard-modal-document {
-    padding: 0 0 32px;
     overflow-x: hidden;
     overscroll-behavior-y: contain;
     scrollbar-width: none;
+    /* The scrollport shows through when Safari stretches past the content. */
+    background: linear-gradient(var(--sheet-hero-edge) 64px, var(--sheet-background) 144px);
+}
+
+.snowboard-modal .snowboard-modal-content {
+    box-sizing: border-box;
+    flex: none;
+    min-height: 100%;
+    padding-bottom: 32px;
+    background: var(--sheet-background);
 }
 
 .snowboard-modal .snowboard-modal-document::-webkit-scrollbar {
@@ -85,7 +95,9 @@
     max-height: none;
     min-height: 0;
     overflow: hidden;
-    background: var(--mobile-image-background);
+    background:
+        linear-gradient(var(--sheet-hero-edge), transparent 56px),
+        var(--mobile-image-background);
     color: #44464c;
 }
 
@@ -273,8 +285,11 @@
     --sheet-top-gap: max(12px, env(safe-area-inset-top));
     width: 100%;
     max-width: 100%;
-    height: calc(100dvh - var(--sheet-top-gap));
-    max-height: calc(100dvh - var(--sheet-top-gap));
+    inset-block-start: var(--sheet-top-gap);
+    /* Cover the seam from rounding at Safari's bottom viewport edge. */
+    inset-block-end: -1px;
+    height: auto;
+    max-height: none;
     border-radius: 28px 28px 0 0;
     font-size: 17px;
 }
@@ -286,8 +301,11 @@
 }
 
 .snowboard-modal--mobile .snowboard-modal-document {
-    padding-bottom: max(32px, env(safe-area-inset-bottom));
     scroll-padding-block: 66px 16px;
+}
+
+.snowboard-modal--mobile .snowboard-modal-content {
+    padding-bottom: max(32px, env(safe-area-inset-bottom));
 }
 
 .snowboard-modal--mobile .snowboard-modal-hero {

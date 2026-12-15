@@ -543,6 +543,7 @@ function SnowboardDetails({
             <Box ref={documentRef} className="snowboard-modal-document" flex
                 overflow={{ vertical: "auto" }}
                 onScroll={onDocumentScroll} role="region" aria-label="Snowboard details" tabIndex={0}>
+                <div className="snowboard-modal-content">
                     <Box as="section" className="snowboard-modal-overview" flex={false} aria-label="Snowboard">
                         <Box className="snowboard-modal-hero" flex={false} align="center" justify="center">
                             {selectedImageUrl ?
@@ -579,6 +580,7 @@ function SnowboardDetails({
                         <Heading className="snowboard-modal-section-title" level={4} margin={{ top: "none", bottom: "medium" }}>Technologies</Heading>
                         {technologies.map(technology => <Text key={technology} margin={{ bottom: "small" }}>{technology.replace(/_/g, " ")}</Text>)}
                     </Box>}
+                </div>
             </Box>
         </Box>
     )
