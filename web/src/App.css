@@ -300,6 +300,11 @@
     left: max(14px, env(safe-area-inset-left));
 }
 
+html:has(.snowboard-modal--mobile[role="dialog"]),
+.snowboard-modal--mobile .snowboard-modal-document {
+    overscroll-behavior-y: none;
+}
+
 .snowboard-modal--mobile .snowboard-modal-document {
     scroll-padding-block: 66px 16px;
 }
