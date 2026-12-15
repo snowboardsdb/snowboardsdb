@@ -67,7 +67,7 @@ export async function splitCatalog(sourceDir: string, outDir: string) {
         }
     }
 
-    await rm(outDir, { recursive: true, force: true })
+    await rm(outDir, { recursive: true, force: true, maxRetries: 5, retryDelay: 50 })
     await mkdir(outDir, { recursive: true })
 
     const catalogs = []

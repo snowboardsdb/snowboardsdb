@@ -19,6 +19,9 @@ function splitCatalogPlugin() {
       .then(() => splitCatalog(sourceDir, outDir))
       .then(() => undefined)
     tail = current
+    current.catch(error => {
+      console.error("[split-catalog]", error)
+    })
     return current
   }
   const refresh = (file: string) => {
