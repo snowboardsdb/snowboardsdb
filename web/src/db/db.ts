@@ -1,104 +1,101 @@
-import Dexie, { Table } from "dexie"
-import { useState, useEffect } from "react"
-import { useLiveQuery } from "dexie-react-hooks"
+import { useEffect, useMemo, useState } from "react"
 
-import { Brand, Season, Snowboard, toSeasons } from "./model"
+import { boardUrl, CatalogEntry, lineupUrl, LineupFile } from "./catalog"
+import { Brand, Season, Snowboard } from "./model"
+import { slug } from "./slug"
 
+const jsonCache = new Map<string, Promise<unknown>>()
 
-export class Snowboards extends Dexie {
+function loadJson<T>(url: string): Promise<T> {
+    const existing = jsonCache.get(url)
+    if (existing) return existing as Promise<T>
 
-    snowboards!: Table<Snowboard, number>
+    const pending = fetch(url).then(response => {
+        if (!response.ok) throw new Error(`${response.status} ${url}`)
+        return response.json() as Promise<T>
+    })
+    jsonCache.set(url, pending)
+    pending.catch(() => {
+        if (jsonCache.get(url) === pending) jsonCache.delete(url)
+    })
+    return pending
+}
 
-    brands!: Table<Brand, number>
+function useJson<T>(url: string | undefined): T | undefined {
+    const [state, setState] = useState<{ url: string, data: T } | undefined>()
 
-    constructor() {
-        super("Snowboards")
-
-        this.version(9).stores({
-            snowboards: '++id, brandname, season, [brandname+season]',
-            brands: '++id, name'
+    useEffect(() => {
+        if (!url) return
+        let active = true
+        loadJson<T>(url).then(data => {
+            if (active) setState({ url, data })
+        }).catch(() => {
+            if (active) setState(undefined)
         })
-    }
+        return () => { active = false }
+    }, [url])
+
+    if (!url || state?.url !== url) return undefined
+    return state.data
 }
 
-export const db = new Snowboards()
-
-db.on("ready", async function(db) {
-    const inst = db as Snowboards
-
-    inst.snowboards.clear()
-    inst.brands.clear()
-
-    inst.brands.bulkAdd(await (await fetch("/snowboards/brands.json")).json())
-
-    inst.snowboards.bulkAdd(await (await fetch("/snowboards/gnu_23.json")).json())
-    inst.snowboards.bulkAdd(await (await fetch("/snowboards/jones_23.json")).json())
-    inst.snowboards.bulkAdd(await (await fetch("/snowboards/jones_27.json")).json())
-    inst.snowboards.bulkAdd(await (await fetch("/snowboards/lib-tech_23.json")).json())
-    inst.snowboards.bulkAdd(await (await fetch("/snowboards/lib-tech_27.json")).json())
-    inst.snowboards.bulkAdd(await (await fetch("/snowboards/roxy_23.json")).json())
-    inst.snowboards.bulkAdd(await (await fetch("/snowboards/capita_25.json")).json())
-    inst.snowboards.bulkAdd(await (await fetch("/snowboards/capita_26.json")).json())
-    inst.snowboards.bulkAdd(await (await fetch("/snowboards/capita_27.json")).json())
-})
-
-db.open()
-
-async function fetchSnowboards(url: string): Promise<Snowboard[]> {
-    const response = await fetch(url)
-
-    return await response.json()
+if (typeof indexedDB !== "undefined") {
+    indexedDB.deleteDatabase("Snowboards")
 }
 
-async function fetchBrands(url: string): Promise<Brand[]> {
-    const response = await fetch(url)
+export function useBrands(): Brand[] | undefined {
+    return useJson<Brand[]>("/snowboards/brands.json")
+}
 
-    return await response.json()
+export function useCatalogs(): CatalogEntry[] | undefined {
+    return useJson<CatalogEntry[]>("/snowboards/catalog/catalogs.json")
 }
 
 export function useSnowboards(
-    query: { brandname?: string, season?: string, name?: string },
+    query: { slug?: string, brandname?: string, season?: string },
     filter: { riders?: string[] },
-    deps?: any[]
+    _deps?: unknown[],
 ) {
-    const [ snowboards, setSnowboards ] = useState<Snowboard[]>([])
+    const key = query.slug ?? (query.brandname ? slug(query.brandname) : undefined)
+    const lineup = useJson<LineupFile>(key && query.season ? lineupUrl(key, query.season) : undefined)
 
-    const f = (val: Snowboard) => {
-        if (!val || !val.riders) {
+    return useMemo(() => {
+        const boards = [...(lineup?.boards ?? [])]
+        boards.sort((left, right) => left.name.localeCompare(right.name))
+        return boards.filter(board => {
+            if (!board.riders) return true
+            if (filter.riders) return board.riders.some(rider => filter.riders?.includes(rider))
             return true
-        }
-
-        if (filter.riders) {
-            return val.riders.some(x => filter.riders?.includes(x))
-        }
-
-        return true
-    }
-
-    const list = useLiveQuery(() => {
-        if (!query.brandname) return []
-        return db.snowboards.where(query).and(f).sortBy("name")
-    }, deps)
-
-    useEffect(() => {
-        if (list) {
-            setSnowboards(list)
-        }
-    }, [ list ])
-
-    return snowboards
+        })
+    }, [lineup, filter])
 }
 
-export function useSeasons({ brandname }: { brandname?: string }, deps?: any[]) {
-    const [ seasons, setSeasons ] = useState<Season[]>([])
+export function useSeasons({ slug: slugValue, brandname }: { slug?: string, brandname?: string } = {}) {
+    const catalogs = useCatalogs()
+    const key = slugValue ?? (brandname ? slug(brandname) : undefined)
 
-    const list = useSnowboards({ brandname }, {}, deps)
+    return useMemo(() => {
+        if (!catalogs || !key) return [] as Season[]
+        return catalogs.find(catalog => catalog.slug === key)?.seasons ?? []
+    }, [catalogs, key])
+}
+
+export function useSnowboard(brand?: string, season?: string, name?: string): Snowboard | null | undefined {
+    const [board, setBoard] = useState<Snowboard | null | undefined>(undefined)
+    const brandKey = brand ? slug(brand) : undefined
+    const nameKey = name ? slug(name) : undefined
 
     useEffect(() => {
-        if (list) {
-            setSeasons(list.reduce(toSeasons, []))
-        }
-    }, [ list ])
+        if (!brandKey || !season || !nameKey) return
+        let active = true
+        setBoard(undefined)
+        loadJson<Snowboard>(boardUrl(brandKey, season, nameKey)).then(value => {
+            if (active) setBoard(value)
+        }).catch(() => {
+            if (active) setBoard(null)
+        })
+        return () => { active = false }
+    }, [brandKey, season, nameKey])
 
-    return seasons
+    return board
 }

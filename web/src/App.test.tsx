@@ -4,40 +4,50 @@ import { fireEvent, render, screen, waitFor, within } from "@testing-library/rea
 import App from "./App"
 import { useSnowboards } from "./db/db"
 
-const { boardForSeason } = vi.hoisted(() => ({
-    boardForSeason: (season?: string) => ({
+const { boardForSeason, sameBoard, slug } = vi.hoisted(() => {
+    const slug = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "")
+    const boardForSeason = (season?: string) => ({
         brandname: "CAPiTA", season,
         name: season === "W2024_2025" ? "OLDER BOARD" : season === "W2025_2026" ? "PREVIOUS BOARD" : "CURRENT BOARD",
         riders: ["MEN"], sizes: ["150", "153W", "156"],
         imageUrl: "/board-150.png",
         imagesBySize: { "150": "/board-150.png", "153W": "/board-153W.png" },
         specs: { "150": { size: 150, wide: false }, "153W": { size: 153, wide: true } },
-    }),
-}))
+    })
+    const sameBoard = (name: string | undefined, boardName: string) =>
+        Boolean(name && (name.toLowerCase() === boardName.toLowerCase() || slug(name) === slug(boardName)))
+    return { boardForSeason, sameBoard, slug }
+})
 
 vi.mock("./db/db", () => ({
-    db: {
-        brands: { toArray: async () => [{ name: "CAPiTA" }, { name: "GNU" }, { name: "Jones" }] },
-        snowboards: {
-            where: ({ season }: { season: string }) => ({
-                filter: (predicate: (board: ReturnType<typeof boardForSeason>) => boolean) => ({
-                    first: async () => {
-                        const board = boardForSeason(season)
-                        return predicate(board) ? board : undefined
-                    },
-                }),
-            }),
-            toArray: async () => [
-            { brandname: "CAPiTA", season: "W2025_2026" },
-            { brandname: "CAPiTA", season: "W2026_2027", name: "AERONAUT LTD", imageUrl: "/aeronaut-ltd.png" },
-            { brandname: "CAPiTA", season: "W2026_2027", name: "INDOOR SURVIVAL", imageUrl: "/indoor-survival.png" },
-            { brandname: "CAPiTA", season: "W2026_2027", name: "D.O.A.", imageUrl: "/doa.png" },
-            { brandname: "GNU", season: "W2024_2025" },
-            { brandname: "Jones", season: "W2026_2027" },
-        ] },
-    },
+    useBrands: () => [{ name: "CAPiTA" }, { name: "GNU" }, { name: "Jones" }],
+    useCatalogs: () => [
+        {
+            brandname: "CAPiTA", slug: "capita", latest: "W2026_2027", added: "2026-10-08",
+            seasons: ["W2024_2025", "W2025_2026", "W2026_2027"], count: 3,
+            sample: { brandname: "CAPiTA", season: "W2026_2027", name: "AERONAUT LTD", slug: "aeronaut-ltd", imageUrl: "/aeronaut-ltd.png" },
+            spotlight: [
+                { brandname: "CAPiTA", season: "W2026_2027", name: "AERONAUT LTD", slug: "aeronaut-ltd", imageUrl: "/aeronaut-ltd.png" },
+                { brandname: "CAPiTA", season: "W2026_2027", name: "INDOOR SURVIVAL", slug: "indoor-survival", imageUrl: "/indoor-survival.png" },
+                { brandname: "CAPiTA", season: "W2026_2027", name: "D.O.A.", slug: "d-o-a", imageUrl: "/doa.png" },
+            ],
+        },
+        {
+            brandname: "Jones", slug: "jones", latest: "W2026_2027", added: "2026-12-01", seasons: ["W2026_2027"], count: 1,
+            sample: { brandname: "Jones", season: "W2026_2027", name: "", slug: "jones-sample" },
+        },
+        {
+            brandname: "GNU", slug: "gnu", latest: "W2024_2025", added: "2026-10-06", seasons: ["W2024_2025"], count: 1,
+            sample: { brandname: "GNU", season: "W2024_2025", name: "", slug: "gnu-sample" },
+        },
+    ],
     useSnowboards: vi.fn(({ season }: { season?: string }) => [boardForSeason(season)]),
     useSeasons: () => ["W2024_2025", "W2025_2026", "W2026_2027"],
+    useSnowboard: (brand: string | undefined, season: string | undefined, name: string | undefined) => {
+        if (brand && slug(brand) !== "capita") return null
+        const board = boardForSeason(season)
+        return sameBoard(name, board.name) ? board : null
+    },
 }))
 
 test("switches the displayed boards when selecting another season", async () => {
@@ -72,7 +82,7 @@ test("opens specifications and returns focus to the board after closing", async 
     const board = screen.getByRole("link", { name: "CURRENT BOARD" })
     board.focus()
     fireEvent.click(board)
-    expect(window.location.hash).toBe("#/capita/W2026_2027/current%20board")
+    expect(window.location.hash).toBe("#/capita/W2026_2027/current-board")
     await screen.findByRole("dialog", { name: "CAPiTA CURRENT BOARD" })
 
     expect(screen.getByRole("columnheader", { name: "Effective edge (mm)" })).toBeInTheDocument()
@@ -112,7 +122,7 @@ test("selects a size from the sheet and resets a scrolled table", async () => {
     expect(tableScroll.scrollLeft).toBe(0)
 })
 
-test("lists the newest catalogs first and marks the section rather than each season", async () => {
+test("lists catalogs by the date they were added, newest first", async () => {
     window.location.hash = "#/"
     render(<App />)
 
@@ -121,8 +131,8 @@ test("lists the newest catalogs first and marks the section rather than each sea
     expect(within(catalogs).getByRole("heading", { name: /Last Updates/ })).toBeInTheDocument()
     expect(within(catalogs).getByTitle("New catalogs")).toHaveTextContent("NEW")
     expect(within(catalogs).getAllByRole("link").map(link => link.getAttribute("href"))).toEqual([
-        "#/capita/W2026_2027",
         "#/jones/W2026_2027",
+        "#/capita/W2026_2027",
         "#/gnu/W2024_2025",
     ])
     expect(within(catalogs).queryByTitle("26/27 season available")).not.toBeInTheDocument()
@@ -271,8 +281,8 @@ test("resolves lowercase catalog URLs to the original brand name", async () => {
     window.history.replaceState(null, "", "#/capita/W2026_2027")
     render(<App />)
     await screen.findByRole("heading", { name: "CAPiTA" })
-    expect(screen.getByRole("link", { name: "CURRENT BOARD" })).toHaveAttribute("href", "#/capita/W2026_2027/current%20board")
+    expect(screen.getByRole("link", { name: "CURRENT BOARD" })).toHaveAttribute("href", "#/capita/W2026_2027/current-board")
     expect(useSnowboards).toHaveBeenCalledWith(
-        { brandname: "CAPiTA", season: "W2026_2027" }, {}, expect.anything()
+        { slug: "capita", season: "W2026_2027" }, {}, expect.anything()
     )
 })

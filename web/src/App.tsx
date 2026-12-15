@@ -10,8 +10,9 @@ import { SizeList } from "./SizeList"
 import "./App.css"
 import "./Catalog.css"
 
-import { useLiveQuery } from "dexie-react-hooks"
-import { db as dexsnowboards, useSnowboards, useSeasons } from "./db/db"
+import { CatalogEntry } from "./db/catalog"
+import { useBrands, useCatalogs, useSnowboard, useSnowboards, useSeasons } from "./db/db"
+import { slug } from "./db/slug"
 
 import { Season, Brand as BrandType, Snowboard, Spec  } from "./db/model"
 
@@ -53,7 +54,9 @@ const theme = {
 
 const imageBaseUrl = "https://storage.yandexcloud.net/snowboardsdb/images"
 
-function snowboardImageUrl({ brandname, season, name, imageUrl }: Snowboard): string {
+function snowboardImageUrl({ brandname, season, name, imageUrl }: {
+    brandname: string, season: string, name: string, imageUrl?: string,
+}): string {
     if (imageUrl) return imageUrl
 
     const extension = brandname === "Roxy" && season === "W2022_2023" && name === "Poppy Package" ? "png" : "jpg"
@@ -75,8 +78,8 @@ function App() {
 // The URL identifies the board; history state keeps the page underneath it.
 type BoardLocationState = { backgroundLocation?: Location, selectedSize?: string }
 
-function boardPath({ brandname, season, name }: Snowboard): string {
-    return `/${[brandname.toLowerCase(), season, name.toLowerCase()].map(encodeURIComponent).join("/")}`
+function boardPath({ brandname, season, name }: { brandname: string, season: string, name: string }): string {
+    return `/${slug(brandname)}/${season}/${slug(name)}`
 }
 
 function AppRoutes() {
@@ -107,14 +110,10 @@ function BoardModal() {
     const navigate = useNavigate()
     const mobile = useMobileLayout()
     const state = location.state as BoardLocationState | null
-    const snowboard = useLiveQuery(() =>
-        dexsnowboards.snowboards.where({ season })
-            .filter(board => board.brandname.toLowerCase() === brand?.toLowerCase() && board.name.toLowerCase() === name?.toLowerCase()).first().then(board => board || null),
-        [brand, season, name]
-    )
+    const snowboard = useSnowboard(brand, season, name)
     const close = () => {
         if (state?.backgroundLocation) navigate(-1)
-        else navigate(`/${encodeURIComponent(brand!)}/${encodeURIComponent(season!)}`, { replace: true })
+        else navigate(`/${slug(brand!)}/${season}`, { replace: true })
     }
 
     return (
@@ -136,13 +135,12 @@ function BoardModal() {
 
 export default App
 
-type BrandSeasons = Record<string, { latest: Season, sample: Snowboard, spotlight?: Snowboard[] }>
+type BrandSeasons = Record<string, CatalogEntry>
 
 const newCatalogSeasons = new Set<Season>([Season.W2025_2026, Season.W2026_2027])
-const capitaSpotlight = ["AERONAUT LTD", "INDOOR SURVIVAL", "D.O.A."]
 
 function brandPath(name: string, season: Season) {
-    return `/${encodeURIComponent(name.toLowerCase())}/${season}`
+    return `/${slug(name)}/${season}`
 }
 
 function ArchiveWordmark({ heading = false }: { heading?: boolean }) {
@@ -151,11 +149,8 @@ function ArchiveWordmark({ heading = false }: { heading?: boolean }) {
 }
 
 function Brands() {
-    const [brands, setBrands] = useState<BrandType[]>([])
-    const brandnames = useLiveQuery(() => dexsnowboards.brands.toArray())
-    useEffect(() => {
-        if (brandnames) setBrands(brandnames)
-    }, [brandnames])
+    const brands = useBrands() ?? []
+    const catalogs = useCatalogs()
 
     useEffect(() => {
         document.title = "Snowboards Archive"
@@ -178,27 +173,10 @@ function Brands() {
         if (numericBrands.length) byLetter.set("#", numericBrands)
         return [...byLetter]
     }, [brands])
-    const brandSeasons = useLiveQuery(async () => {
-        const snowboards = await dexsnowboards.snowboards.toArray()
-        const seasons = snowboards.reduce((seasons, snowboard) => {
-            const current = seasons[snowboard.brandname]
-            const newerSeason = !current || current.latest < snowboard.season
-            seasons[snowboard.brandname] = {
-                latest: newerSeason ? snowboard.season : current.latest,
-                sample: newerSeason ? snowboard : current.sample,
-            }
-            return seasons
-        }, {} as BrandSeasons)
-        const capita = seasons.CAPiTA
-        if (capita) {
-            capita.spotlight = capitaSpotlight.flatMap(name => {
-                const board = snowboards.find(item =>
-                    item.brandname === "CAPiTA" && item.season === capita.latest && item.name === name)
-                return board ? [board] : []
-            })
-        }
-        return seasons
-    })
+    const brandSeasons = useMemo(() => {
+        if (!catalogs) return undefined
+        return Object.fromEntries(catalogs.map(catalog => [catalog.brandname, catalog]))
+    }, [catalogs])
 
     return <BrandIndex groups={groups} brandSeasons={brandSeasons} />
 }
@@ -225,7 +203,10 @@ function BrandIndex({ groups, brandSeasons }: {
         if (left.latest === right.latest) return left.name.localeCompare(right.name)
         return left.latest < right.latest ? 1 : -1
     })
-    const latestCatalogs = catalogs.slice(0, 25)
+    const latestCatalogs = [...catalogs].sort((left, right) => {
+        if (left.added === right.added) return left.name.localeCompare(right.name)
+        return left.added < right.added ? 1 : -1
+    }).slice(0, 25)
     const featured = catalogs.reduce<typeof catalogs[number] | undefined>((mostRecent, catalog) =>
         catalog.sample.name && (!mostRecent || catalog.latest > mostRecent.latest) ? catalog : mostRecent, undefined)
     const groupHeadingId = (letter: string) => `brand-index-${letter === "#" ? "numbers" : letter}`
@@ -372,29 +353,28 @@ function TrapezoidBadge({ background, color = "white", title, children, style }:
 
 function Brand() {
     const { brand: brandParam, season } = useParams()
-    const brands = useLiveQuery(() => dexsnowboards.brands.toArray())
-    const brand = brands?.find(item => item.name.toLowerCase() === brandParam?.toLowerCase())?.name
+    const brands = useBrands()
+    const brandSlug = brandParam ? slug(brandParam) : undefined
+    const brand = brands?.find(item => slug(item.name) === brandSlug)?.name
     const navigate = useNavigate()
-
-    const query = useMemo(() => ({ brandname: brand, season }), [brand, season])
 
     const [ filter, setFilter ] = useState<{ riders?: string[], }>({})
 
-    const snowboards = useSnowboards(query, filter, [ query, filter ])
+    const snowboards = useSnowboards({ slug: brandSlug, season }, filter, [ brandSlug, season, filter ])
 
-    const seasons = useSeasons({ brandname: brand }, [ brand ])
+    const seasons = useSeasons({ slug: brandSlug })
 
     useEffect(() => {
         window.scrollTo(0, 0)
     }, [brandParam, season])
 
     useEffect(() => {
-        if (!brands || !brand || !season) return
+        if (!brand || !season) return
         document.title = `${brand} ${seasonName(season as Season)} · Snowboards Archive`
-    }, [brands, brand, season])
+    }, [brand, season])
 
     const location = useLocation()
-    const openBoard = (snowboard: Snowboard, selectedSize?: string) => {
+    const openBoard = (snowboard: { brandname: string, season: string, name: string }, selectedSize?: string) => {
         navigate(boardPath(snowboard), { state: { backgroundLocation: location, selectedSize } })
     }
 
@@ -417,13 +397,13 @@ function Brand() {
                     aria-label="Seasons and riders"
                 >
                     <Box className="catalog-controls" direction="column" responsive={false} flex={false}>
-                        {brand && Boolean(seasons?.length) && (
+                        {brandSlug && Boolean(seasons?.length) && (
                             <Box className="catalog-filter-row" direction="row" flex={false} responsive={false} role="group" aria-label="Seasons">
                                 {seasons?.map(val => {
                                     const selected = val === season
                                     return (
                                         <AnchorLink
-                                            to={brandPath(brand!, val)}
+                                            to={`/${brandSlug}/${val}`}
                                             key={val}
                                             aria-current={selected ? "page" : undefined}
                                             style={{ textDecoration: "none", flexShrink: 0 }}
