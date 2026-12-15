@@ -498,7 +498,8 @@ function SnowboardDetails({
     initialSize?: string,
     onClickClose?: () => void,
 }) {
-    const { brandname, name, season, specs, sizes, imagesBySize } = snowboard
+    const { brandname, name, season, sizes, imagesBySize } = snowboard
+    const specs = snowboard.specs ?? {}
     const [selectedSize, setSelectedSize] = useState(
         initialSize && sizes.includes(initialSize) ? initialSize : sizes.find(size => imagesBySize?.[size]) || sizes[0]
     )
@@ -563,7 +564,7 @@ function SnowboardDetails({
                             )}
                         </div>
                     </Box>
-                    <Box as="section" className="snowboard-modal-section" flex={false} aria-label="Specifications">
+                    {Object.keys(specs).length > 0 && <Box as="section" className="snowboard-modal-section" flex={false} aria-label="Specifications">
                         <Heading className="snowboard-modal-section-title" level={4} margin={{ top: "none", bottom: "medium" }}>Specifications</Heading>
                         <Box className="snowboard-modal-table" ref={tableScrollRef} overflow={{ horizontal: "auto" }} flex={false}
                             role="region" aria-label="Specifications table" tabIndex={0}>
@@ -572,7 +573,7 @@ function SnowboardDetails({
                                 libtech={brandname === "Lib Tech" && season === Season.W2026_2027}
                                 selectedSize={selectedSize} onSelectSize={setSelectedSize} />
                         </Box>
-                    </Box>
+                    </Box>}
                     {technologies.length > 0 && <Box as="section" className="snowboard-modal-section" flex={false} aria-label="Technologies">
                         <Heading className="snowboard-modal-section-title" level={4} margin={{ top: "none", bottom: "medium" }}>Technologies</Heading>
                         {technologies.map(technology => <Text key={technology} margin={{ bottom: "small" }}>{technology.replace(/_/g, " ")}</Text>)}
@@ -589,7 +590,8 @@ function SpecsTable({ specs, sizes, capita, jones, libtech, selectedSize, onSele
     selectedSize: string, onSelectSize: (size: string) => void,
 }) {
     const detailed = capita || jones
-    const hasSurface = libtech && Object.values(specs).some(spec => spec?.surfaceArea !== undefined)
+    const specRecord = specs ?? {}
+    const hasSurface = libtech && Object.values(specRecord).some(spec => spec?.surfaceArea !== undefined)
     const columns: ColumnConfig<SpecRow>[] = [
         { property: "sizeLabel", header: "Size", primary: true, pin: true,
             render: row => <Text weight="bold" data-selected={row.sizeKey === selectedSize}>{row.sizeLabel}</Text> },
@@ -628,8 +630,8 @@ function SpecsTable({ specs, sizes, capita, jones, libtech, selectedSize, onSele
         ]).map(column => ({ ...column, align: "end" as const })),
     ]
     const entries = jones
-        ? sizes.filter(size => specs[size]).map(size => [size, specs[size]] as const)
-        : Object.entries(specs)
+        ? sizes.filter(size => specRecord[size]).map(size => [size, specRecord[size]] as const)
+        : Object.entries(specRecord)
     if (!detailed) entries.sort(([left], [right]) => left.localeCompare(right))
     const data = entries.map(([key, spec]) => ({
         ...spec, sizeKey: key, sizeLabel: key,

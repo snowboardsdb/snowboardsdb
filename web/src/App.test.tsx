@@ -62,6 +62,9 @@ vi.mock("./db/db", () => ({
     useSnowboards: vi.fn(({ season }: { season?: string }) => [boardForSeason(season)]),
     useSeasons: () => ["W2024_2025", "W2025_2026", "W2026_2027"],
     useSnowboard: (brand: string | undefined, season: string | undefined, name: string | undefined) => {
+        if (slug(name ?? "") === "no-specs") return {
+            brandname: "Lib Tech", season, name: "No Specs", riders: ["MEN"], sizes: ["154", "157"], specs: null,
+        }
         if (brand && slug(brand) !== "capita") return null
         const board = boardForSeason(season)
         return sameBoard(name, board.name) ? board : null
@@ -313,6 +316,15 @@ test("opens the chosen card size and switches images, including after an image e
     fireEvent.click(within(dialog).getByRole("button", { name: "156" }))
     expect(within(dialog).queryByRole("img")).not.toBeInTheDocument()
     expect(within(dialog).getByText("Image unavailable for this size")).toBeInTheDocument()
+})
+
+test("opens a board that has no specs", async () => {
+    window.history.replaceState(null, "", "#/lib-tech/W2022_2023/no-specs")
+    render(<App />)
+    const dialog = await screen.findByRole("dialog", { name: "Lib Tech No Specs" })
+    expect(within(dialog).getByText("2022–2023")).toBeInTheDocument()
+    expect(within(dialog).getByRole("button", { name: "154" })).toBeInTheDocument()
+    expect(within(dialog).queryByRole("region", { name: "Specifications" })).not.toBeInTheDocument()
 })
 
 test("handles a missing board and allows closing the modal", async () => {
