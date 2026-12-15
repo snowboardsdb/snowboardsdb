@@ -90,6 +90,10 @@
     cursor: pointer;
 }
 
+.catalog-bar a.catalog-bar-title:hover {
+    color: var(--catalog-link);
+}
+
 .catalog-title {
     margin: 0;
     padding: 31px 0 0;
