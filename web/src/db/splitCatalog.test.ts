@@ -64,13 +64,13 @@ test("splits source files into an index, lineups without specs, and one file per
         expect(capita).toMatchObject({
             latest: "W2026_2027",
             seasons: ["W2024_2025", "W2025_2026", "W2026_2027"],
-            count: 39,
+            count: 40,
             sample: { name: "THE MATRIARCH", slug: "the-matriarch" },
         })
         expect(capita?.spotlight?.map(board => board.name)).toEqual(["THE MATRIARCH", "MIA BROOKES PRO", "SIDEWINDER"])
         expect(jones).toMatchObject({ sample: { name: "TwinCraft" }, updated: "2026-12-01" })
         expect(libTech).toMatchObject({ latest: "W2026_2027", updated: "2026-12-14", sample: { name: "Apex Orca II" } })
-        expect(capita?.updated).toBe("2026-10-08")
+        expect(capita?.updated).toBe("2026-12-15")
         expect(catalogs.find(catalog => catalog.slug === "gnu")).toMatchObject({
             latest: "W2026_2027",
             count: 25,
@@ -79,12 +79,12 @@ test("splits source files into an index, lineups without specs, and one file per
         })
         expect(catalogs.find(catalog => catalog.slug === "roxy")?.updated).toBe("2026-10-06")
         expect(lastUpdates(catalogs).map(item => `${item.name} ${item.season}`)).toEqual([
+            "CAPiTA W2026_2027",
             "Gnu W2026_2027",
             "Lib Tech W2026_2027",
             "Jones W2026_2027",
             "CAPiTA W2024_2025",
             "CAPiTA W2025_2026",
-            "CAPiTA W2026_2027",
             "Gnu W2022_2023",
             "Jones W2022_2023",
             "Lib Tech W2022_2023",
@@ -95,7 +95,7 @@ test("splits source files into an index, lineups without specs, and one file per
         expect(riderOptions(roxy.boards)).toEqual(["WOMEN", "YOUTH"])
 
         const lineup = JSON.parse(await readFile(path.join(outDir, "lineups/capita/W2026_2027.json"), "utf8"))
-        expect(lineup.boards).toHaveLength(39)
+        expect(lineup.boards).toHaveLength(40)
         expect(lineup.boards.every((board: object) => !("specs" in board) && !("imagesBySize" in board))).toBe(true)
         expect(lineup.boards[0].name).toBe("THE MATRIARCH")
         expect(lineup.features).toEqual({ WOMEN: "mia-brookes-pro", YOUTH: "youth-brigade" })

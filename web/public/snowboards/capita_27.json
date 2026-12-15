@@ -1,5 +1,5 @@
 {
-  "updated": "2026-10-08",
+  "updated": "2026-12-15",
   "boards": [
   {
     "brandname": "CAPiTA",
@@ -773,6 +773,71 @@
       "159W": "https://storage.yandexcloud.net/snowboardsdb/images/CAPiTA/W2026_2027/D.O.A./CAPiTA_W2026_2027_D.O.A._159W.png",
       "161W": "https://storage.yandexcloud.net/snowboardsdb/images/CAPiTA/W2026_2027/D.O.A./CAPiTA_W2026_2027_D.O.A._161W.png",
       "163W": "https://storage.yandexcloud.net/snowboardsdb/images/CAPiTA/W2026_2027/D.O.A./CAPiTA_W2026_2027_D.O.A._163W.png"
+    }
+  },
+  {
+    "brandname": "CAPiTA",
+    "name": "D.O.A. LTD",
+    "season": "W2026_2027",
+    "riders": [
+      "MEN"
+    ],
+    "sizes": [
+      "154",
+      "156",
+      "158"
+    ],
+    "specs": {
+      "154": {
+        "size": 154,
+        "wide": false,
+        "effectiveEdge": 1223,
+        "sidecut": "7.9",
+        "noseWidth": 29.5,
+        "tailWidth": 29.5,
+        "waistWidth": 25.0,
+        "taper": 0.0,
+        "referenceStance": 53.3,
+        "weightMin": 54,
+        "weightMax": 81,
+        "bootSize": "M 8–10"
+      },
+      "156": {
+        "size": 156,
+        "wide": false,
+        "effectiveEdge": 1234,
+        "sidecut": "8",
+        "noseWidth": 29.8,
+        "tailWidth": 29.8,
+        "waistWidth": 25.2,
+        "taper": 0.0,
+        "referenceStance": 55.9,
+        "weightMin": 59,
+        "weightMax": 86,
+        "bootSize": "M 8–10"
+      },
+      "158": {
+        "size": 158,
+        "wide": false,
+        "effectiveEdge": 1256,
+        "sidecut": "8.1",
+        "noseWidth": 30.0,
+        "tailWidth": 30.0,
+        "waistWidth": 25.4,
+        "taper": 0.0,
+        "referenceStance": 55.9,
+        "weightMin": 63,
+        "weightMax": 90,
+        "bootSize": "M 8–10"
+      }
+    },
+    "type": "SNOWBOARD",
+    "imageUrl": "https://storage.yandexcloud.net/snowboardsdb/images/CAPiTA/W2026_2027/D.O.A.%20LTD/CAPiTA_W2026_2027_D.O.A.%20LTD_154.png",
+    "sourceUrl": "https://capitasnowboarding.com/products/capita-d-o-a-ltd-cocard-mens-snowboard-2027",
+    "imagesBySize": {
+      "154": "https://storage.yandexcloud.net/snowboardsdb/images/CAPiTA/W2026_2027/D.O.A.%20LTD/CAPiTA_W2026_2027_D.O.A.%20LTD_154.png",
+      "156": "https://storage.yandexcloud.net/snowboardsdb/images/CAPiTA/W2026_2027/D.O.A.%20LTD/CAPiTA_W2026_2027_D.O.A.%20LTD_156.png",
+      "158": "https://storage.yandexcloud.net/snowboardsdb/images/CAPiTA/W2026_2027/D.O.A.%20LTD/CAPiTA_W2026_2027_D.O.A.%20LTD_158.png"
     }
   },
   {
