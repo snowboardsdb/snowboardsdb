@@ -5,6 +5,8 @@
     --catalog-secondary-accent: #dcece4;
     --catalog-accent-text: color-mix(in srgb, var(--catalog-accent) 80%, black);
     --catalog-on-accent: #fff;
+    --mobile-sheet-top-gap: max(12px, env(safe-area-inset-top));
+    --mobile-sheet-radius: 28px;
 }
 
 .snowboard-modal[role="dialog"] {
@@ -289,15 +291,14 @@ div:has(> .snowboard-modal--mobile[role="dialog"]) {
 
 .snowboard-modal--mobile[role="dialog"] {
     --modal-inset: 20px;
-    --sheet-top-gap: max(12px, env(safe-area-inset-top));
-    --sheet-toolbar-space: max(0px, calc(100lvh - 100dvh));
+    --sheet-toolbar-space: max(env(safe-area-inset-bottom, 0px), calc(100lvh - 100dvh));
     width: 100%;
     max-width: 100%;
-    inset-block-start: var(--sheet-top-gap);
+    inset-block-start: var(--mobile-sheet-top-gap);
     inset-block-end: calc(-1 * var(--sheet-toolbar-space));
     height: auto;
     max-height: none;
-    border-radius: 28px 28px 0 0;
+    border-radius: var(--mobile-sheet-radius) var(--mobile-sheet-radius) 0 0;
     font-size: 17px;
 }
 
@@ -307,17 +308,23 @@ div:has(> .snowboard-modal--mobile[role="dialog"]) {
     left: max(14px, env(safe-area-inset-left));
 }
 
-html:has(.snowboard-modal--mobile[role="dialog"]),
-.snowboard-modal--mobile .snowboard-modal-document {
-    overscroll-behavior-y: none;
+html.mobile-snowboard-modal-open {
+    background: #fff;
+}
+
+/* Keep the catalog visible around the top corners of the sheet only. */
+.mobile-snowboard-modal-open .catalog {
+    --catalog-peek-end: calc(var(--snowboard-overlay-top) + var(--mobile-sheet-top-gap) + var(--mobile-sheet-radius));
+    clip-path: inset(0 0 max(0px, calc(100% - var(--catalog-peek-end))) 0);
 }
 
 .snowboard-modal--mobile .snowboard-modal-document {
+    background: linear-gradient(var(--sheet-hero-edge) 112px, var(--sheet-background) 192px);
     scroll-padding-block: 66px 16px;
 }
 
 .snowboard-modal--mobile .snowboard-modal-content {
-    padding-bottom: max(32px, env(safe-area-inset-bottom), calc(var(--sheet-toolbar-space) + 16px));
+    padding-bottom: max(32px, calc(var(--sheet-toolbar-space) + 16px), calc(100lvh - 100svh + 16px));
 }
 
 .snowboard-modal--mobile .snowboard-modal-hero {
