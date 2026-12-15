@@ -51,6 +51,10 @@ export function useCatalogs(): CatalogEntry[] | undefined {
     return useJson<CatalogEntry[]>("/snowboards/catalog/catalogs.json")
 }
 
+export function useLineup(brandSlug?: string, season?: string) {
+    return useJson<LineupFile>(brandSlug && season ? lineupUrl(brandSlug, season) : undefined)
+}
+
 export function useSnowboards(
     query: { slug?: string, brandname?: string, season?: string },
     filter: { riders?: string[] },

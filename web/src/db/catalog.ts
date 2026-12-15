@@ -53,6 +53,13 @@ export type LineupFile = {
     features?: Record<string, string>
 }
 
+const riderOrder = ["MEN", "WOMEN", "YOUTH"]
+
+export function riderOptions(boards: { riders?: string[] }[]): string[] {
+    const present = new Set(boards.flatMap(board => board.riders ?? []))
+    return riderOrder.filter(option => present.has(option))
+}
+
 export function withRiderFeature<T extends { slug: string }>(boards: T[], featureSlug?: string): T[] {
     if (!featureSlug) return boards
     const index = boards.findIndex(board => board.slug === featureSlug)

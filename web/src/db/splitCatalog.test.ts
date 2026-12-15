@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url"
 
 import { expect, test } from "vitest"
 
-import { boardUrl, lastUpdates, lineupUrl, withRiderFeature } from "./catalog"
+import { boardUrl, lastUpdates, lineupUrl, riderOptions, withRiderFeature } from "./catalog"
 import { splitCatalog } from "../../scripts/split-catalog.ts"
 import { slug } from "./slug"
 
@@ -18,6 +18,11 @@ test("slug keeps letters, digits, and single hyphens", () => {
     expect(slug("Mind Expander 2.0")).toBe("mind-expander-2-0")
     expect(slug("lib-tech")).toBe("lib-tech")
     expect(slug("current board")).toBe("current-board")
+})
+
+test("rider options follow the boards in a season", () => {
+    expect(riderOptions([{ riders: ["WOMEN"] }, { riders: ["YOUTH"] }, { riders: ["WOMEN"] }])).toEqual(["WOMEN", "YOUTH"])
+    expect(riderOptions([{ riders: ["YOUTH"] }, { riders: ["MEN", "WOMEN"] }])).toEqual(["MEN", "WOMEN", "YOUTH"])
 })
 
 test("rider feature moves the named board to the front of a filtered lineup", () => {
@@ -71,6 +76,9 @@ test("splits source files into an index, lineups without specs, and one file per
             "Lib Tech W2022_2023",
             "Roxy W2022_2023",
         ])
+        const roxy = JSON.parse(await readFile(path.join(outDir, "lineups/roxy/W2022_2023.json"), "utf8"))
+        expect(roxy.boards.find((board: { name: string }) => board.name === "Poppy Package")?.riders).toEqual(["YOUTH"])
+        expect(riderOptions(roxy.boards)).toEqual(["WOMEN", "YOUTH"])
 
         const lineup = JSON.parse(await readFile(path.join(outDir, "lineups/capita/W2026_2027.json"), "utf8"))
         expect(lineup.boards).toHaveLength(39)

@@ -10,8 +10,8 @@ import { SizeList } from "./SizeList"
 import "./App.css"
 import "./Catalog.css"
 
-import { CatalogEntry, lastUpdates } from "./db/catalog"
-import { useBrands, useCatalogs, useSnowboard, useSnowboards, useSeasons } from "./db/db"
+import { CatalogEntry, lastUpdates, riderOptions } from "./db/catalog"
+import { useBrands, useCatalogs, useLineup, useSnowboard, useSnowboards, useSeasons } from "./db/db"
 import { slug } from "./db/slug"
 
 import { Season, Brand as BrandType, Snowboard, Spec  } from "./db/model"
@@ -185,6 +185,7 @@ function BrandIndex({ groups, brandSeasons }: {
     groups: [string, BrandType[]][],
     brandSeasons?: BrandSeasons,
 }) {
+    const location = useLocation()
     const shortcutsRef = useRef<HTMLUListElement>(null)
     useEffect(() => {
         const resetShortcuts = () => {
@@ -192,9 +193,14 @@ function BrandIndex({ groups, brandSeasons }: {
             if (list) list.scrollLeft = 0
         }
         window.addEventListener("scroll", resetShortcuts, { passive: true })
-        window.scrollTo(0, 0)
+        if (location.hash !== "#index") window.scrollTo(0, 0)
         return () => window.removeEventListener("scroll", resetShortcuts)
-    }, [])
+    }, [location.hash])
+
+    useEffect(() => {
+        if (location.hash !== "#index") return
+        document.getElementById("index")?.scrollIntoView({ block: "start" })
+    }, [location.hash, groups, brandSeasons])
 
     const catalogs = groups.flatMap(([, brands]) => brands.flatMap(({ name }) => {
         const catalog = brandSeasons?.[name]
@@ -235,7 +241,7 @@ function BrandIndex({ groups, brandSeasons }: {
             <header className="catalog-bar">
                 <div className="catalog-page">
                     <ArchiveWordmark heading />
-                    <button type="button" aria-controls="brand-index-title" onClick={() => jumpToHeading("brand-index-title")}>
+                    <button type="button" aria-controls="index" onClick={() => jumpToHeading("index")}>
                         Index A–Z
                     </button>
                 </div>
@@ -288,9 +294,9 @@ function BrandIndex({ groups, brandSeasons }: {
                     </section>
                 )}
             </div>
-            <section className="brand-index-directory" aria-labelledby="brand-index-title">
+            <section className="brand-index-directory" aria-labelledby="index">
                 <div className="catalog-page">
-                    <h2 id="brand-index-title" tabIndex={-1}>Index</h2>
+                    <h2 id="index" tabIndex={-1}>Index</h2>
                     {groups.length > 0 && (
                         <nav className="brand-index-letters" aria-label="Jump to letter">
                             {groups.map(([letter]) => (
@@ -357,9 +363,19 @@ function Brand() {
 
     const [ filter, setFilter ] = useState<{ riders?: string[], }>({})
 
+    const lineup = useLineup(brandSlug, season)
+    const riders = useMemo(() => lineup ? riderOptions(lineup.boards) : undefined, [lineup])
     const snowboards = useSnowboards({ slug: brandSlug, season }, filter, [ brandSlug, season, filter ])
 
+    useEffect(() => {
+        const selected = filter.riders?.[0]
+        if (riders && selected && !riders.includes(selected)) {
+            setFilter(current => ({ ...current, riders: undefined }))
+        }
+    }, [filter.riders, riders])
+
     const seasons = useSeasons({ slug: brandSlug })
+    const seasonFilters = useMemo(() => [...(seasons ?? [])].sort().reverse(), [seasons])
 
     useEffect(() => {
         window.scrollTo(0, 0)
@@ -380,7 +396,7 @@ function Brand() {
             <header className="catalog-bar">
                 <div className="catalog-page">
                     <ArchiveWordmark />
-                    <Link className="catalog-back" to="/">
+                    <Link className="catalog-back" to={{ pathname: "/", hash: "#index" }}>
                         <FormPrevious size="18px" aria-hidden="true" />
                         Index A–Z
                     </Link>
@@ -394,9 +410,9 @@ function Brand() {
                     aria-label="Seasons and riders"
                 >
                     <Box className="catalog-controls" direction="column" responsive={false} flex={false}>
-                        {brandSlug && Boolean(seasons?.length) && (
+                        {brandSlug && Boolean(seasonFilters.length) && (
                             <Box className="catalog-filter-row" direction="row" flex={false} responsive={false} role="group" aria-label="Seasons">
-                                {seasons?.map(val => {
+                                {seasonFilters.map(val => {
                                     const selected = val === season
                                     return (
                                         <AnchorLink
@@ -414,10 +430,13 @@ function Brand() {
                                 })}
                             </Box>
                         )}
-                        <Riders
-                            value={filter.riders?.[0]}
-                            onChangeRiders={rider => setFilter({ ...filter, riders: rider ? [rider] : undefined })}
-                        />
+                        {riders && riders.length > 0 && (
+                            <Riders
+                                options={riders}
+                                value={filter.riders?.[0]}
+                                onChangeRiders={rider => setFilter({ ...filter, riders: rider ? [rider] : undefined })}
+                            />
+                        )}
                     </Box>
                 </Box>
                 <div className="catalog-lineup-heading">
@@ -683,16 +702,18 @@ function JonesSpecsTable({
 }
 
 function Riders({
+    options,
     value,
     onChangeRiders,
 }: {
+    options: string[],
     value?: string,
     onChangeRiders?: (value: string | undefined) => void,
 }) {
     return (
         <Box className="catalog-filter-row catalog-rider-filters" direction="row"
             flex={false} responsive={false} role="group" aria-label="Riders">
-            {["MEN", "WOMEN", "YOUTH"].map(option => (
+            {options.map(option => (
                 <Button
                     key={option}
                     plain

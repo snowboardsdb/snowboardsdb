@@ -2,7 +2,7 @@ import React from "react"
 import { expect, test, vi } from "vitest"
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react"
 import App from "./App"
-import { useSnowboards } from "./db/db"
+import { useLineup, useSnowboards } from "./db/db"
 
 const { boardForSeason, sameBoard, slug } = vi.hoisted(() => {
     const slug = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "")
@@ -52,6 +52,13 @@ vi.mock("./db/db", () => ({
             ],
         },
     ],
+    useLineup: vi.fn(() => ({
+        boards: [
+            { riders: ["MEN"] },
+            { riders: ["WOMEN"] },
+            { riders: ["YOUTH"] },
+        ],
+    })),
     useSnowboards: vi.fn(({ season }: { season?: string }) => [boardForSeason(season)]),
     useSeasons: () => ["W2024_2025", "W2025_2026", "W2026_2027"],
     useSnowboard: (brand: string | undefined, season: string | undefined, name: string | undefined) => {
@@ -69,6 +76,8 @@ test("switches the displayed boards when selecting another season", async () => 
     await waitFor(() => expect(document.title).toBe("CAPiTA 26/27 · Snowboards Archive"))
     expect(screen.getByRole("link", { name: "26/27" })).toHaveAttribute("aria-current", "page")
     expect(screen.getByRole("link", { name: "26/27" })).toHaveStyle({ textDecoration: "none" })
+    expect(within(screen.getByRole("group", { name: "Seasons" })).getAllByRole("link").map(link => link.textContent))
+        .toEqual(["26/27", "25/26", "24/25"])
     fireEvent.click(screen.getByRole("link", { name: "25/26" }))
 
     expect(screen.getByText("PREVIOUS BOARD")).toBeInTheDocument()
@@ -221,6 +230,23 @@ test("toggles rider filters off and clears the query filter", () => {
     expect(useSnowboards).toHaveBeenLastCalledWith(expect.anything(), { riders: undefined }, expect.anything())
 })
 
+test("hides rider filters the season does not include", () => {
+    vi.mocked(useLineup).mockReturnValue({
+        boards: [{ riders: ["WOMEN"] }, { riders: ["YOUTH"] }],
+    })
+    window.location.hash = "#/roxy/W2022_2023"
+    try {
+        render(<App />)
+        expect(screen.queryByRole("button", { name: "MEN" })).not.toBeInTheDocument()
+        expect(screen.getByRole("button", { name: "WOMEN" })).toBeInTheDocument()
+        expect(screen.getByRole("button", { name: "YOUTH" })).toBeInTheDocument()
+    } finally {
+        vi.mocked(useLineup).mockReturnValue({
+            boards: [{ riders: ["MEN"] }, { riders: ["WOMEN"] }, { riders: ["YOUTH"] }],
+        })
+    }
+})
+
 test("returns to the index from the header title", async () => {
     window.location.hash = "#/CAPiTA/W2026_2027"
     render(<App />)
@@ -233,12 +259,21 @@ test("returns to the index from the header title", async () => {
 
 test("returns to the brands page using the back button", async () => {
     window.location.hash = "#/CAPiTA/W2026_2027"
-    render(<App />)
+    HTMLElement.prototype.scrollIntoView = () => {}
+    const scrollIntoView = vi.spyOn(HTMLElement.prototype, "scrollIntoView")
+    try {
+        render(<App />)
 
-    fireEvent.click(screen.getByRole("link", { name: "Index A–Z" }))
-    expect(window.location.hash).toBe("#/")
-    await waitFor(() => expect(screen.getByRole("heading", { name: "Snowboards Archive" })).toBeInTheDocument())
-    expect(document.title).toBe("Snowboards Archive")
+        fireEvent.click(screen.getByRole("link", { name: "Index A–Z" }))
+        expect(window.location.hash).toBe("#/#index")
+        const index = await screen.findByRole("heading", { name: "Index" })
+        expect(index).toHaveAttribute("id", "index")
+        expect(scrollIntoView.mock.instances).toContain(index)
+        expect(document.title).toBe("Snowboards Archive")
+    } finally {
+        scrollIntoView.mockRestore()
+        delete HTMLElement.prototype.scrollIntoView
+    }
 })
 
 
