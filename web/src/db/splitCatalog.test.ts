@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url"
 
 import { expect, test } from "vitest"
 
-import { boardUrl, lineupUrl, withRiderFeature } from "./catalog"
+import { boardUrl, lastUpdates, lineupUrl, withRiderFeature } from "./catalog"
 import { splitCatalog } from "../../scripts/split-catalog.ts"
 import { slug } from "./slug"
 
@@ -59,6 +59,18 @@ test("splits source files into an index, lineups without specs, and one file per
             sample: { name: "S Corp", slug: "s-corp" },
         })
         expect(catalogs.find(catalog => catalog.slug === "roxy")?.added).toBe("2026-10-06")
+        expect(lastUpdates(catalogs).map(item => `${item.name} ${item.season}`)).toEqual([
+            "Gnu W2026_2027",
+            "Lib Tech W2026_2027",
+            "Jones W2026_2027",
+            "CAPiTA W2024_2025",
+            "CAPiTA W2025_2026",
+            "CAPiTA W2026_2027",
+            "Gnu W2022_2023",
+            "Jones W2022_2023",
+            "Lib Tech W2022_2023",
+            "Roxy W2022_2023",
+        ])
 
         const lineup = JSON.parse(await readFile(path.join(outDir, "lineups/capita/W2026_2027.json"), "utf8"))
         expect(lineup.boards).toHaveLength(39)

@@ -9,6 +9,12 @@ export type CatalogSample = {
     imageUrl?: string
 }
 
+export type CatalogUpdate = {
+    season: Season
+    added: string
+    sample: CatalogSample
+}
+
 export type CatalogEntry = {
     brandname: string
     slug: string
@@ -18,6 +24,21 @@ export type CatalogEntry = {
     count: number
     sample: CatalogSample
     spotlight?: CatalogSample[]
+    updates: CatalogUpdate[]
+}
+
+export function lastUpdates<T extends { brandname: string, updates?: CatalogUpdate[] }>(catalogs: T[]) {
+    return catalogs.flatMap(catalog => (catalog.updates ?? []).map(update => ({
+        name: catalog.brandname,
+        season: update.season,
+        added: update.added,
+        sample: update.sample,
+    }))).sort((left, right) => {
+        if (left.added !== right.added) return left.added < right.added ? 1 : -1
+        const byName = left.name.localeCompare(right.name)
+        if (byName) return byName
+        return left.season < right.season ? -1 : left.season > right.season ? 1 : 0
+    })
 }
 
 export type LineupCard = Omit<Snowboard, "specs" | "imagesBySize"> & {

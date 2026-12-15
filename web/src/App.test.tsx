@@ -26,6 +26,11 @@ vi.mock("./db/db", () => ({
             brandname: "CAPiTA", slug: "capita", latest: "W2026_2027", added: "2026-10-08",
             seasons: ["W2024_2025", "W2025_2026", "W2026_2027"], count: 3,
             sample: { brandname: "CAPiTA", season: "W2026_2027", name: "THE MATRIARCH", slug: "the-matriarch", imageUrl: "/the-matriarch.png" },
+            updates: [
+                { season: "W2026_2027", added: "2026-10-08", sample: { brandname: "CAPiTA", season: "W2026_2027", name: "THE MATRIARCH", slug: "the-matriarch", imageUrl: "/the-matriarch.png" } },
+                { season: "W2025_2026", added: "2026-10-09", sample: { brandname: "CAPiTA", season: "W2025_2026", name: "DARK HORSE", slug: "dark-horse", imageUrl: "/dark-horse.png" } },
+                { season: "W2024_2025", added: "2026-10-09", sample: { brandname: "CAPiTA", season: "W2024_2025", name: "AERONAUT", slug: "aeronaut", imageUrl: "/aeronaut.png" } },
+            ],
             spotlight: [
                 { brandname: "CAPiTA", season: "W2026_2027", name: "THE MATRIARCH", slug: "the-matriarch", imageUrl: "/the-matriarch.png" },
                 { brandname: "CAPiTA", season: "W2026_2027", name: "SIDEWINDER", slug: "sidewinder", imageUrl: "/sidewinder.png" },
@@ -35,10 +40,16 @@ vi.mock("./db/db", () => ({
         {
             brandname: "Jones", slug: "jones", latest: "W2026_2027", added: "2026-12-01", seasons: ["W2026_2027"], count: 1,
             sample: { brandname: "Jones", season: "W2026_2027", name: "", slug: "jones-sample" },
+            updates: [
+                { season: "W2026_2027", added: "2026-12-01", sample: { brandname: "Jones", season: "W2026_2027", name: "", slug: "jones-sample" } },
+            ],
         },
         {
             brandname: "GNU", slug: "gnu", latest: "W2024_2025", added: "2026-10-06", seasons: ["W2024_2025"], count: 1,
             sample: { brandname: "GNU", season: "W2024_2025", name: "", slug: "gnu-sample" },
+            updates: [
+                { season: "W2024_2025", added: "2026-10-06", sample: { brandname: "GNU", season: "W2024_2025", name: "", slug: "gnu-sample" } },
+            ],
         },
     ],
     useSnowboards: vi.fn(({ season }: { season?: string }) => [boardForSeason(season)]),
@@ -132,6 +143,8 @@ test("lists catalogs by the date they were added, newest first", async () => {
     expect(within(catalogs).getByTitle("New catalogs")).toHaveTextContent("NEW")
     expect(within(catalogs).getAllByRole("link").map(link => link.getAttribute("href"))).toEqual([
         "#/jones/W2026_2027",
+        "#/capita/W2024_2025",
+        "#/capita/W2025_2026",
         "#/capita/W2026_2027",
         "#/gnu/W2024_2025",
     ])
@@ -179,7 +192,7 @@ test("mounts the mobile home page in Strict Mode when scrollTo returns a promise
     try {
         render(<React.StrictMode><App /></React.StrictMode>)
         const catalogs = await screen.findByRole("region", { name: /Last Updates/ })
-        expect(within(catalogs).getByRole("link", { name: /CAPiTA/ })).toBeInTheDocument()
+        expect(within(catalogs).getAllByRole("link", { name: /CAPiTA/ }).length).toBeGreaterThan(0)
         expect(scrollTo).toHaveBeenCalledWith(0, 0)
     } finally {
         scrollTo.mockRestore()

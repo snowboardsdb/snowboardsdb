@@ -82,6 +82,11 @@ export async function splitCatalog(sourceDir: string, outDir: string) {
             return board ? [sampleOf(board)] : []
         })
         const brandSlug = slug(group.brandname)
+        const updates = [...group.bySeason.entries()].map(([season, boards]) => ({
+            season,
+            added: addedOn(brandSlug, season),
+            sample: sampleOf(boards[0]),
+        }))
         catalogs.push({
             brandname: group.brandname,
             slug: brandSlug,
@@ -90,9 +95,9 @@ export async function splitCatalog(sourceDir: string, outDir: string) {
             added: addedOn(brandSlug, latest),
             count: latestBoards.length,
             sample: sampleOf(sample),
+            updates,
             ...(spotlight.length ? { spotlight } : {}),
         })
-        for (const season of group.seasons) addedOn(brandSlug, season)
 
         for (const [season, boards] of group.bySeason) {
             const seen = new Set<string>()

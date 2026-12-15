@@ -10,7 +10,7 @@ import { SizeList } from "./SizeList"
 import "./App.css"
 import "./Catalog.css"
 
-import { CatalogEntry } from "./db/catalog"
+import { CatalogEntry, lastUpdates } from "./db/catalog"
 import { useBrands, useCatalogs, useSnowboard, useSnowboards, useSeasons } from "./db/db"
 import { slug } from "./db/slug"
 
@@ -203,10 +203,7 @@ function BrandIndex({ groups, brandSeasons }: {
         if (left.latest === right.latest) return left.name.localeCompare(right.name)
         return left.latest < right.latest ? 1 : -1
     })
-    const latestCatalogs = [...catalogs].sort((left, right) => {
-        if (left.added === right.added) return left.name.localeCompare(right.name)
-        return left.added < right.added ? 1 : -1
-    }).slice(0, 25)
+    const latestCatalogs = lastUpdates(catalogs).slice(0, 25)
     const featured = catalogs.reduce<typeof catalogs[number] | undefined>((mostRecent, catalog) =>
         catalog.sample.name && (!mostRecent || catalog.latest > mostRecent.latest) ? catalog : mostRecent, undefined)
     const groupHeadingId = (letter: string) => `brand-index-${letter === "#" ? "numbers" : letter}`
@@ -248,7 +245,7 @@ function BrandIndex({ groups, brandSeasons }: {
                     <section className="catalog-shortcuts" aria-labelledby="available-catalogs">
                         <h2 id="available-catalogs">
                             Last Updates
-                            {latestCatalogs.some(catalog => newCatalogSeasons.has(catalog.latest)) && (
+                            {latestCatalogs.some(catalog => newCatalogSeasons.has(catalog.season)) && (
                                 <TrapezoidBadge background="#e53935" title="New catalogs" style={{
                                     display: "inline-block",
                                     marginInlineStart: 2,
@@ -259,12 +256,12 @@ function BrandIndex({ groups, brandSeasons }: {
                             )}
                         </h2>
                         <ul className="catalog-shortcuts-list" ref={shortcutsRef}>
-                            {latestCatalogs.map(({ name, latest, sample }) => (
-                                <li key={name}>
-                                    <Link to={brandPath(name, latest)}>
+                            {latestCatalogs.map(({ name, season, sample }) => (
+                                <li key={`${name}-${season}`}>
+                                    <Link to={brandPath(name, season)}>
                                         {sample.name && <Image src={snowboardImageUrl(sample)} fallback="/snowboards/blank.png" fit="contain" alt="" />}
                                         <span>{name}</span>
-                                        <span className="catalog-shortcut-season">{seasonName(latest)}</span>
+                                        <span className="catalog-shortcut-season">{seasonName(season)}</span>
                                     </Link>
                                 </li>
                             ))}
