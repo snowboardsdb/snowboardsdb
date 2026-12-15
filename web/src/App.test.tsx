@@ -330,7 +330,7 @@ test("opens a board that has no specs", async () => {
 test("handles a missing board and allows closing the modal", async () => {
     window.history.replaceState(null, "", "#/capita/W2026_2027/missing")
     render(<App />)
-    await screen.findByText("Snowboard not found")
+    await screen.findByText("Not found")
     fireEvent.click(screen.getByRole("button", { name: "Close" }))
     await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument())
     expect(window.location.hash).toBe("#/capita/W2026_2027")

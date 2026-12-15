@@ -124,9 +124,9 @@ function BoardModal() {
             {snowboard ?
                 <SnowboardDetails key={boardPath(snowboard)} snowboard={snowboard}
                     initialSize={state?.selectedSize} onClickClose={close} /> :
-                <Box pad="medium" gap="medium">
-                    <Text>{snowboard === undefined ? "Loading snowboard…" : "Snowboard not found"}</Text>
-                    <Button label="Close" onClick={close} />
+                <Box className="snowboard-modal-missing" fill align="center" justify="center">
+                    <Button className="snowboard-modal-close" icon={<FormClose aria-hidden="true" />} aria-label="Close" onClick={close} />
+                    <Text>{snowboard === undefined ? "Loading snowboard…" : "Not found"}</Text>
                 </Box>
             }
         </Layer>

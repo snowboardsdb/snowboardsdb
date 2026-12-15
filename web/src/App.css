@@ -29,8 +29,10 @@
     font: 16px/1.45 var(--mobile-font);
 }
 
-.snowboard-modal .snowboard-modal-details {
+.snowboard-modal .snowboard-modal-details,
+.snowboard-modal .snowboard-modal-missing {
     position: relative;
+    height: 100%;
     padding: 0;
 }
 
