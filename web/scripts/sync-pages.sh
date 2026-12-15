@@ -14,7 +14,7 @@ if [[ ! -f "$web_dir/build/index.html" ]]; then
   exit 1
 fi
 
-rsync -a --delete \
+rsync -a --checksum --delete \
   --exclude='/.git/' \
   --exclude='/.gitignore' \
   --exclude='/CNAME' \
