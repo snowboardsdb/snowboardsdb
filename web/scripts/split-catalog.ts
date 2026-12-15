@@ -53,7 +53,7 @@ export async function splitCatalog(sourceDir: string, outDir: string) {
     const groups = new Map<string, {
         brandname: string
         seasons: Snowboard["season"][]
-        bySeason: Map<string, { updated: string, boards: Snowboard[] }>
+        bySeason: Map<Snowboard["season"], { updated: string, boards: Snowboard[] }>
     }>()
 
     for (const file of files) {

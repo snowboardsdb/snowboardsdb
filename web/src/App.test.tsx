@@ -2,7 +2,9 @@ import React from "react"
 import { expect, test, vi } from "vitest"
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react"
 import App from "./App"
+import { LineupFile } from "./db/catalog"
 import { useLineup, useSnowboards } from "./db/db"
+import { Rider } from "./db/model"
 
 const { boardForSeason, sameBoard, slug } = vi.hoisted(() => {
     const slug = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "")
@@ -235,8 +237,8 @@ test("toggles rider filters off and clears the query filter", () => {
 
 test("hides rider filters the season does not include", () => {
     vi.mocked(useLineup).mockReturnValue({
-        boards: [{ riders: ["WOMEN"] }, { riders: ["YOUTH"] }],
-    })
+        boards: [{ riders: [Rider.WOMEN] }, { riders: [Rider.YOUTH] }],
+    } as LineupFile)
     window.location.hash = "#/roxy/W2022_2023"
     try {
         render(<App />)
@@ -245,8 +247,8 @@ test("hides rider filters the season does not include", () => {
         expect(screen.getByRole("button", { name: "YOUTH" })).toBeInTheDocument()
     } finally {
         vi.mocked(useLineup).mockReturnValue({
-            boards: [{ riders: ["MEN"] }, { riders: ["WOMEN"] }, { riders: ["YOUTH"] }],
-        })
+            boards: [{ riders: [Rider.MEN] }, { riders: [Rider.WOMEN] }, { riders: [Rider.YOUTH] }],
+        } as LineupFile)
     }
 })
 
@@ -275,7 +277,7 @@ test("returns to the brands page using the back button", async () => {
         expect(document.title).toBe("Snowboards Archive")
     } finally {
         scrollIntoView.mockRestore()
-        delete HTMLElement.prototype.scrollIntoView
+        Reflect.deleteProperty(HTMLElement.prototype, "scrollIntoView")
     }
 })
 
