@@ -67,7 +67,7 @@ test("splits source files into an index, lineups without specs, and one file per
             count: 39,
             sample: { name: "THE MATRIARCH", slug: "the-matriarch" },
         })
-        expect(capita?.spotlight?.map(board => board.name)).toEqual(["THE MATRIARCH", "SIDEWINDER", "MIA BROOKES PRO"])
+        expect(capita?.spotlight?.map(board => board.name)).toEqual(["THE MATRIARCH", "MIA BROOKES PRO", "SIDEWINDER"])
         expect(jones).toMatchObject({ sample: { name: "TwinCraft" }, updated: "2026-12-01" })
         expect(libTech).toMatchObject({ latest: "W2026_2027", updated: "2026-12-14", sample: { name: "Apex Orca II" } })
         expect(capita?.updated).toBe("2026-10-08")

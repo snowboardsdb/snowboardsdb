@@ -33,8 +33,8 @@ vi.mock("./db/db", () => ({
             ],
             spotlight: [
                 { brandname: "CAPiTA", season: "W2026_2027", name: "THE MATRIARCH", slug: "the-matriarch", imageUrl: "/the-matriarch.png" },
-                { brandname: "CAPiTA", season: "W2026_2027", name: "SIDEWINDER", slug: "sidewinder", imageUrl: "/sidewinder.png" },
                 { brandname: "CAPiTA", season: "W2026_2027", name: "MIA BROOKES PRO", slug: "mia-brookes-pro", imageUrl: "/mia-brookes-pro.png" },
+                { brandname: "CAPiTA", season: "W2026_2027", name: "SIDEWINDER", slug: "sidewinder", imageUrl: "/sidewinder.png" },
             ],
         },
         {
@@ -166,8 +166,8 @@ test("lists catalogs by the date they were updated, newest first", async () => {
     const spotlight = screen.getByRole("link", { name: "View CAPiTA lineup" })
     expect([...spotlight.querySelectorAll("img")].map(image => image.getAttribute("src"))).toEqual([
         "/the-matriarch.png",
-        "/sidewinder.png",
         "/mia-brookes-pro.png",
+        "/sidewinder.png",
     ])
 })
 

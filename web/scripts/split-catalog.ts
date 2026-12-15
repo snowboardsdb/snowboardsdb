@@ -5,7 +5,7 @@ import type { Snowboard } from "../src/db/model.ts"
 import { slug } from "../src/db/slug.ts"
 
 const spotlightNames: Record<string, string[]> = {
-    CAPiTA: ["THE MATRIARCH", "SIDEWINDER", "MIA BROOKES PRO"],
+    CAPiTA: ["THE MATRIARCH", "MIA BROOKES PRO", "SIDEWINDER"],
 }
 
 const riderFeatureNames: Record<string, Record<string, string>> = {
