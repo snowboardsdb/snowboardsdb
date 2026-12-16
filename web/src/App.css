@@ -313,7 +313,7 @@ html:has(.snowboard-page) {
 .snowboard-page .snowboard-modal-close {
     position: fixed;
     z-index: 6;
-    top: calc(env(safe-area-inset-top, 0px) + 14px);
+    top: 14px;
     left: max(14px, env(safe-area-inset-left));
     box-sizing: border-box;
 }
