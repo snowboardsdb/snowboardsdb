@@ -96,7 +96,8 @@ function AppRoutes() {
 
     useLayoutEffect(() => {
         const catalog = catalogRef.current
-        if (!boardPage || !catalog) return
+        const page = boardPageRef.current
+        if (!boardPage || !catalog || !page) return
 
         const catalogScroll = window.scrollY
         const focused = document.activeElement
@@ -104,9 +105,13 @@ function AppRoutes() {
         window.history.scrollRestoration = "manual"
         catalog.hidden = true
         window.scrollTo(0, 0)
-        boardPageRef.current?.focus({ preventScroll: true })
+        page.focus({ preventScroll: true })
+        const updatePageEdge = () => page.toggleAttribute("data-at-top", window.scrollY <= 0)
+        updatePageEdge()
+        window.addEventListener("scroll", updatePageEdge, { passive: true })
 
         return () => {
+            window.removeEventListener("scroll", updatePageEdge)
             catalog.hidden = false
             window.scrollTo(0, catalogScroll)
             if (focused instanceof HTMLElement && catalog.contains(focused)) {
