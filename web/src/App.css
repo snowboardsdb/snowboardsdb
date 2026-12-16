@@ -302,7 +302,7 @@
 
 html:has(.snowboard-page) {
     background: #fff;
-    overscroll-behavior-y: contain;
+    overscroll-behavior-y: none;
 }
 
 .snowboard-page .snowboard-modal-details {

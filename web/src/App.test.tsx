@@ -229,7 +229,7 @@ test("returns to the catalog's scroll position and focus from a mobile board pag
     }
 })
 
-test("handles a downward pull at the top of a mobile board page", async () => {
+test("handles pulls at either edge of a mobile board page after scrolling", async () => {
     vi.stubGlobal("matchMedia", () => ({
         matches: true,
         addEventListener: vi.fn(),
@@ -237,6 +237,8 @@ test("handles a downward pull at the top of a mobile board page", async () => {
     }))
     const scrollTo = vi.spyOn(window, "scrollTo").mockImplementation(() => {})
     const scrollY = vi.spyOn(window, "scrollY", "get").mockReturnValue(0)
+    const scrollHeight = vi.spyOn(document.documentElement, "scrollHeight", "get").mockReturnValue(1000)
+    const clientHeight = vi.spyOn(document.documentElement, "clientHeight", "get").mockReturnValue(700)
     window.history.replaceState(null, "", "#/capita/W2026_2027/current-board")
 
     try {
@@ -258,7 +260,21 @@ test("handles a downward pull at the top of a mobile board page", async () => {
         scrollY.mockReturnValue(120)
         fireEvent.touchStart(details, touch(100, 180))
         expect(fireEvent.touchMove(details, touch(100, 225))).toBe(true)
+        scrollY.mockReturnValue(0.5)
+        expect(fireEvent.touchMove(details, { ...touch(100, 260), cancelable: false })).toBe(true)
+        expect(fireEvent.touchMove(details, touch(100, 275))).toBe(false)
+        expect(page).toHaveAttribute("data-pulling")
+        fireEvent.touchEnd(details)
+
+        scrollY.mockReturnValue(300)
+        fireEvent.touchStart(details, touch(100, 500))
+        expect(fireEvent.touchMove(details, touch(100, 440))).toBe(false)
+        expect(page.style.getPropertyValue("--board-pull-transform")).toMatch(/^translateY\(-[1-9]/)
+        fireEvent.touchEnd(details)
+        expect(page).not.toHaveAttribute("data-pulling")
     } finally {
+        clientHeight.mockRestore()
+        scrollHeight.mockRestore()
         scrollY.mockRestore()
         scrollTo.mockRestore()
         vi.unstubAllGlobals()

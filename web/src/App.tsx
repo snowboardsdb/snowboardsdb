@@ -83,39 +83,55 @@ function boardPath({ brandname, season, name }: { brandname: string, season: str
 }
 
 function handleBoardPagePull(page: HTMLElement) {
-    let start: Touch | undefined
-    let pulling = false
+    let previousTouch: Touch | undefined
+    let pullStartY = 0
+    let pullDirection = 0
 
     const release = () => {
-        start = undefined
-        pulling = false
+        previousTouch = undefined
+        pullDirection = 0
         page.removeAttribute("data-pulling")
         page.style.removeProperty("--board-pull-transform")
     }
 
     const onStart = (event: TouchEvent) => {
         release()
-        if (window.scrollY <= 0 && event.touches.length === 1) start = event.touches[0]
+        if (event.touches.length === 1) previousTouch = event.touches[0]
     }
 
     const onMove = (event: TouchEvent) => {
-        if (!start || event.touches.length !== 1 || !event.cancelable) return
+        const previous = previousTouch
+        if (!previous || event.touches.length !== 1) return
 
         const touch = event.touches[0]
-        const distance = touch.clientY - start.clientY
-        if (!pulling) {
-            if (distance === 0 && touch.clientX === start.clientX) return
-            if (distance <= Math.abs(touch.clientX - start.clientX)) {
-                start = undefined
+        previousTouch = touch
+        if (!event.cancelable) return
+
+        if (!pullDirection) {
+            const dx = Math.abs(touch.clientX - previous.clientX)
+            const dy = touch.clientY - previous.clientY
+            if (!dx && !dy) return
+            if (Math.abs(dy) <= dx) {
+                previousTouch = undefined
                 return
             }
-            pulling = true
+
+            const scroll = window.scrollY
+            const viewport = document.documentElement
+            const atEdge = dy > 0
+                ? scroll <= 1
+                : scroll > 1 && scroll >= viewport.scrollHeight - viewport.clientHeight - 1
+            if (!atEdge) return
+
+            pullStartY = previous.clientY
+            pullDirection = Math.sign(dy)
             page.setAttribute("data-pulling", "")
         }
 
         event.preventDefault()
-        const offset = 72 * (1 - Math.exp(-Math.max(0, distance) / 120))
-        page.style.setProperty("--board-pull-transform", `translateY(${offset}px)`)
+        const distance = Math.max(0, (touch.clientY - pullStartY) * pullDirection)
+        const offset = 72 * (1 - Math.exp(-distance / 120))
+        page.style.setProperty("--board-pull-transform", `translateY(${offset * pullDirection}px)`)
     }
 
     page.addEventListener("touchstart", onStart, { passive: true })
