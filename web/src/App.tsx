@@ -106,12 +106,8 @@ function AppRoutes() {
         catalog.hidden = true
         window.scrollTo(0, 0)
         page.focus({ preventScroll: true })
-        const updatePageEdge = () => page.toggleAttribute("data-at-top", window.scrollY <= 0)
-        updatePageEdge()
-        window.addEventListener("scroll", updatePageEdge, { passive: true })
 
         return () => {
-            window.removeEventListener("scroll", updatePageEdge)
             catalog.hidden = false
             window.scrollTo(0, catalogScroll)
             if (focused instanceof HTMLElement && catalog.contains(focused)) {
@@ -548,7 +544,6 @@ function SnowboardDetails({
         initialSize && sizes.includes(initialSize) ? initialSize : sizes.find(size => imagesBySize?.[size]) || sizes[0]
     )
     const documentRef = useRef<HTMLDivElement>(null)
-    const heroRef = useRef<HTMLDivElement>(null)
     const tableScrollRef = useRef<HTMLDivElement>(null)
     const technologies = snowboard.technology || []
     const selectedImageUrl = imagesBySize ? imagesBySize[selectedSize] : snowboardImageUrl(snowboard)
@@ -558,29 +553,16 @@ function SnowboardDetails({
     }
     useEffect(() => {
         if (!page) return
-        const hero = heroRef.current
         const onPageScroll = () => {
-            const scroll = Math.max(0, window.scrollY)
-            if (scroll <= 1 && tableScrollRef.current) tableScrollRef.current.scrollLeft = 0
-            if (!hero || !selectedImageUrl) return
-
-            const height = hero.offsetHeight
-            const travel = Math.min(scroll, height)
-            const progress = height > 0 ? travel / height : 0
-            const opacity = 1 - 0.72 * Math.max(0, (progress - 0.3) / 0.7)
-            const blur = Math.max(0, progress - 0.12) * 14
-            hero.style.setProperty("--hero-scroll-offset", `${travel * 0.65}px`)
-            hero.style.setProperty("--hero-scroll-opacity", String(opacity))
-            hero.style.setProperty("--hero-scroll-blur", `${blur}px`)
+            if (window.scrollY <= 1 && tableScrollRef.current) tableScrollRef.current.scrollLeft = 0
         }
-        onPageScroll()
         window.addEventListener("scroll", onPageScroll, { passive: true })
-        window.addEventListener("resize", onPageScroll)
-        return () => {
-            window.removeEventListener("scroll", onPageScroll)
-            window.removeEventListener("resize", onPageScroll)
-        }
-    }, [page, selectedImageUrl])
+        return () => window.removeEventListener("scroll", onPageScroll)
+    }, [page])
+    const boardImage = selectedImageUrl && (
+        <Image className="snowboard-modal-image" key={selectedImageUrl} fit="contain" src={selectedImageUrl}
+            alt={`${brandname} ${name}${selectedSize ? `, ${selectedSize}` : ""}`} fallback="/snowboards/blank.png" />
+    )
     const sizePicker = sizes.length > 0 && (
         <Box className="snowboard-modal-sizes" overflow={{ horizontal: "auto" }}
             role="region" aria-label={`Sizes for ${name}`} tabIndex={0}
@@ -612,10 +594,13 @@ function SnowboardDetails({
                 onScroll={page ? undefined : onDocumentScroll} role="region" aria-label="Snowboard details" tabIndex={page ? undefined : 0}>
                 <div className="snowboard-modal-content">
                     <Box as="section" className="snowboard-modal-overview" flex={false} aria-label="Snowboard">
-                        <Box className="snowboard-modal-hero" ref={heroRef} flex={false} align="center" justify="center">
-                            {selectedImageUrl ?
-                                <Image className="snowboard-modal-image" key={selectedImageUrl} fit="contain" src={selectedImageUrl}
-                                    alt={`${brandname} ${name}${selectedSize ? `, ${selectedSize}` : ""}`} fallback="/snowboards/blank.png" /> :
+                        <Box className="snowboard-modal-hero" flex={false} align="center" justify="center">
+                            {selectedImageUrl ? (page ?
+                                <div className="snowboard-page-artwork" key={selectedImageUrl}>
+                                    {boardImage}
+                                    <Image className="snowboard-modal-image snowboard-page-blurred-image"
+                                        fit="contain" src={selectedImageUrl} alt="" aria-hidden="true" fallback="/snowboards/blank.png" />
+                                </div> : boardImage) :
                                 <Text textAlign="center">Image unavailable for this size</Text>
                             }
                         </Box>
