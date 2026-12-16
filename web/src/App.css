@@ -377,23 +377,25 @@ html:has(.snowboard-page) {
     to { opacity: 1; }
 }
 
-@supports (animation-timeline: scroll(root block)) and (animation-range: 0px 100px) {
+@supports (view-timeline-name: --snowboard-overview) and (animation-range: exit-crossing 0px exit-crossing 100px) {
     @media (prefers-reduced-motion: no-preference) {
         .snowboard-page .snowboard-modal-overview:has(.snowboard-page-artwork) {
             overflow: clip;
+            view-timeline-name: --snowboard-overview;
+            view-timeline-inset: var(--page-top-gap) 0px;
         }
 
         .snowboard-page .snowboard-modal-hero:has(.snowboard-page-artwork) {
             animation: snowboard-hero-scroll auto linear both;
-            animation-timeline: scroll(root block);
-            animation-range: 0px var(--board-hero-height);
+            animation-timeline: --snowboard-overview;
+            animation-range: exit-crossing 0px exit-crossing var(--board-hero-height);
         }
 
         /* Crossfade a fixed blur so scrolling only animates transform and opacity. */
         .snowboard-page-artwork > .snowboard-modal-image {
             animation: snowboard-glass-fade auto linear both reverse;
-            animation-timeline: scroll(root block);
-            animation-range: calc(var(--board-hero-height) * 0.12) var(--board-hero-height);
+            animation-timeline: --snowboard-overview;
+            animation-range: exit-crossing calc(var(--board-hero-height) * 0.12) exit-crossing var(--board-hero-height);
         }
 
         .snowboard-page .snowboard-page-artwork > .snowboard-page-blurred-image {
