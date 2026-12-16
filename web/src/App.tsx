@@ -1,5 +1,5 @@
 import React, { useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react"
-import { HashRouter, Link, LinkProps, Routes, Route, useParams, useNavigate, useLocation, matchPath, Location} from "react-router-dom"
+import { HashRouter, Link, LinkProps, NavLink, Routes, Route, useParams, useNavigate, useLocation, matchPath, Location} from "react-router-dom"
 
 import { Anchor, AnchorProps, Box, Button, Grid, Grommet, Heading, Image, Layer, Main, Text, ThemeContext } from "grommet"
 import { Table, TableHeader, TableRow, TableCell, TableBody, TableProps, DataTable, ColumnConfig } from "grommet"
@@ -248,7 +248,7 @@ function brandPath(name: string, season: Season) {
 }
 
 function ArchiveWordmark({ heading = false }: { heading?: boolean }) {
-    const title = <Link className="catalog-bar-title" to="/">Snowboards Archive</Link>
+    const title = <NavLink className="catalog-bar-title" to="/" end>Snowboards Archive</NavLink>
     return heading ? <h1 className="catalog-bar-heading">{title}</h1> : title
 }
 

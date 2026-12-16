@@ -90,8 +90,10 @@
     cursor: pointer;
 }
 
-.catalog-bar a.catalog-bar-title:hover {
-    color: var(--catalog-link);
+@media (hover: hover) {
+    .catalog-bar a.catalog-bar-title:not([aria-current="page"]):hover {
+        color: var(--catalog-link);
+    }
 }
 
 .catalog-title {

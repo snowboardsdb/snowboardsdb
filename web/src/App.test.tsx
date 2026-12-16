@@ -343,9 +343,12 @@ test("returns to the index from the header title", async () => {
     window.location.hash = "#/CAPiTA/W2026_2027"
     render(<App />)
 
-    fireEvent.click(screen.getByRole("link", { name: "Snowboards Archive" }))
+    const title = screen.getByRole("link", { name: "Snowboards Archive" })
+    expect(title).not.toHaveAttribute("aria-current")
+    fireEvent.click(title)
     expect(window.location.hash).toBe("#/")
     await waitFor(() => expect(screen.getByRole("heading", { name: "Snowboards Archive" })).toBeInTheDocument())
+    expect(screen.getByRole("link", { name: "Snowboards Archive" })).toHaveAttribute("aria-current", "page")
     expect(document.title).toBe("Snowboards Archive")
 })
 
