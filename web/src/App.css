@@ -302,6 +302,7 @@
 
 html:has(.snowboard-page) {
     background: #fff;
+    overscroll-behavior-y: contain;
 }
 
 .snowboard-page .snowboard-modal-details {
@@ -325,6 +326,17 @@ html:has(.snowboard-page) {
 .snowboard-page .snowboard-modal-document {
     overflow: visible;
     background: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .snowboard-page .snowboard-modal-document {
+        transform: var(--board-pull-transform, none);
+        transition: transform 180ms ease-out;
+    }
+
+    .snowboard-page[data-pulling] .snowboard-modal-document {
+        transition: none;
+    }
 }
 
 .snowboard-page .snowboard-modal-content {

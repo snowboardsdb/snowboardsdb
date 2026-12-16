@@ -229,6 +229,42 @@ test("returns to the catalog's scroll position and focus from a mobile board pag
     }
 })
 
+test("handles a downward pull at the top of a mobile board page", async () => {
+    vi.stubGlobal("matchMedia", () => ({
+        matches: true,
+        addEventListener: vi.fn(),
+        removeEventListener: vi.fn(),
+    }))
+    const scrollTo = vi.spyOn(window, "scrollTo").mockImplementation(() => {})
+    const scrollY = vi.spyOn(window, "scrollY", "get").mockReturnValue(0)
+    window.history.replaceState(null, "", "#/capita/W2026_2027/current-board")
+
+    try {
+        render(<App />)
+        const page = await screen.findByRole("main", { name: "CAPiTA CURRENT BOARD" })
+        const details = within(page).getByRole("region", { name: "Snowboard details" })
+        const touch = (clientX: number, clientY: number) => ({ touches: [{ clientX, clientY }] })
+        fireEvent.touchStart(details, touch(100, 180))
+        expect(fireEvent.touchMove(details, touch(101, 225))).toBe(false)
+        expect(page).toHaveAttribute("data-pulling")
+        expect(page.style.getPropertyValue("--board-pull-transform")).toMatch(/^translateY\([1-9]/)
+
+        fireEvent.touchCancel(details)
+        expect(page).not.toHaveAttribute("data-pulling")
+        expect(page.style.getPropertyValue("--board-pull-transform")).toBe("")
+
+        fireEvent.touchStart(details, touch(100, 180))
+        expect(fireEvent.touchMove(details, touch(146, 182))).toBe(true)
+        scrollY.mockReturnValue(120)
+        fireEvent.touchStart(details, touch(100, 180))
+        expect(fireEvent.touchMove(details, touch(100, 225))).toBe(true)
+    } finally {
+        scrollY.mockRestore()
+        scrollTo.mockRestore()
+        vi.unstubAllGlobals()
+    }
+})
+
 test("mounts the mobile home page in Strict Mode when scrollTo returns a promise", async () => {
     vi.stubGlobal("matchMedia", () => ({
         matches: true,

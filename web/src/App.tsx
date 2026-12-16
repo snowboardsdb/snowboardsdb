@@ -82,6 +82,56 @@ function boardPath({ brandname, season, name }: { brandname: string, season: str
     return `/${slug(brandname)}/${season}/${slug(name)}`
 }
 
+function handleBoardPagePull(page: HTMLElement) {
+    let start: Touch | undefined
+    let pulling = false
+
+    const release = () => {
+        start = undefined
+        pulling = false
+        page.removeAttribute("data-pulling")
+        page.style.removeProperty("--board-pull-transform")
+    }
+
+    const onStart = (event: TouchEvent) => {
+        release()
+        if (window.scrollY <= 0 && event.touches.length === 1) start = event.touches[0]
+    }
+
+    const onMove = (event: TouchEvent) => {
+        if (!start || event.touches.length !== 1 || !event.cancelable) return
+
+        const touch = event.touches[0]
+        const distance = touch.clientY - start.clientY
+        if (!pulling) {
+            if (distance === 0 && touch.clientX === start.clientX) return
+            if (distance <= Math.abs(touch.clientX - start.clientX)) {
+                start = undefined
+                return
+            }
+            pulling = true
+            page.setAttribute("data-pulling", "")
+        }
+
+        event.preventDefault()
+        const offset = 72 * (1 - Math.exp(-Math.max(0, distance) / 120))
+        page.style.setProperty("--board-pull-transform", `translateY(${offset}px)`)
+    }
+
+    page.addEventListener("touchstart", onStart, { passive: true })
+    // Cancel the first downward move before Safari takes over for pull-to-refresh.
+    page.addEventListener("touchmove", onMove, { passive: false })
+    page.addEventListener("touchend", release)
+    page.addEventListener("touchcancel", release)
+    return () => {
+        release()
+        page.removeEventListener("touchstart", onStart)
+        page.removeEventListener("touchmove", onMove)
+        page.removeEventListener("touchend", release)
+        page.removeEventListener("touchcancel", release)
+    }
+}
+
 function AppRoutes() {
     const location = useLocation()
     const mobile = useMobileLayout()
@@ -106,8 +156,10 @@ function AppRoutes() {
         catalog.hidden = true
         window.scrollTo(0, 0)
         page.focus({ preventScroll: true })
+        const removePullHandlers = handleBoardPagePull(page)
 
         return () => {
+            removePullHandlers()
             catalog.hidden = false
             window.scrollTo(0, catalogScroll)
             if (focused instanceof HTMLElement && catalog.contains(focused)) {
