@@ -156,6 +156,7 @@ function BoardView({ page, pageRef }: { page: boolean, pageRef: React.Ref<HTMLEl
 
     if (page) return (
         <main className="snowboard-modal snowboard-page" ref={pageRef} tabIndex={-1} aria-label={label}>
+            <div className="snowboard-page-edge" aria-hidden="true" />
             {content}
         </main>
     )
