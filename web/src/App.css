@@ -5,11 +5,9 @@
     --catalog-secondary-accent: #dcece4;
     --catalog-accent-text: color-mix(in srgb, var(--catalog-accent) 80%, black);
     --catalog-on-accent: #fff;
-    --mobile-sheet-top-gap: max(12px, env(safe-area-inset-top));
-    --mobile-sheet-radius: 28px;
 }
 
-.snowboard-modal[role="dialog"] {
+.snowboard-modal:is([role="dialog"], .snowboard-page) {
     --modal-inset: 28px;
     --sheet-background: #fff;
     --sheet-hero-edge: #eef0f2;
@@ -24,16 +22,19 @@
     --size-background: #eceef1;
     --size-hover-background: #e2e4e8;
     --modal-focus-ring: var(--catalog-accent);
+    background: var(--sheet-background);
+    color: var(--sheet-text);
+    color-scheme: light;
+    font: 16px/1.45 var(--mobile-font);
+}
+
+.snowboard-modal[role="dialog"] {
     width: min(920px, calc(100vw - 64px));
     max-width: calc(100vw - 64px);
     height: min(880px, calc(100dvh - 48px));
     max-height: calc(100dvh - 48px);
     overflow: hidden;
     border-radius: 28px;
-    background: var(--sheet-background);
-    color: var(--sheet-text);
-    color-scheme: light;
-    font: 16px/1.45 var(--mobile-font);
 }
 
 .snowboard-modal .snowboard-modal-details,
@@ -41,6 +42,12 @@
     position: relative;
     height: 100%;
     padding: 0;
+}
+
+.snowboard-modal .snowboard-modal-details {
+    max-width: 100%;
+    max-height: 100%;
+    overflow: hidden;
 }
 
 .snowboard-modal .snowboard-modal-close {
@@ -282,84 +289,92 @@
     border-bottom: 0;
 }
 
-.snowboard-modal--mobile[role="dialog"] {
+.snowboard-modal.snowboard-page {
     --modal-inset: 20px;
-    --sheet-toolbar-space: max(env(safe-area-inset-bottom, 0px), calc(100lvh - 100dvh));
-    width: 100%;
-    max-width: 100%;
-    inset-block-start: var(--mobile-sheet-top-gap);
-    inset-block-end: calc(-1 * var(--sheet-toolbar-space));
-    height: auto;
-    max-height: none;
-    border-radius: var(--mobile-sheet-radius) var(--mobile-sheet-radius) 0 0;
+    box-sizing: border-box;
+    min-height: 100svh;
+    padding-top: max(12px, env(safe-area-inset-top));
+    outline: none;
     font-size: 17px;
 }
 
-.snowboard-modal--mobile .snowboard-modal-close {
-    top: 14px;
-    right: auto;
-    left: max(14px, env(safe-area-inset-left));
-}
-
-html.mobile-snowboard-modal-open {
+html:has(.snowboard-page) {
     background: #fff;
 }
 
-/* Keep the catalog visible around the top corners of the sheet only. */
-.mobile-snowboard-modal-open .catalog {
-    --catalog-peek-end: calc(var(--catalog-scroll-top) + var(--mobile-sheet-top-gap) + var(--mobile-sheet-radius));
-    clip-path: inset(0 0 max(0px, calc(100% - var(--catalog-peek-end))) 0);
+.snowboard-page .snowboard-modal-details {
+    height: auto;
+    max-height: none;
+    overflow: visible;
 }
 
-.snowboard-modal--mobile .snowboard-modal-document {
-    background: linear-gradient(var(--sheet-hero-edge) 112px, var(--sheet-background) 192px);
-    scroll-padding-block: 66px 16px;
+.snowboard-page .snowboard-modal-close {
+    top: max(14px, env(safe-area-inset-top));
+    left: max(14px, env(safe-area-inset-left));
 }
 
-.snowboard-modal--mobile .snowboard-modal-content {
-    padding-bottom: max(32px, calc(var(--sheet-toolbar-space) + 16px), calc(100lvh - 100svh + 16px));
+.snowboard-page .snowboard-modal-details > .snowboard-modal-close {
+    position: sticky;
+    left: auto;
+    align-self: flex-start;
+    box-sizing: border-box;
+    margin: 14px 0 -58px max(14px, env(safe-area-inset-left));
 }
 
-.snowboard-modal--mobile .snowboard-modal-hero {
-    height: clamp(220px, 44dvh, 460px);
+.snowboard-page .snowboard-modal-missing {
+    min-height: calc(100svh - max(12px, env(safe-area-inset-top)));
 }
 
-.snowboard-modal--mobile .snowboard-modal-image {
+.snowboard-page .snowboard-modal-document {
+    overflow: visible;
+    background: none;
+}
+
+.snowboard-page .snowboard-modal-content {
+    padding-bottom: max(32px, env(safe-area-inset-bottom), calc(100lvh - 100svh + 16px));
+}
+
+.snowboard-page .snowboard-modal-hero {
+    height: clamp(220px, 44svh, 460px);
+    border-radius: 28px 28px 0 0;
+}
+
+.snowboard-page .snowboard-modal-image {
     padding: 16px 24px 48px;
 }
 
-.snowboard-modal--mobile .snowboard-modal-title {
+.snowboard-page .snowboard-modal-title {
     font-size: clamp(30px, 8.5vw, 46px);
 }
 
-.snowboard-modal:not(.snowboard-modal--mobile) .snowboard-modal-hero {
+.snowboard-modal[role="dialog"] .snowboard-modal-hero {
     height: clamp(460px, 54vh, 600px);
 }
 
-.snowboard-modal:not(.snowboard-modal--mobile) .snowboard-modal-hero::after {
+.snowboard-modal[role="dialog"] .snowboard-modal-hero::after {
     height: 88px;
 }
 
-.snowboard-modal:not(.snowboard-modal--mobile) .snowboard-modal-image {
+.snowboard-modal[role="dialog"] .snowboard-modal-image {
     padding: 8px 16px 24px;
 }
 
-.snowboard-modal:not(.snowboard-modal--mobile) .snowboard-modal-title {
+.snowboard-modal[role="dialog"] .snowboard-modal-title {
     font-size: 32px;
 }
 
-.snowboard-modal:not(.snowboard-modal--mobile) .snowboard-modal-section-title {
+.snowboard-modal[role="dialog"] .snowboard-modal-section-title {
     font-size: 20px;
 }
 
-.snowboard-modal:not(.snowboard-modal--mobile) .snowboard-modal-section {
+.snowboard-modal[role="dialog"] .snowboard-modal-section {
     margin-top: 20px;
 }
 
-.snowboard-modal:not(.snowboard-modal--mobile) .snowboard-modal-season {
+.snowboard-modal[role="dialog"] .snowboard-modal-season {
     margin-block: 10px 0;
 }
 
-.snowboard-modal:not(.snowboard-modal--mobile) .snowboard-modal-size {
+.snowboard-modal[role="dialog"] .snowboard-modal-size {
     min-width: 36px;
 }

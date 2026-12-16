@@ -75,7 +75,7 @@ function App() {
     )
 }
 
-// The URL identifies the board; history state keeps the page underneath it.
+// History state identifies the catalog to return to after viewing a board.
 type BoardLocationState = { backgroundLocation?: Location, selectedSize?: string }
 
 function boardPath({ brandname, season, name }: { brandname: string, season: string, name: string }): string {
@@ -84,64 +84,86 @@ function boardPath({ brandname, season, name }: { brandname: string, season: str
 
 function AppRoutes() {
     const location = useLocation()
+    const mobile = useMobileLayout()
     const state = location.state as BoardLocationState | null
     const boardMatch = matchPath("/:brand/:season/:name", location.pathname)
+    const boardPage = mobile && boardMatch !== null
+    const catalogRef = useRef<HTMLDivElement>(null)
+    const boardPageRef = useRef<HTMLElement>(null)
     const catalogPath = boardMatch
         ? `/${encodeURIComponent(boardMatch.params.brand!)}/${encodeURIComponent(boardMatch.params.season!)}`
         : location.pathname
 
+    useLayoutEffect(() => {
+        const catalog = catalogRef.current
+        if (!boardPage || !catalog) return
+
+        const catalogScroll = window.scrollY
+        const focused = document.activeElement
+        const scrollRestoration = window.history.scrollRestoration
+        window.history.scrollRestoration = "manual"
+        catalog.hidden = true
+        window.scrollTo(0, 0)
+        boardPageRef.current?.focus({ preventScroll: true })
+
+        return () => {
+            catalog.hidden = false
+            window.scrollTo(0, catalogScroll)
+            if (focused instanceof HTMLElement && catalog.contains(focused)) {
+                focused.focus({ preventScroll: true })
+            }
+            window.history.scrollRestoration = scrollRestoration
+        }
+    }, [boardPage])
+
     return (
         <>
-            <Routes location={boardMatch ? state?.backgroundLocation || catalogPath : location}>
-                <Route path="/" element={<Brands />} />
-                <Route path="/:brand/:season" element={<Brand />} />
-            </Routes>
+            <div ref={catalogRef}>
+                {(!boardPage || state?.backgroundLocation) &&
+                    <Routes location={boardMatch ? state?.backgroundLocation || catalogPath : location}>
+                        <Route path="/" element={<Brands />} />
+                        <Route path="/:brand/:season" element={<Brand />} />
+                    </Routes>}
+            </div>
             <Routes>
-                <Route path="/:brand/:season/:name" element={<BoardModal />} />
+                <Route path="/:brand/:season/:name" element={<BoardView page={boardPage} pageRef={boardPageRef} />} />
                 <Route path="*" element={null} />
             </Routes>
         </>
     )
 }
 
-function BoardModal() {
+function BoardView({ page, pageRef }: { page: boolean, pageRef: React.Ref<HTMLElement> }) {
     const { brand, season, name } = useParams()
     const location = useLocation()
     const navigate = useNavigate()
-    const mobile = useMobileLayout()
     const state = location.state as BoardLocationState | null
     const snowboard = useSnowboard(brand, season, name)
-
-    useLayoutEffect(() => {
-        if (!mobile) return
-
-        const root = document.documentElement
-        root.style.setProperty("--catalog-scroll-top", `${window.scrollY}px`)
-        root.classList.add("mobile-snowboard-modal-open")
-        return () => {
-            root.classList.remove("mobile-snowboard-modal-open")
-            root.style.removeProperty("--catalog-scroll-top")
-        }
-    }, [mobile])
 
     const close = () => {
         if (state?.backgroundLocation) navigate(-1)
         else navigate(`/${slug(brand!)}/${season}`, { replace: true })
     }
 
+    const label = snowboard ? `${snowboard.brandname} ${snowboard.name}` : "Snowboard"
+    const content = snowboard ?
+        <SnowboardDetails key={boardPath(snowboard)} snowboard={snowboard}
+            initialSize={state?.selectedSize} onClickClose={close} page={page} /> :
+        <Box className="snowboard-modal-missing" fill={!page} align="center" justify="center">
+            <Button className="snowboard-modal-close" icon={<FormClose aria-hidden="true" />} aria-label="Close" onClick={close} />
+            <Text>{snowboard === undefined ? "Loading snowboard…" : "Not found"}</Text>
+        </Box>
+
+    if (page) return (
+        <main className="snowboard-modal snowboard-page" ref={pageRef} tabIndex={-1} aria-label={label}>
+            {content}
+        </main>
+    )
+
     return (
-        <Layer className={mobile ? "snowboard-modal snowboard-modal--mobile" : "snowboard-modal"}
-            position={mobile ? "bottom" : "center"} full={mobile ? "horizontal" : false} responsive={false}
-            role="dialog" aria-modal="true" aria-label={snowboard ? `${snowboard.brandname} ${snowboard.name}` : "Snowboard"}
-            onEsc={close} onClickOutside={close}>
-            {snowboard ?
-                <SnowboardDetails key={boardPath(snowboard)} snowboard={snowboard}
-                    initialSize={state?.selectedSize} onClickClose={close} /> :
-                <Box className="snowboard-modal-missing" fill align="center" justify="center">
-                    <Button className="snowboard-modal-close" icon={<FormClose aria-hidden="true" />} aria-label="Close" onClick={close} />
-                    <Text>{snowboard === undefined ? "Loading snowboard…" : "Not found"}</Text>
-                </Box>
-            }
+        <Layer className="snowboard-modal" responsive={false}
+            role="dialog" aria-modal="true" aria-label={label} onEsc={close} onClickOutside={close}>
+            {content}
         </Layer>
     )
 }
@@ -469,7 +491,7 @@ function Brand() {
                                     className="catalog-board-card"
                                     style={{ minWidth: 0 }}
                                 >
-                                    <AnchorLink className="catalog-board-link" to={boardPath(snowboard)} state={{ backgroundLocation: location }}
+                                    <Link className="catalog-board-link" to={boardPath(snowboard)} state={{ backgroundLocation: location }}
                                         aria-label={name} style={{ textDecoration: "none", color: "inherit" }}>
                                         <span className="catalog-board-season">
                                             <TrapezoidBadge background="light-3" color="dark-2" title={`Season ${seasonName(season)}`}
@@ -492,7 +514,7 @@ function Brand() {
                                             <Box className="catalog-board-label"><Text as="h3">{name}</Text></Box>
                                             {i === 0 && <span className="catalog-primary-action catalog-board-action">View specs</span>}
                                         </Box>
-                                    </AnchorLink>
+                                    </Link>
                                     <SizeList sizes={sizes} name={name} onSelectSize={size => openBoard(snowboard, size)} />
                                 </Box>
                             )
@@ -508,10 +530,12 @@ function SnowboardDetails({
     snowboard,
     onClickClose,
     initialSize,
+    page,
 }: {
     snowboard: Snowboard,
     initialSize?: string,
     onClickClose?: () => void,
+    page: boolean,
 }) {
     const { brandname, name, season, sizes, imagesBySize } = snowboard
     const specs = snowboard.specs ?? {}
@@ -525,6 +549,14 @@ function SnowboardDetails({
         const viewport = documentRef.current
         if (viewport && viewport.scrollTop <= 1 && tableScrollRef.current) tableScrollRef.current.scrollLeft = 0
     }
+    useEffect(() => {
+        if (!page) return
+        const onPageScroll = () => {
+            if (window.scrollY <= 1 && tableScrollRef.current) tableScrollRef.current.scrollLeft = 0
+        }
+        window.addEventListener("scroll", onPageScroll, { passive: true })
+        return () => window.removeEventListener("scroll", onPageScroll)
+    }, [page])
     const selectedImageUrl = imagesBySize ? imagesBySize[selectedSize] : snowboardImageUrl(snowboard)
     const sizePicker = sizes.length > 0 && (
         <Box className="snowboard-modal-sizes" overflow={{ horizontal: "auto" }}
@@ -550,12 +582,11 @@ function SnowboardDetails({
     )
 
     return (
-        <Box className="snowboard-modal-details" flex={false}
-            style={{ height: "100%", maxWidth: "100%", maxHeight: "100%", overflow: "hidden" }}>
+        <Box className="snowboard-modal-details" flex={false}>
             <Button className="snowboard-modal-close" icon={<FormClose aria-hidden="true" />} aria-label="Close" onClick={onClickClose} />
-            <Box ref={documentRef} className="snowboard-modal-document" flex
-                overflow={{ vertical: "auto" }}
-                onScroll={onDocumentScroll} role="region" aria-label="Snowboard details" tabIndex={0}>
+            <Box ref={documentRef} className="snowboard-modal-document" flex={!page}
+                overflow={page ? undefined : { vertical: "auto" }}
+                onScroll={page ? undefined : onDocumentScroll} role="region" aria-label="Snowboard details" tabIndex={page ? undefined : 0}>
                 <div className="snowboard-modal-content">
                     <Box as="section" className="snowboard-modal-overview" flex={false} aria-label="Snowboard">
                         <Box className="snowboard-modal-hero" flex={false} align="center" justify="center">
@@ -566,7 +597,7 @@ function SnowboardDetails({
                             }
                         </Box>
                         <div className="snowboard-modal-identity">
-                            <Heading className="snowboard-modal-title" level={3} margin="none">{brandname} {name}</Heading>
+                            <Heading className="snowboard-modal-title" level={page ? 1 : 3} margin="none">{brandname} {name}</Heading>
                             <dl className="snowboard-modal-season">
                                 <dt>Season</dt>
                                 <dd>{season.replace(/^W(\d{4})_(\d{4})$/, "$1–$2")}</dd>
@@ -580,7 +611,7 @@ function SnowboardDetails({
                         </div>
                     </Box>
                     {Object.keys(specs).length > 0 && <Box as="section" className="snowboard-modal-section" flex={false} aria-label="Specifications">
-                        <Heading className="snowboard-modal-section-title" level={4} margin={{ top: "none", bottom: "medium" }}>Specifications</Heading>
+                        <Heading className="snowboard-modal-section-title" level={page ? 2 : 4} margin={{ top: "none", bottom: "medium" }}>Specifications</Heading>
                         <Box className="snowboard-modal-table" ref={tableScrollRef} overflow={{ horizontal: "auto" }} flex={false}
                             role="region" aria-label="Specifications table" tabIndex={0}>
                             <SpecsTable specs={specs} sizes={sizes}
@@ -590,7 +621,7 @@ function SnowboardDetails({
                         </Box>
                     </Box>}
                     {technologies.length > 0 && <Box as="section" className="snowboard-modal-section" flex={false} aria-label="Technologies">
-                        <Heading className="snowboard-modal-section-title" level={4} margin={{ top: "none", bottom: "medium" }}>Technologies</Heading>
+                        <Heading className="snowboard-modal-section-title" level={page ? 2 : 4} margin={{ top: "none", bottom: "medium" }}>Technologies</Heading>
                         {technologies.map(technology => <Text key={technology} margin={{ bottom: "small" }}>{technology.replace(/_/g, " ")}</Text>)}
                     </Box>}
                 </div>

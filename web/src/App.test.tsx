@@ -176,7 +176,7 @@ test("lists catalogs by the date they were updated, newest first", async () => {
     ])
 })
 
-test("subscribes to legacy media query listeners for the board sheet", async () => {
+test("subscribes to legacy media query listeners for the mobile board page", async () => {
     const query = { matches: true, addListener: vi.fn(), removeListener: vi.fn() }
     vi.stubGlobal("matchMedia", () => query)
     const scrollTo = vi.spyOn(window, "scrollTo").mockImplementation(() => {})
@@ -184,11 +184,46 @@ test("subscribes to legacy media query listeners for the board sheet", async () 
 
     try {
         const { unmount } = render(<App />)
-        await screen.findByRole("dialog", { name: "CAPiTA CURRENT BOARD" })
+        await screen.findByRole("main", { name: "CAPiTA CURRENT BOARD" })
+        expect(screen.queryByRole("dialog")).not.toBeInTheDocument()
+        expect(screen.queryByRole("link", { name: "CURRENT BOARD" })).not.toBeInTheDocument()
         expect(query.addListener).toHaveBeenCalledWith(expect.any(Function))
         unmount()
         expect(query.removeListener).toHaveBeenCalledWith(query.addListener.mock.calls[0][0])
     } finally {
+        scrollTo.mockRestore()
+        vi.unstubAllGlobals()
+    }
+})
+
+test("returns to the catalog's scroll position and focus from a mobile board page", async () => {
+    vi.stubGlobal("matchMedia", () => ({
+        matches: true,
+        addEventListener: vi.fn(),
+        removeEventListener: vi.fn(),
+    }))
+    const scrollTo = vi.spyOn(window, "scrollTo").mockImplementation(() => {})
+    const scrollY = vi.spyOn(window, "scrollY", "get").mockReturnValue(480)
+    window.history.replaceState(null, "", "#/capita/W2026_2027")
+
+    try {
+        render(<App />)
+        const board = screen.getByRole("link", { name: "CURRENT BOARD" })
+        board.focus()
+        scrollTo.mockClear()
+        fireEvent.click(board)
+
+        const page = await screen.findByRole("main", { name: "CAPiTA CURRENT BOARD" })
+        expect(page).toHaveFocus()
+        expect(board).not.toBeVisible()
+        expect(scrollTo).toHaveBeenLastCalledWith(0, 0)
+        expect(within(page).getByRole("heading", { level: 1 })).toHaveTextContent("CAPiTA CURRENT BOARD")
+
+        fireEvent.click(within(page).getByRole("button", { name: "Close" }))
+        await waitFor(() => expect(board).toHaveFocus())
+        expect(scrollTo).toHaveBeenLastCalledWith(0, 480)
+    } finally {
+        scrollY.mockRestore()
         scrollTo.mockRestore()
         vi.unstubAllGlobals()
     }
