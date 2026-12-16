@@ -161,7 +161,6 @@ function BoardView({ page, pageRef }: { page: boolean, pageRef: React.Ref<HTMLEl
 
     if (page) return (
         <main className="snowboard-modal snowboard-page" ref={pageRef} tabIndex={-1} aria-label={label}>
-            <div className="snowboard-page-edge" aria-hidden="true" />
             {content}
         </main>
     )
@@ -549,21 +548,39 @@ function SnowboardDetails({
         initialSize && sizes.includes(initialSize) ? initialSize : sizes.find(size => imagesBySize?.[size]) || sizes[0]
     )
     const documentRef = useRef<HTMLDivElement>(null)
+    const heroRef = useRef<HTMLDivElement>(null)
     const tableScrollRef = useRef<HTMLDivElement>(null)
     const technologies = snowboard.technology || []
+    const selectedImageUrl = imagesBySize ? imagesBySize[selectedSize] : snowboardImageUrl(snowboard)
     const onDocumentScroll = () => {
         const viewport = documentRef.current
         if (viewport && viewport.scrollTop <= 1 && tableScrollRef.current) tableScrollRef.current.scrollLeft = 0
     }
     useEffect(() => {
         if (!page) return
+        const hero = heroRef.current
         const onPageScroll = () => {
-            if (window.scrollY <= 1 && tableScrollRef.current) tableScrollRef.current.scrollLeft = 0
+            const scroll = Math.max(0, window.scrollY)
+            if (scroll <= 1 && tableScrollRef.current) tableScrollRef.current.scrollLeft = 0
+            if (!hero || !selectedImageUrl) return
+
+            const height = hero.offsetHeight
+            const travel = Math.min(scroll, height)
+            const progress = height > 0 ? travel / height : 0
+            const opacity = 1 - 0.72 * Math.max(0, (progress - 0.3) / 0.7)
+            const blur = Math.max(0, progress - 0.12) * 14
+            hero.style.setProperty("--hero-scroll-offset", `${travel * 0.65}px`)
+            hero.style.setProperty("--hero-scroll-opacity", String(opacity))
+            hero.style.setProperty("--hero-scroll-blur", `${blur}px`)
         }
+        onPageScroll()
         window.addEventListener("scroll", onPageScroll, { passive: true })
-        return () => window.removeEventListener("scroll", onPageScroll)
-    }, [page])
-    const selectedImageUrl = imagesBySize ? imagesBySize[selectedSize] : snowboardImageUrl(snowboard)
+        window.addEventListener("resize", onPageScroll)
+        return () => {
+            window.removeEventListener("scroll", onPageScroll)
+            window.removeEventListener("resize", onPageScroll)
+        }
+    }, [page, selectedImageUrl])
     const sizePicker = sizes.length > 0 && (
         <Box className="snowboard-modal-sizes" overflow={{ horizontal: "auto" }}
             role="region" aria-label={`Sizes for ${name}`} tabIndex={0}
@@ -595,7 +612,7 @@ function SnowboardDetails({
                 onScroll={page ? undefined : onDocumentScroll} role="region" aria-label="Snowboard details" tabIndex={page ? undefined : 0}>
                 <div className="snowboard-modal-content">
                     <Box as="section" className="snowboard-modal-overview" flex={false} aria-label="Snowboard">
-                        <Box className="snowboard-modal-hero" flex={false} align="center" justify="center">
+                        <Box className="snowboard-modal-hero" ref={heroRef} flex={false} align="center" justify="center">
                             {selectedImageUrl ?
                                 <Image className="snowboard-modal-image" key={selectedImageUrl} fit="contain" src={selectedImageUrl}
                                     alt={`${brandname} ${name}${selectedSize ? `, ${selectedSize}` : ""}`} fallback="/snowboards/blank.png" /> :

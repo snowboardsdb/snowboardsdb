@@ -292,7 +292,6 @@
 .snowboard-modal.snowboard-page {
     --modal-inset: 20px;
     --page-top-gap: max(12px, env(safe-area-inset-top));
-    --page-radius: 28px;
     box-sizing: border-box;
     min-height: 100svh;
     padding-top: var(--page-top-gap);
@@ -314,31 +313,6 @@ html:has(.snowboard-page[data-at-top] .snowboard-modal-hero) {
         var(--sheet-hero-edge) var(--page-top-gap),
         var(--sheet-background) var(--page-top-gap)
     );
-}
-
-.snowboard-page-edge {
-    position: fixed;
-    z-index: 5;
-    inset: 0 0 auto;
-    height: calc(var(--page-top-gap) + var(--page-radius));
-    pointer-events: none;
-    background:
-        linear-gradient(var(--sheet-background), var(--sheet-background))
-            top / 100% var(--page-top-gap) no-repeat,
-        radial-gradient(circle at bottom right, transparent calc(var(--page-radius) - 0.5px), var(--sheet-background) var(--page-radius))
-            left bottom / var(--page-radius) var(--page-radius) no-repeat,
-        radial-gradient(circle at bottom left, transparent calc(var(--page-radius) - 0.5px), var(--sheet-background) var(--page-radius))
-            right bottom / var(--page-radius) var(--page-radius) no-repeat;
-}
-
-.snowboard-page-edge::after {
-    content: "";
-    position: absolute;
-    inset: var(--page-top-gap) 0 0;
-    border: 1px solid var(--table-divider);
-    border-bottom: 0;
-    border-radius: var(--page-radius) var(--page-radius) 0 0;
-    mask-image: linear-gradient(#000 25%, transparent);
 }
 
 .snowboard-page .snowboard-modal-details {
@@ -374,6 +348,42 @@ html:has(.snowboard-page[data-at-top] .snowboard-modal-hero) {
 
 .snowboard-page .snowboard-modal-image {
     padding: 16px 24px 48px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .snowboard-page .snowboard-modal-overview:has(.snowboard-modal-image) {
+        overflow: clip;
+        background: linear-gradient(var(--sheet-hero-edge), var(--sheet-background) 90px);
+    }
+
+    .snowboard-page .snowboard-modal-hero:has(.snowboard-modal-image) {
+        transform: translateY(var(--hero-scroll-offset, 0px));
+        opacity: var(--hero-scroll-opacity, 1);
+    }
+
+    .snowboard-page .snowboard-modal-image {
+        filter: blur(var(--hero-scroll-blur, 0px));
+    }
+
+    .snowboard-page .snowboard-modal-hero:has(.snowboard-modal-image) + .snowboard-modal-identity {
+        position: relative;
+        z-index: 1;
+    }
+
+    .snowboard-page .snowboard-modal-hero:has(.snowboard-modal-image) + .snowboard-modal-identity::before {
+        content: "";
+        position: absolute;
+        inset: -72px 0 0;
+        z-index: -1;
+        pointer-events: none;
+        background: linear-gradient(
+            transparent,
+            color-mix(in srgb, var(--sheet-background) 16%, transparent) 30px,
+            color-mix(in srgb, var(--sheet-background) 70%, transparent) 80px,
+            color-mix(in srgb, var(--sheet-background) 94%, transparent) 124px,
+            var(--sheet-background) 164px
+        );
+    }
 }
 
 .snowboard-page .snowboard-modal-title {
