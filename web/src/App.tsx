@@ -606,7 +606,7 @@ function SnowboardDetails({
     onClickClose?: () => void,
     page: boolean,
 }) {
-    const { brandname, name, season, sizes, imagesBySize } = snowboard
+    const { brandname, name, season, sizes, imagesBySize, tagline } = snowboard
     const specs = snowboard.specs ?? {}
     const [selectedSize, setSelectedSize] = useState(
         initialSize && sizes.includes(initialSize) ? initialSize : sizes.find(size => imagesBySize?.[size]) || sizes[0]
@@ -674,6 +674,7 @@ function SnowboardDetails({
                         </Box>
                         <div className="snowboard-modal-identity">
                             <Heading className="snowboard-modal-title" level={page ? 1 : 3} margin="none">{brandname} {name}</Heading>
+                            {tagline && <p className="snowboard-modal-tagline">{tagline}</p>}
                             <dl className="snowboard-modal-season">
                                 <dt>Season</dt>
                                 <dd>{season.replace(/^W(\d{4})_(\d{4})$/, "$1–$2")}</dd>

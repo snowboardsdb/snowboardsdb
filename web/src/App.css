@@ -156,6 +156,14 @@
     overflow-wrap: anywhere;
 }
 
+.snowboard-modal .snowboard-modal-tagline {
+    margin: 10px 0 0;
+    color: var(--sheet-secondary-text);
+    font-size: 15px;
+    font-weight: 550;
+    line-height: 1.35;
+}
+
 .snowboard-modal .snowboard-modal-season {
     margin-block: 16px 0;
 }

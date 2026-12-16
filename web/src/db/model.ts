@@ -25,6 +25,7 @@ export type Snowboard = {
     countur?: Countur,
     technology?: Technology[],
     type?: "SNOWBOARD" | "SPLITBOARD",
+    tagline?: string,
     imageUrl?: string,
     imagesBySize?: { [size: string]: string },
     sourceUrl?: string,
