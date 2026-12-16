@@ -116,11 +116,11 @@ function BoardModal() {
         if (!mobile) return
 
         const root = document.documentElement
-        root.style.setProperty("--snowboard-overlay-top", `${window.scrollY}px`)
+        root.style.setProperty("--catalog-scroll-top", `${window.scrollY}px`)
         root.classList.add("mobile-snowboard-modal-open")
         return () => {
             root.classList.remove("mobile-snowboard-modal-open")
-            root.style.removeProperty("--snowboard-overlay-top")
+            root.style.removeProperty("--catalog-scroll-top")
         }
     }, [mobile])
 

@@ -282,13 +282,6 @@
     border-bottom: 0;
 }
 
-/* A fixed layer at the viewport edge can make Safari paint the toolbar solid. */
-div:has(> .snowboard-modal--mobile[role="dialog"]) {
-    position: absolute;
-    inset: var(--snowboard-overlay-top, 0px) 0 auto;
-    height: 100dvh;
-}
-
 .snowboard-modal--mobile[role="dialog"] {
     --modal-inset: 20px;
     --sheet-toolbar-space: max(env(safe-area-inset-bottom, 0px), calc(100lvh - 100dvh));
@@ -314,7 +307,7 @@ html.mobile-snowboard-modal-open {
 
 /* Keep the catalog visible around the top corners of the sheet only. */
 .mobile-snowboard-modal-open .catalog {
-    --catalog-peek-end: calc(var(--snowboard-overlay-top) + var(--mobile-sheet-top-gap) + var(--mobile-sheet-radius));
+    --catalog-peek-end: calc(var(--catalog-scroll-top) + var(--mobile-sheet-top-gap) + var(--mobile-sheet-radius));
     clip-path: inset(0 0 max(0px, calc(100% - var(--catalog-peek-end))) 0);
 }
 
