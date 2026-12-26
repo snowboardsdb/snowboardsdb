@@ -70,7 +70,7 @@ test("splits source files into an index, lineups without specs, and one file per
         expect(capita?.spotlight?.map(board => board.name)).toEqual(["THE MATRIARCH", "MIA BROOKES PRO", "SIDEWINDER"])
         expect(jones).toMatchObject({ sample: { name: "TwinCraft" }, updated: "2026-12-01" })
         expect(libTech).toMatchObject({ latest: "W2026_2027", updated: "2026-12-14", sample: { name: "Apex Orca II" } })
-        expect(capita?.updated).toBe("2026-12-15")
+        expect(capita?.updated).toBe("2026-12-26")
         expect(catalogs.find(catalog => catalog.slug === "gnu")).toMatchObject({
             latest: "W2026_2027",
             count: 25,
@@ -150,6 +150,7 @@ test("splits source files into an index, lineups without specs, and one file per
 
         const board = JSON.parse(await readFile(path.join(outDir, "boards/capita/W2026_2027/d-o-a.json"), "utf8"))
         expect(board.name).toBe("D.O.A.")
+        expect(board.tagline).toBe("Resort / True Twin / Hybrid Camber")
         expect(board.specs).toBeTypeOf("object")
         expect(Object.keys(board.specs).length).toBeGreaterThan(0)
     } finally {

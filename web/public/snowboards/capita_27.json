@@ -1,10 +1,11 @@
 {
-  "updated": "2026-12-15",
+  "updated": "2026-12-26",
   "boards": [
   {
     "brandname": "CAPiTA",
     "name": "THE MATRIARCH",
     "season": "W2026_2027",
+    "tagline": "All Mtn + Freeride / Directional / Traditional Camber",
     "riders": [
       "MEN"
     ],
@@ -102,6 +103,7 @@
     "brandname": "CAPiTA",
     "name": "SIDEWINDER",
     "season": "W2026_2027",
+    "tagline": "Resort / Directional / Hybrid Camber",
     "riders": [
       "MEN"
     ],
@@ -183,6 +185,7 @@
     "brandname": "CAPiTA",
     "name": "ARTEMIS",
     "season": "W2026_2027",
+    "tagline": "All-Mtn + Freeride / Directional / Hybrid Camber",
     "riders": [
       "WOMEN"
     ],
@@ -280,6 +283,7 @@
     "brandname": "CAPiTA",
     "name": "MIA BROOKES PRO",
     "season": "W2026_2027",
+    "tagline": "Women’s / Resort + Freestyle / True Twin / Hybrid Camber",
     "riders": [
       "WOMEN"
     ],
@@ -377,6 +381,7 @@
     "brandname": "CAPiTA",
     "name": "MEGA DEATH",
     "season": "W2026_2027",
+    "tagline": "All-Mtn + Freeride / Directional / Hybrid Camber",
     "riders": [
       "MEN"
     ],
@@ -506,6 +511,7 @@
     "brandname": "CAPiTA",
     "name": "D.O.A.",
     "season": "W2026_2027",
+    "tagline": "Resort / True Twin / Hybrid Camber",
     "riders": [
       "MEN"
     ],
@@ -779,6 +785,7 @@
     "brandname": "CAPiTA",
     "name": "D.O.A. LTD",
     "season": "W2026_2027",
+    "tagline": "Resort / True Twin / Hybrid Camber",
     "riders": [
       "MEN"
     ],
@@ -844,6 +851,7 @@
     "brandname": "CAPiTA",
     "name": "MERCURY",
     "season": "W2026_2027",
+    "tagline": "All-Mtn + Freeride / Directional / Hybrid Camber",
     "riders": [
       "MEN"
     ],
@@ -1037,6 +1045,7 @@
     "brandname": "CAPiTA",
     "name": "MERCURY LTD",
     "season": "W2026_2027",
+    "tagline": "All-Mtn + Freeride / Directional / Hybrid Camber",
     "riders": [
       "MEN"
     ],
@@ -1102,6 +1111,7 @@
     "brandname": "CAPiTA",
     "name": "BIRDS OF A FEATHER",
     "season": "W2026_2027",
+    "tagline": "Women’s / Resort / True Twin / Hybrid Camber",
     "riders": [
       "WOMEN"
     ],
@@ -1327,6 +1337,7 @@
     "brandname": "CAPiTA",
     "name": "DARK HORSE",
     "season": "W2026_2027",
+    "tagline": "Park + Resort / True Twin / Traditional Camber",
     "riders": [
       "MEN"
     ],
@@ -1504,6 +1515,7 @@
     "brandname": "CAPiTA",
     "name": "MEGA MERC",
     "season": "W2026_2027",
+    "tagline": "All-Mtn + Freeride / Directional / Hybrid Camber",
     "riders": [
       "MEN"
     ],
@@ -1648,6 +1660,7 @@
     "brandname": "CAPiTA",
     "name": "SUPER D.O.A.",
     "season": "W2026_2027",
+    "tagline": "Resort / True Twin / Hybrid Camber",
     "riders": [
       "MEN"
     ],
@@ -1825,6 +1838,7 @@
     "brandname": "CAPiTA",
     "name": "KAZU KOKUBO PRO",
     "season": "W2026_2027",
+    "tagline": "All-Mtn + Freeride / Directional / Hybrid Camber",
     "riders": [
       "MEN"
     ],
@@ -1970,6 +1984,7 @@
     "brandname": "CAPiTA",
     "name": "INDOOR SURVIVAL",
     "season": "W2026_2027",
+    "tagline": "Park + Resort / True Twin / Traditional Camber",
     "riders": [
       "MEN"
     ],
@@ -2131,6 +2146,7 @@
     "brandname": "CAPiTA",
     "name": "THE BLACK SNOWBOARD OF DEATH",
     "season": "W2026_2027",
+    "tagline": "All-Mtn + Freeride / Directional / Hybrid Camber",
     "riders": [
       "MEN"
     ],
@@ -2260,6 +2276,7 @@
     "brandname": "CAPiTA",
     "name": "AERONAUT",
     "season": "W2026_2027",
+    "tagline": "Resort / Directional / Traditional Camber",
     "riders": [
       "MEN"
     ],
@@ -2421,6 +2438,7 @@
     "brandname": "CAPiTA",
     "name": "AERONAUT LTD",
     "season": "W2026_2027",
+    "tagline": "Resort / Directional / Traditional Camber",
     "riders": [
       "MEN"
     ],
@@ -2454,6 +2472,7 @@
     "brandname": "CAPiTA",
     "name": "THE EQUALIZER BY JESS KIMURA",
     "season": "W2026_2027",
+    "tagline": "Women’s / All-Mtn + Freeride / Directional / Hybrid Camber",
     "riders": [
       "WOMEN"
     ],
@@ -2535,6 +2554,7 @@
     "brandname": "CAPiTA",
     "name": "OUTERSPACE LIVING",
     "season": "W2026_2027",
+    "tagline": "Resort / Directional Twin / Hybrid Camber",
     "riders": [
       "MEN"
     ],
@@ -2727,6 +2747,7 @@
     "brandname": "CAPiTA",
     "name": "PARADISE",
     "season": "W2026_2027",
+    "tagline": "Women’s / Resort / Directional Twin / Hybrid",
     "riders": [
       "WOMEN"
     ],
@@ -2904,6 +2925,7 @@
     "brandname": "CAPiTA",
     "name": "ULTRAFEAR",
     "season": "W2026_2027",
+    "tagline": "Resort + Freestyle / True Twin / Traditional Camber",
     "riders": [
       "MEN"
     ],
@@ -3049,6 +3071,7 @@
     "brandname": "CAPiTA",
     "name": "PATHFINDER",
     "season": "W2026_2027",
+    "tagline": "Freestyle / True Twin / Reverse Camber",
     "riders": [
       "MEN"
     ],
@@ -3242,6 +3265,7 @@
     "brandname": "CAPiTA",
     "name": "SPACE METAL FANTASY",
     "season": "W2026_2027",
+    "tagline": "Women’s / Resort + Freestyle / True Twin / Reverse Camber",
     "riders": [
       "WOMEN"
     ],
@@ -3387,6 +3411,7 @@
     "brandname": "CAPiTA",
     "name": "THE NAVIGATOR",
     "season": "W2026_2027",
+    "tagline": "Powder + Resort / Directional / Hybrid Camber",
     "riders": [
       "MEN"
     ],
@@ -3484,6 +3509,7 @@
     "brandname": "CAPiTA",
     "name": "THE NAVIGATOR WMN",
     "season": "W2026_2027",
+    "tagline": "Women’s / Powder + Resort / Directional / Hybrid Camber",
     "riders": [
       "WOMEN"
     ],
@@ -3549,6 +3575,7 @@
     "brandname": "CAPiTA",
     "name": "SB RESORT TWIN",
     "season": "W2026_2027",
+    "tagline": "Park + Resort / True Twin / Hybrid Camber",
     "riders": [
       "MEN"
     ],
@@ -3678,6 +3705,7 @@
     "brandname": "CAPiTA",
     "name": "SB STAIRMASTER",
     "season": "W2026_2027",
+    "tagline": "Park + Resort / True Twin / Traditional Camber",
     "riders": [
       "MEN"
     ],
@@ -3791,6 +3819,7 @@
     "brandname": "CAPiTA",
     "name": "SB POWDER TWIN",
     "season": "W2026_2027",
+    "tagline": "Powder + Resort / True Twin / Hybrid Camber",
     "riders": [
       "MEN"
     ],
@@ -3871,6 +3900,7 @@
     "brandname": "CAPiTA",
     "name": "SB POWDER RACERS",
     "season": "W2026_2027",
+    "tagline": "Powder + Resort / Directional / Hybrid Camber",
     "riders": [
       "MEN"
     ],
@@ -3952,6 +3982,7 @@
     "brandname": "CAPiTA",
     "name": "SB POWDER GLIDER",
     "season": "W2026_2027",
+    "tagline": "Powder Seeker / Directional / Reverse Camber",
     "riders": [
       "MEN"
     ],
@@ -4017,6 +4048,7 @@
     "brandname": "CAPiTA",
     "name": "SB SLUSH SLASHERS 2.0",
     "season": "W2026_2027",
+    "tagline": "Powder + Resort / Directional / Hybrid Camber",
     "riders": [
       "MEN"
     ],
@@ -4098,6 +4130,7 @@
     "brandname": "CAPiTA",
     "name": "MEGA SPLIT",
     "season": "W2026_2027",
+    "tagline": "Split Board / All-Mtn + Freeride / Directional Hybrid Camber",
     "riders": [
       "MEN"
     ],
@@ -4179,6 +4212,7 @@
     "brandname": "CAPiTA",
     "name": "NAVIGATOR SPLIT",
     "season": "W2026_2027",
+    "tagline": "Unisex Splitboard / Powder + Resort / Directional / Hybrid Camber",
     "riders": [
       "MEN",
       "WOMEN"
@@ -4293,6 +4327,7 @@
     "brandname": "CAPiTA",
     "name": "YOUTH BRIGADE",
     "season": "W2026_2027",
+    "tagline": "Youth / Resort + Park / True Twin / Traditional Camber",
     "riders": [
       "YOUTH"
     ],
@@ -4374,6 +4409,7 @@
     "brandname": "CAPiTA",
     "name": "YOUTH BRIGADE MINI",
     "season": "W2026_2027",
+    "tagline": "Youth / Resort + Park / True Twin / Hybrid Camber",
     "riders": [
       "YOUTH"
     ],
@@ -4471,6 +4507,7 @@
     "brandname": "CAPiTA",
     "name": "CHILDREN OF THE POW",
     "season": "W2026_2027",
+    "tagline": "Youth / Powder + Resort / Directional / Reverse Camber",
     "riders": [
       "YOUTH"
     ],
@@ -4536,6 +4573,7 @@
     "brandname": "CAPiTA",
     "name": "THE GLOW UP BY JESS KIMURA",
     "season": "W2026_2027",
+    "tagline": "Youth / Resort + Park / True Twin / Traditional Camber",
     "riders": [
       "YOUTH"
     ],
@@ -4617,6 +4655,7 @@
     "brandname": "CAPiTA",
     "name": "THE GLOW UP MINI BY JESS KIMURA",
     "season": "W2026_2027",
+    "tagline": "Youth / Resort + Park / True Twin / Hybrid Camber",
     "riders": [
       "YOUTH"
     ],
@@ -4714,6 +4753,7 @@
     "brandname": "CAPiTA",
     "name": "MICRO MINI",
     "season": "W2026_2027",
+    "tagline": "Youth / Resort + Park / True Twin / Reverse Camber",
     "riders": [
       "YOUTH"
     ],
