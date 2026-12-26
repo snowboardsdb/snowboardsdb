@@ -441,7 +441,7 @@ html:has(.snowboard-page) {
 }
 
 .snowboard-modal[role="dialog"] .snowboard-modal-hero {
-    height: clamp(460px, 54vh, 600px);
+    height: calc(clamp(460px, 54vh, 600px) + 24px);
 }
 
 .snowboard-modal[role="dialog"] .snowboard-modal-hero::after {
@@ -449,7 +449,7 @@ html:has(.snowboard-page) {
 }
 
 .snowboard-modal[role="dialog"] .snowboard-modal-image {
-    padding: 8px 16px 24px;
+    padding: 32px 16px 24px;
 }
 
 .snowboard-modal[role="dialog"] .snowboard-modal-title {
