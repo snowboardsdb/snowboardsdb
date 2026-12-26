@@ -1,0 +1,4511 @@
+{
+  "updated": "2026-12-26",
+  "boards": [
+    {
+      "name": "Team",
+      "brandname": "Nitro",
+      "season": "W2026_2027",
+      "riders": [
+        "MEN"
+      ],
+      "type": "SNOWBOARD",
+      "tagline": "Your Favorite Snowboarders Favorite Board",
+      "sizes": [
+        "152MW",
+        "155MW",
+        "157MW",
+        "157W",
+        "159MW",
+        "159W",
+        "162MW",
+        "162W",
+        "165W"
+      ],
+      "specs": {
+        "152MW": {
+          "size": 152,
+          "wide": false,
+          "flex": 7,
+          "waistWidth": 25,
+          "noseWidth": 29.3,
+          "tailWidth": 29.3,
+          "contactLength": 1140,
+          "sidecut": "10.7 / 6.8 / 10.7",
+          "stanceSetBack": -1.5,
+          "stanceMin": 48,
+          "stanceMax": 60,
+          "weightMin": 50,
+          "weightMax": 70
+        },
+        "155MW": {
+          "size": 155,
+          "wide": false,
+          "flex": 7,
+          "waistWidth": 25.4,
+          "noseWidth": 29.7,
+          "tailWidth": 29.7,
+          "contactLength": 1160,
+          "sidecut": "11.0 / 7.2 / 11.0",
+          "stanceSetBack": -1.5,
+          "stanceMin": 48,
+          "stanceMax": 60,
+          "weightMin": 55,
+          "weightMax": 75
+        },
+        "157MW": {
+          "size": 157,
+          "wide": false,
+          "flex": 7,
+          "waistWidth": 25.6,
+          "noseWidth": 29.9,
+          "tailWidth": 29.9,
+          "contactLength": 1170,
+          "sidecut": "11.3 / 7.3 / 11.3",
+          "stanceSetBack": -1.5,
+          "stanceMin": 48,
+          "stanceMax": 60,
+          "weightMin": 60,
+          "weightMax": 80
+        },
+        "157W": {
+          "size": 157,
+          "wide": true,
+          "flex": 7,
+          "waistWidth": 26.4,
+          "noseWidth": 30.7,
+          "tailWidth": 30.7,
+          "contactLength": 1170,
+          "sidecut": "11.3 / 7.3 / 11.3",
+          "stanceSetBack": -1.5,
+          "stanceMin": 48,
+          "stanceMax": 60,
+          "weightMin": 60,
+          "weightMax": 80
+        },
+        "159MW": {
+          "size": 159,
+          "wide": false,
+          "flex": 7,
+          "waistWidth": 25.8,
+          "noseWidth": 30.1,
+          "tailWidth": 30.1,
+          "contactLength": 1180,
+          "sidecut": "11.7 / 7.3 / 11.7",
+          "stanceSetBack": -1.5,
+          "stanceMin": 50,
+          "stanceMax": 62,
+          "weightMin": 65,
+          "weightMax": 85
+        },
+        "159W": {
+          "size": 159,
+          "wide": true,
+          "flex": 7,
+          "waistWidth": 26.6,
+          "noseWidth": 30.9,
+          "tailWidth": 30.9,
+          "contactLength": 1180,
+          "sidecut": "11.7 / 7.3 / 11.7",
+          "stanceSetBack": -1.5,
+          "stanceMin": 50,
+          "stanceMax": 62,
+          "weightMin": 65,
+          "weightMax": 85
+        },
+        "162MW": {
+          "size": 162,
+          "wide": false,
+          "flex": 7,
+          "waistWidth": 26,
+          "noseWidth": 30.1,
+          "tailWidth": 30.1,
+          "contactLength": 1210,
+          "sidecut": "12.8 / 8.1 / 12.8",
+          "stanceSetBack": -1.5,
+          "stanceMin": 50,
+          "stanceMax": 62,
+          "weightMin": 70,
+          "weightMaxOpenEnded": true
+        },
+        "162W": {
+          "size": 162,
+          "wide": true,
+          "flex": 7,
+          "waistWidth": 27,
+          "noseWidth": 31.1,
+          "tailWidth": 31.1,
+          "contactLength": 1210,
+          "sidecut": "12.8 / 8.1 / 12.8",
+          "stanceSetBack": -1.5,
+          "stanceMin": 50,
+          "stanceMax": 62,
+          "weightMin": 70,
+          "weightMaxOpenEnded": true
+        },
+        "165W": {
+          "size": 165,
+          "wide": true,
+          "flex": 7,
+          "waistWidth": 27.2,
+          "noseWidth": 31.3,
+          "tailWidth": 31.3,
+          "contactLength": 1240,
+          "sidecut": "12.4 / 8.8 / 12.4",
+          "stanceSetBack": -1.5,
+          "stanceMin": 52,
+          "stanceMax": 64,
+          "weightMin": 75,
+          "weightMaxOpenEnded": true
+        }
+      },
+      "imageUrl": "https://storage.yandexcloud.net/snowboardsdb/images/Nitro/W2026_2027/Team/Nitro_W2026_2027_Team.jpg",
+      "sourceUrl": "https://www.nitrosnowboards.com/collections/snowboards/products/team-snowboard-1"
+    },
+    {
+      "name": "Cannon",
+      "brandname": "Nitro",
+      "season": "W2026_2027",
+      "riders": [
+        "MEN"
+      ],
+      "type": "SNOWBOARD",
+      "tagline": "The World's Most Famous Swallowtail",
+      "sizes": [
+        "163MW",
+        "203MW"
+      ],
+      "specs": {
+        "163MW": {
+          "size": 163,
+          "wide": false,
+          "flex": 7,
+          "waistWidth": 25.7,
+          "noseWidth": 30,
+          "tailWidth": 29.1,
+          "contactLength": 1060,
+          "sidecut": "7.1 / 6.3",
+          "stanceSetBack": -2.5,
+          "stanceMin": 50,
+          "stanceMax": 62,
+          "weightMin": 70,
+          "weightMaxOpenEnded": true
+        },
+        "203MW": {
+          "size": 203,
+          "wide": false,
+          "flex": 7,
+          "waistWidth": 25.5,
+          "noseWidth": 31,
+          "tailWidth": 30.2,
+          "contactLength": 1420,
+          "sidecut": "9.7 / 8.9",
+          "stanceSetBack": -3,
+          "stanceMin": 52,
+          "stanceMax": 64,
+          "weightMin": 75,
+          "weightMaxOpenEnded": true
+        }
+      },
+      "imageUrl": "https://storage.yandexcloud.net/snowboardsdb/images/Nitro/W2026_2027/Cannon/Nitro_W2026_2027_Cannon_163MW.jpg",
+      "imagesBySize": {
+        "163MW": "https://storage.yandexcloud.net/snowboardsdb/images/Nitro/W2026_2027/Cannon/Nitro_W2026_2027_Cannon_163MW.jpg",
+        "203MW": "https://storage.yandexcloud.net/snowboardsdb/images/Nitro/W2026_2027/Cannon/Nitro_W2026_2027_Cannon_203MW.jpg"
+      },
+      "sourceUrl": "https://www.nitrosnowboards.com/collections/snowboards/products/cannon-snowboard"
+    },
+    {
+      "name": "Slash",
+      "brandname": "Nitro",
+      "season": "W2026_2027",
+      "riders": [
+        "MEN",
+        "WOMEN"
+      ],
+      "type": "SNOWBOARD",
+      "tagline": "3D Surf Tech Redefines Pow and Slush Surfing",
+      "sizes": [
+        "144W",
+        "151W",
+        "156W",
+        "162W"
+      ],
+      "specs": {
+        "144W": {
+          "size": 144,
+          "wide": true,
+          "flex": 7,
+          "waistWidth": 24.7,
+          "noseWidth": 29.2,
+          "tailWidth": 27.6,
+          "contactLength": 1000,
+          "sidecut": "7.1 / 5.1",
+          "stanceSetBack": -2.5,
+          "stanceMin": 44,
+          "stanceMax": 56,
+          "weightMin": 40,
+          "weightMaxOpenEnded": true
+        },
+        "151W": {
+          "size": 151,
+          "wide": true,
+          "flex": 7,
+          "waistWidth": 26,
+          "noseWidth": 30.6,
+          "tailWidth": 29,
+          "contactLength": 1040,
+          "sidecut": "7.5 / 5.3",
+          "stanceSetBack": -2.5,
+          "stanceMin": 48,
+          "stanceMax": 60,
+          "weightMin": 50,
+          "weightMaxOpenEnded": true
+        },
+        "156W": {
+          "size": 156,
+          "wide": true,
+          "flex": 7,
+          "waistWidth": 26.5,
+          "noseWidth": 31.2,
+          "tailWidth": 29.6,
+          "contactLength": 1070,
+          "sidecut": "7.7 / 5.7",
+          "stanceSetBack": -2.5,
+          "stanceMin": 50,
+          "stanceMax": 62,
+          "weightMin": 60,
+          "weightMaxOpenEnded": true
+        },
+        "162W": {
+          "size": 162,
+          "wide": true,
+          "flex": 7,
+          "waistWidth": 26.6,
+          "noseWidth": 31.6,
+          "tailWidth": 30,
+          "contactLength": 1130,
+          "sidecut": "8.0 / 6.0",
+          "stanceSetBack": -2.5,
+          "stanceMin": 52,
+          "stanceMax": 64,
+          "weightMin": 70,
+          "weightMaxOpenEnded": true
+        }
+      },
+      "imageUrl": "https://storage.yandexcloud.net/snowboardsdb/images/Nitro/W2026_2027/Slash/Nitro_W2026_2027_Slash_144W.jpg",
+      "imagesBySize": {
+        "144W": "https://storage.yandexcloud.net/snowboardsdb/images/Nitro/W2026_2027/Slash/Nitro_W2026_2027_Slash_144W.jpg",
+        "151W": "https://storage.yandexcloud.net/snowboardsdb/images/Nitro/W2026_2027/Slash/Nitro_W2026_2027_Slash_151W.jpg",
+        "156W": "https://storage.yandexcloud.net/snowboardsdb/images/Nitro/W2026_2027/Slash/Nitro_W2026_2027_Slash_156W.jpg",
+        "162W": "https://storage.yandexcloud.net/snowboardsdb/images/Nitro/W2026_2027/Slash/Nitro_W2026_2027_Slash_162W.jpg"
+      },
+      "sourceUrl": "https://www.nitrosnowboards.com/collections/snowboards/products/slash-snowboard-1"
+    },
+    {
+      "name": "Banker",
+      "brandname": "Nitro",
+      "season": "W2026_2027",
+      "riders": [
+        "MEN",
+        "WOMEN"
+      ],
+      "type": "SNOWBOARD",
+      "tagline": "The Official Turning & Burning Champion",
+      "sizes": [
+        "148MW",
+        "152MW",
+        "156MW",
+        "160MW"
+      ],
+      "specs": {
+        "148MW": {
+          "size": 148,
+          "wide": false,
+          "flex": 8,
+          "waistWidth": 24.3,
+          "noseWidth": 28.6,
+          "tailWidth": 28.2,
+          "contactLength": 1060,
+          "sidecut": "7.5 / 5.9",
+          "stanceSetBack": -1.5,
+          "stanceMin": 44,
+          "stanceMax": 56,
+          "weightMin": 45,
+          "weightMax": 65
+        },
+        "152MW": {
+          "size": 152,
+          "wide": false,
+          "flex": 8,
+          "waistWidth": 24.6,
+          "noseWidth": 28.9,
+          "tailWidth": 28.6,
+          "contactLength": 1090,
+          "sidecut": "7.8 / 6.1",
+          "stanceSetBack": -1.5,
+          "stanceMin": 46,
+          "stanceMax": 58,
+          "weightMin": 50,
+          "weightMaxOpenEnded": true
+        },
+        "156MW": {
+          "size": 156,
+          "wide": false,
+          "flex": 8,
+          "waistWidth": 25.5,
+          "noseWidth": 30,
+          "tailWidth": 29.6,
+          "contactLength": 1120,
+          "sidecut": "8.0 / 6.3",
+          "stanceSetBack": -1.5,
+          "stanceMin": 48,
+          "stanceMax": 60,
+          "weightMin": 55,
+          "weightMaxOpenEnded": true
+        },
+        "160MW": {
+          "size": 160,
+          "wide": false,
+          "flex": 8,
+          "waistWidth": 26,
+          "noseWidth": 30.6,
+          "tailWidth": 30.2,
+          "contactLength": 1150,
+          "sidecut": "8.2 / 6.5",
+          "stanceSetBack": -1.5,
+          "stanceMin": 50,
+          "stanceMax": 62,
+          "weightMin": 60,
+          "weightMaxOpenEnded": true
+        }
+      },
+      "imageUrl": "https://storage.yandexcloud.net/snowboardsdb/images/Nitro/W2026_2027/Banker/Nitro_W2026_2027_Banker_148MW.jpg",
+      "imagesBySize": {
+        "148MW": "https://storage.yandexcloud.net/snowboardsdb/images/Nitro/W2026_2027/Banker/Nitro_W2026_2027_Banker_148MW.jpg",
+        "152MW": "https://storage.yandexcloud.net/snowboardsdb/images/Nitro/W2026_2027/Banker/Nitro_W2026_2027_Banker_148MW.jpg",
+        "156MW": "https://storage.yandexcloud.net/snowboardsdb/images/Nitro/W2026_2027/Banker/Nitro_W2026_2027_Banker_156MW.jpg",
+        "160MW": "https://storage.yandexcloud.net/snowboardsdb/images/Nitro/W2026_2027/Banker/Nitro_W2026_2027_Banker_156MW.jpg"
+      },
+      "sourceUrl": "https://www.nitrosnowboards.com/collections/snowboards/products/banker-snowboard-1"
+    },
+    {
+      "name": "Mastercarve",
+      "brandname": "Nitro",
+      "season": "W2026_2027",
+      "riders": [
+        "MEN"
+      ],
+      "type": "SNOWBOARD",
+      "tagline": "The New All-Mountain Fun Carver",
+      "sizes": [
+        "159MW"
+      ],
+      "specs": {
+        "159MW": {
+          "size": 159,
+          "wide": false,
+          "flex": 9,
+          "waistWidth": 25.5,
+          "noseWidth": 31.7,
+          "tailWidth": 31.5,
+          "contactLength": 1230,
+          "sidecut": "7.2 / 5.8",
+          "stanceSetBack": -1.5,
+          "stanceMin": 50,
+          "stanceMax": 62,
+          "weightMin": 60,
+          "weightMaxOpenEnded": true
+        }
+      },
+      "imageUrl": "https://storage.yandexcloud.net/snowboardsdb/images/Nitro/W2026_2027/Mastercarve/Nitro_W2026_2027_Mastercarve.jpg",
+      "sourceUrl": "https://www.nitrosnowboards.com/collections/snowboards/products/mastercarve-snowboard"
+    },
+    {
+      "name": "Ika",
+      "brandname": "Nitro",
+      "season": "W2026_2027",
+      "riders": [
+        "WOMEN"
+      ],
+      "type": "SNOWBOARD",
+      "tagline": "A True Fish Swallowtail Feel",
+      "sizes": [
+        "152MW"
+      ],
+      "specs": {
+        "152MW": {
+          "size": 152,
+          "wide": false,
+          "flex": 7,
+          "waistWidth": 23.8,
+          "noseWidth": 30.2,
+          "tailWidth": 26.4,
+          "contactLength": 1060,
+          "sidecut": "7.4 / 5.9",
+          "stanceSetBack": -2.5,
+          "stanceMin": 44,
+          "stanceMax": 56,
+          "weightMin": 40,
+          "weightMaxOpenEnded": true
+        }
+      },
+      "imageUrl": "https://storage.yandexcloud.net/snowboardsdb/images/Nitro/W2026_2027/Ika/Nitro_W2026_2027_Ika.jpg",
+      "sourceUrl": "https://www.nitrosnowboards.com/collections/snowboards/products/ika-snowboard"
+    },
+    {
+      "name": "Basher",
+      "brandname": "Nitro",
+      "season": "W2026_2027",
+      "riders": [
+        "MEN"
+      ],
+      "type": "SNOWBOARD",
+      "tagline": "The Original Friendly Freestyle ATV",
+      "sizes": [
+        "154MW",
+        "158MW"
+      ],
+      "specs": {
+        "154MW": {
+          "size": 154,
+          "wide": false,
+          "flex": 7,
+          "waistWidth": 25.6,
+          "noseWidth": 30.3,
+          "tailWidth": 30.3,
+          "contactLength": 1020,
+          "sidecut": "9.0 / 5.5 / 9.0 7.7 / 5.2 / 7.7 · 7.7 / 5.2 / 7.7",
+          "stanceSetBack": 0,
+          "stanceMin": 48,
+          "stanceMax": 60,
+          "weightMin": 60,
+          "weightMaxOpenEnded": true
+        },
+        "158MW": {
+          "size": 158,
+          "wide": false,
+          "flex": 7,
+          "waistWidth": 26,
+          "noseWidth": 30.9,
+          "tailWidth": 30.9,
+          "contactLength": 1150,
+          "sidecut": "9.3 / 6.0 / 9.3 8.4 / 5.5 / 8.4 · 8.4 / 5.5 / 8.4",
+          "stanceSetBack": 0,
+          "stanceMin": 52,
+          "stanceMax": 64,
+          "weightMin": 70,
+          "weightMaxOpenEnded": true
+        }
+      },
+      "imageUrl": "https://storage.yandexcloud.net/snowboardsdb/images/Nitro/W2026_2027/Basher/Nitro_W2026_2027_Basher.jpg",
+      "sourceUrl": "https://www.nitrosnowboards.com/collections/snowboards/products/basher-snowboard-1"
+    },
+    {
+      "name": "Dinghy",
+      "brandname": "Nitro",
+      "season": "W2026_2027",
+      "riders": [
+        "MEN"
+      ],
+      "type": "SNOWBOARD",
+      "tagline": "The Wider Powder Wayfarer",
+      "sizes": [
+        "150W",
+        "155W",
+        "160W"
+      ],
+      "specs": {
+        "150W": {
+          "size": 150,
+          "wide": true,
+          "flex": 7,
+          "waistWidth": 26.2,
+          "noseWidth": 30.7,
+          "tailWidth": 30.2,
+          "contactLength": 1090,
+          "sidecut": "7.4 / 6.1",
+          "stanceSetBack": -1.5,
+          "stanceMin": 48,
+          "stanceMax": 60,
+          "weightMin": 60,
+          "weightMaxOpenEnded": true
+        },
+        "155W": {
+          "size": 155,
+          "wide": true,
+          "flex": 7,
+          "waistWidth": 26.7,
+          "noseWidth": 31.4,
+          "tailWidth": 30.8,
+          "contactLength": 1130,
+          "sidecut": "7.6 / 6.3",
+          "stanceSetBack": -1.5,
+          "stanceMin": 48,
+          "stanceMax": 60,
+          "weightMin": 70,
+          "weightMaxOpenEnded": true
+        },
+        "160W": {
+          "size": 160,
+          "wide": true,
+          "flex": 7,
+          "waistWidth": 26.9,
+          "noseWidth": 31.8,
+          "tailWidth": 31.2,
+          "contactLength": 1180,
+          "sidecut": "8.0 / 6.",
+          "stanceSetBack": -1.5,
+          "stanceMin": 50,
+          "stanceMax": 62,
+          "weightMin": 75,
+          "weightMaxOpenEnded": true
+        }
+      },
+      "imageUrl": "https://storage.yandexcloud.net/snowboardsdb/images/Nitro/W2026_2027/Dinghy/Nitro_W2026_2027_Dinghy.jpg",
+      "sourceUrl": "https://www.nitrosnowboards.com/collections/snowboards/products/dinghy-snowboard-1"
+    },
+    {
+      "name": "Fintwin",
+      "brandname": "Nitro",
+      "season": "W2026_2027",
+      "riders": [
+        "MEN",
+        "WOMEN"
+      ],
+      "type": "SNOWBOARD",
+      "tagline": "The Versatile Shortboard",
+      "sizes": [
+        "141MW",
+        "149W",
+        "154W"
+      ],
+      "specs": {
+        "141MW": {
+          "size": 141,
+          "wide": false,
+          "flex": 7,
+          "waistWidth": 24.1,
+          "noseWidth": 30.3,
+          "tailWidth": 26.4,
+          "contactLength": 1005,
+          "sidecut": "7.3 / 5.7",
+          "stanceSetBack": -2,
+          "stanceMin": 44,
+          "stanceMax": 56,
+          "weightMin": 40,
+          "weightMaxOpenEnded": true
+        },
+        "149W": {
+          "size": 149,
+          "wide": true,
+          "flex": 7,
+          "waistWidth": 25.8,
+          "noseWidth": 32.1,
+          "tailWidth": 28.2,
+          "contactLength": 1065,
+          "sidecut": "7.6 / 6.3",
+          "stanceSetBack": -2,
+          "stanceMin": 50,
+          "stanceMax": 62,
+          "weightMin": 50,
+          "weightMaxOpenEnded": true
+        },
+        "154W": {
+          "size": 154,
+          "wide": true,
+          "flex": 7,
+          "waistWidth": 25.9,
+          "noseWidth": 32,
+          "tailWidth": 28.6,
+          "contactLength": 1115,
+          "sidecut": "8.9 / 6.6",
+          "stanceSetBack": -2,
+          "stanceMin": 50,
+          "stanceMax": 62,
+          "weightMin": 60,
+          "weightMaxOpenEnded": true
+        }
+      },
+      "imageUrl": "https://storage.yandexcloud.net/snowboardsdb/images/Nitro/W2026_2027/Fintwin/Nitro_W2026_2027_Fintwin_141MW.jpg",
+      "imagesBySize": {
+        "141MW": "https://storage.yandexcloud.net/snowboardsdb/images/Nitro/W2026_2027/Fintwin/Nitro_W2026_2027_Fintwin_141MW.jpg",
+        "149W": "https://storage.yandexcloud.net/snowboardsdb/images/Nitro/W2026_2027/Fintwin/Nitro_W2026_2027_Fintwin_149W.jpg",
+        "154W": "https://storage.yandexcloud.net/snowboardsdb/images/Nitro/W2026_2027/Fintwin/Nitro_W2026_2027_Fintwin_149W.jpg"
+      },
+      "sourceUrl": "https://www.nitrosnowboards.com/collections/snowboards/products/fintwin-snowboard-1"
+    },
+    {
+      "name": "x Konvoi Surfer",
+      "brandname": "Nitro",
+      "season": "W2026_2027",
+      "riders": [
+        "MEN"
+      ],
+      "type": "SNOWBOARD",
+      "tagline": "Powder Surfing Is Simply Compelling",
+      "sizes": [
+        "143W"
+      ],
+      "specs": {
+        "143W": {
+          "size": 143,
+          "wide": true,
+          "flex": 6,
+          "waistWidth": 28.1,
+          "noseWidth": 31.1,
+          "tailWidth": 28.6
+        }
+      },
+      "imageUrl": "https://storage.yandexcloud.net/snowboardsdb/images/Nitro/W2026_2027/x%20Konvoi%20Surfer/Nitro_W2026_2027_x%20Konvoi%20Surfer.jpg",
+      "sourceUrl": "https://www.nitrosnowboards.com/collections/snowboards/products/x-konvoi-surfer-powder-surfer-1"
+    },
+    {
+      "name": "OG Team Guest Shaper Project",
+      "brandname": "Nitro",
+      "season": "W2026_2027",
+      "riders": [
+        "MEN"
+      ],
+      "type": "SNOWBOARD",
+      "tagline": "Inspired by the Original Nitro Freestylers",
+      "sizes": [
+        "154MW",
+        "158MW",
+        "158W"
+      ],
+      "specs": {
+        "154MW": {
+          "size": 154,
+          "wide": false,
+          "flex": 8,
+          "waistWidth": 25.4,
+          "noseWidth": 30.4,
+          "tailWidth": 30.1,
+          "contactLength": 1110,
+          "sidecut": "9.8 / 5.8 / 9.8",
+          "stanceSetBack": -1.5,
+          "stanceMin": 48,
+          "stanceMax": 60,
+          "weightMin": 55,
+          "weightMax": 75
+        },
+        "158MW": {
+          "size": 158,
+          "wide": false,
+          "flex": 8,
+          "waistWidth": 25.6,
+          "noseWidth": 30.6,
+          "tailWidth": 30.3,
+          "contactLength": 1130,
+          "sidecut": "10.0 / 6.1 / 10.0",
+          "stanceSetBack": -1.5,
+          "stanceMin": 52,
+          "stanceMax": 64,
+          "weightMin": 60,
+          "weightMax": 80
+        },
+        "158W": {
+          "size": 158,
+          "wide": true,
+          "flex": 8,
+          "waistWidth": 27,
+          "noseWidth": 32,
+          "tailWidth": 31.7,
+          "contactLength": 1130,
+          "sidecut": "10.0 / 6.1 / 10.0",
+          "stanceSetBack": -1.5,
+          "stanceMin": 52,
+          "stanceMax": 64,
+          "weightMin": 65,
+          "weightMaxOpenEnded": true
+        }
+      },
+      "imageUrl": "https://storage.yandexcloud.net/snowboardsdb/images/Nitro/W2026_2027/OG%20Team%20Guest%20Shaper%20Project/Nitro_W2026_2027_OG%20Team%20Guest%20Shaper%20Project.jpg",
+      "sourceUrl": "https://www.nitrosnowboards.com/collections/snowboards/products/og-team-guest-shaper-project-snowboard"
+    },
+    {
+      "name": "Highlander",
+      "brandname": "Nitro",
+      "season": "W2026_2027",
+      "riders": [
+        "MEN"
+      ],
+      "type": "SNOWBOARD",
+      "tagline": "Built for High Speeds with Lightweight Precision",
+      "sizes": [
+        "156MW",
+        "159MW",
+        "162W"
+      ],
+      "specs": {
+        "156MW": {
+          "size": 156,
+          "wide": false,
+          "flex": 8,
+          "waistWidth": 25.5,
+          "noseWidth": 29.7,
+          "tailWidth": 29.6,
+          "contactLength": 1090,
+          "sidecut": "8.0 / 6.4",
+          "stanceSetBack": -1.5,
+          "stanceMin": 48,
+          "stanceMax": 60,
+          "weightMin": 60,
+          "weightMaxOpenEnded": true
+        },
+        "159MW": {
+          "size": 159,
+          "wide": false,
+          "flex": 8,
+          "waistWidth": 26,
+          "noseWidth": 30.3,
+          "tailWidth": 30.2,
+          "contactLength": 1120,
+          "sidecut": "8.3 / 6.5",
+          "stanceSetBack": -1.5,
+          "stanceMin": 50,
+          "stanceMax": 62,
+          "weightMin": 70,
+          "weightMaxOpenEnded": true
+        },
+        "162W": {
+          "size": 162,
+          "wide": true,
+          "flex": 8,
+          "waistWidth": 26.4,
+          "noseWidth": 30.9,
+          "tailWidth": 30.8,
+          "contactLength": 1150,
+          "sidecut": "8.5 / 6.7",
+          "stanceSetBack": -1.5,
+          "stanceMin": 50,
+          "stanceMax": 62,
+          "weightMin": 75,
+          "weightMaxOpenEnded": true
+        }
+      },
+      "imageUrl": "https://storage.yandexcloud.net/snowboardsdb/images/Nitro/W2026_2027/Highlander/Nitro_W2026_2027_Highlander.jpg",
+      "sourceUrl": "https://www.nitrosnowboards.com/collections/snowboards/products/highlander-snowboard"
+    },
+    {
+      "name": "Pantera",
+      "brandname": "Nitro",
+      "season": "W2026_2027",
+      "riders": [
+        "MEN"
+      ],
+      "type": "SNOWBOARD",
+      "tagline": "The Ultimate Speed Machine!",
+      "sizes": [
+        "160MW",
+        "163MW",
+        "163W",
+        "166W",
+        "169W"
+      ],
+      "specs": {
+        "160MW": {
+          "size": 160,
+          "wide": false,
+          "flex": 9,
+          "waistWidth": 25.7,
+          "noseWidth": 30.3,
+          "tailWidth": 30.3,
+          "contactLength": 1210,
+          "sidecut": "9.1 / 7.3",
+          "stanceSetBack": -1.5,
+          "stanceMin": 50,
+          "stanceMax": 62,
+          "weightMin": 65,
+          "weightMax": 85
+        },
+        "163MW": {
+          "size": 163,
+          "wide": false,
+          "flex": 9,
+          "waistWidth": 25.8,
+          "noseWidth": 30.5,
+          "tailWidth": 30.5,
+          "contactLength": 1230,
+          "sidecut": "9.2 / 7.5",
+          "stanceSetBack": -1.5,
+          "stanceMin": 50,
+          "stanceMax": 62,
+          "weightMin": 65,
+          "weightMax": 85
+        },
+        "163W": {
+          "size": 163,
+          "wide": true,
+          "flex": 9,
+          "waistWidth": 27,
+          "noseWidth": 31.8,
+          "tailWidth": 31.8,
+          "contactLength": 1230,
+          "sidecut": "9.2 / 7.5",
+          "stanceSetBack": -1.5,
+          "stanceMin": 50,
+          "stanceMax": 62,
+          "weightMin": 70,
+          "weightMaxOpenEnded": true
+        },
+        "166W": {
+          "size": 166,
+          "wide": true,
+          "flex": 9,
+          "waistWidth": 27.1,
+          "noseWidth": 32,
+          "tailWidth": 32,
+          "contactLength": 1250,
+          "sidecut": "9.4 / 7.6",
+          "stanceSetBack": -1.5,
+          "stanceMin": 52,
+          "stanceMax": 64,
+          "weightMin": 75,
+          "weightMaxOpenEnded": true
+        },
+        "169W": {
+          "size": 169,
+          "wide": true,
+          "flex": 9,
+          "waistWidth": 27.2,
+          "noseWidth": 32.2,
+          "tailWidth": 32.2,
+          "contactLength": 1280,
+          "sidecut": "9.6 / 7.8",
+          "stanceSetBack": -1.5,
+          "stanceMin": 52,
+          "stanceMax": 64,
+          "weightMin": 75,
+          "weightMaxOpenEnded": true
+        }
+      },
+      "imageUrl": "https://storage.yandexcloud.net/snowboardsdb/images/Nitro/W2026_2027/Pantera/Nitro_W2026_2027_Pantera.jpg",
+      "sourceUrl": "https://www.nitrosnowboards.com/collections/snowboards/products/pantera-snowboard-1"
+    },
+    {
+      "name": "Alternator",
+      "brandname": "Nitro",
+      "season": "W2026_2027",
+      "riders": [
+        "MEN"
+      ],
+      "type": "SNOWBOARD",
+      "tagline": "The Official All-Terrain Freestyle Powerhouse",
+      "sizes": [
+        "154MW",
+        "157MW",
+        "160MW",
+        "162MW"
+      ],
+      "specs": {
+        "154MW": {
+          "size": 154,
+          "wide": false,
+          "flex": 8,
+          "waistWidth": 25.2,
+          "noseWidth": 29.6,
+          "tailWidth": 29.1,
+          "contactLength": 1090,
+          "sidecut": "10.3 / 6.6 / 10.3",
+          "stanceSetBack": -1.5,
+          "stanceMin": 48,
+          "stanceMax": 60,
+          "weightMin": 55,
+          "weightMax": 75
+        },
+        "157MW": {
+          "size": 157,
+          "wide": false,
+          "flex": 8,
+          "waistWidth": 25.4,
+          "noseWidth": 29.8,
+          "tailWidth": 29.3,
+          "contactLength": 1110,
+          "sidecut": "10.8 / 6.8 / 10.8",
+          "stanceSetBack": -1.5,
+          "stanceMin": 48,
+          "stanceMax": 60,
+          "weightMin": 60,
+          "weightMax": 80
+        },
+        "160MW": {
+          "size": 160,
+          "wide": false,
+          "flex": 8,
+          "waistWidth": 25.6,
+          "noseWidth": 30,
+          "tailWidth": 29.5,
+          "contactLength": 1140,
+          "sidecut": "11.0 / 7.3 / 11.0",
+          "stanceSetBack": -1.5,
+          "stanceMin": 50,
+          "stanceMax": 62,
+          "weightMin": 65,
+          "weightMax": 85
+        },
+        "162MW": {
+          "size": 162,
+          "wide": false,
+          "flex": 8,
+          "waistWidth": 26.4,
+          "noseWidth": 30.8,
+          "tailWidth": 30.4,
+          "contactLength": 1140,
+          "sidecut": "11.0 / 7.3 / 11.0",
+          "stanceSetBack": -1.5,
+          "stanceMin": 50,
+          "stanceMax": 62,
+          "weightMin": 70,
+          "weightMaxOpenEnded": true
+        }
+      },
+      "imageUrl": "https://storage.yandexcloud.net/snowboardsdb/images/Nitro/W2026_2027/Alternator/Nitro_W2026_2027_Alternator.jpg",
+      "sourceUrl": "https://www.nitrosnowboards.com/collections/snowboards/products/alternator-snowboard-1"
+    },
+    {
+      "name": "Alternator FX",
+      "brandname": "Nitro",
+      "season": "W2026_2027",
+      "riders": [
+        "MEN",
+        "WOMEN"
+      ],
+      "type": "SNOWBOARD",
+      "tagline": "Built For The All-Mountain Maniacs!",
+      "sizes": [
+        "142MW",
+        "146MW",
+        "149MW",
+        "152MW",
+        "154MW",
+        "157MW",
+        "160MW",
+        "162MW"
+      ],
+      "specs": {
+        "142MW": {
+          "size": 142,
+          "wide": false,
+          "flex": 8,
+          "waistWidth": 23.8,
+          "noseWidth": 28.2,
+          "tailWidth": 27.7,
+          "contactLength": 1000,
+          "sidecut": "8.5 / 5.6 / 8.5",
+          "stanceSetBack": -1.5,
+          "stanceMin": 42,
+          "stanceMax": 54,
+          "weightMax": 55
+        },
+        "146MW": {
+          "size": 146,
+          "wide": false,
+          "flex": 8,
+          "waistWidth": 24.2,
+          "noseWidth": 28.6,
+          "tailWidth": 28.1,
+          "contactLength": 1030,
+          "sidecut": "8.8 / 6.0 / 8.8",
+          "stanceSetBack": -1.5,
+          "stanceMin": 42,
+          "stanceMax": 54,
+          "weightMax": 60
+        },
+        "149MW": {
+          "size": 149,
+          "wide": false,
+          "flex": 8,
+          "waistWidth": 24.4,
+          "noseWidth": 28.8,
+          "tailWidth": 28.3,
+          "contactLength": 1050,
+          "sidecut": "9.3 / 6.2 / 9.3",
+          "stanceSetBack": -1.5,
+          "stanceMin": 44,
+          "stanceMax": 56,
+          "weightMin": 45,
+          "weightMax": 65
+        },
+        "152MW": {
+          "size": 152,
+          "wide": false,
+          "flex": 8,
+          "waistWidth": 24.6,
+          "noseWidth": 29,
+          "tailWidth": 28.5,
+          "contactLength": 1070,
+          "sidecut": "9.6 / 6.5 / 9.6",
+          "stanceSetBack": -1.5,
+          "stanceMin": 46,
+          "stanceMax": 58,
+          "weightMin": 55,
+          "weightMaxOpenEnded": true
+        },
+        "154MW": {
+          "size": 154,
+          "wide": false,
+          "flex": 8,
+          "waistWidth": 25.2,
+          "noseWidth": 29.6,
+          "tailWidth": 29.1,
+          "contactLength": 1090,
+          "sidecut": "10.3 / 6.6 / 10.3",
+          "stanceSetBack": -1.5,
+          "stanceMin": 48,
+          "stanceMax": 60,
+          "weightMin": 55,
+          "weightMax": 75
+        },
+        "157MW": {
+          "size": 157,
+          "wide": false,
+          "flex": 8,
+          "waistWidth": 25.4,
+          "noseWidth": 29.8,
+          "tailWidth": 29.3,
+          "contactLength": 1110,
+          "sidecut": "10.8 / 6.8 / 10.8",
+          "stanceSetBack": -1.5,
+          "stanceMin": 48,
+          "stanceMax": 60,
+          "weightMin": 60,
+          "weightMax": 80
+        },
+        "160MW": {
+          "size": 160,
+          "wide": false,
+          "flex": 8,
+          "waistWidth": 25.6,
+          "noseWidth": 30,
+          "tailWidth": 29.5,
+          "contactLength": 1140,
+          "sidecut": "11.0 / 7.3 / 11.0",
+          "stanceSetBack": -1.5,
+          "stanceMin": 50,
+          "stanceMax": 62,
+          "weightMin": 65,
+          "weightMax": 85
+        },
+        "162MW": {
+          "size": 162,
+          "wide": false,
+          "flex": 8,
+          "waistWidth": 26.4,
+          "noseWidth": 30.8,
+          "tailWidth": 30.4,
+          "contactLength": 1140,
+          "sidecut": "11.0 / 7.3 / 11.0",
+          "stanceSetBack": -1.5,
+          "stanceMin": 50,
+          "stanceMax": 62,
+          "weightMin": 70,
+          "weightMaxOpenEnded": true
+        }
+      },
+      "imageUrl": "https://storage.yandexcloud.net/snowboardsdb/images/Nitro/W2026_2027/Alternator%20FX/Nitro_W2026_2027_Alternator%20FX.jpg",
+      "sourceUrl": "https://www.nitrosnowboards.com/collections/snowboards/products/alternator-fx-snowboard"
+    },
+    {
+      "name": "Squash",
+      "brandname": "Nitro",
+      "season": "W2026_2027",
+      "riders": [
+        "MEN"
+      ],
+      "type": "SNOWBOARD",
+      "tagline": "Shaped for More Fun!",
+      "sizes": [
+        "156MW",
+        "159MW",
+        "163W"
+      ],
+      "specs": {
+        "156MW": {
+          "size": 156,
+          "wide": false,
+          "flex": 7,
+          "waistWidth": 25.3,
+          "noseWidth": 29.9,
+          "tailWidth": 29.3,
+          "contactLength": 1120,
+          "sidecut": "8.2 / 6.2",
+          "stanceSetBack": -2.5,
+          "stanceMin": 48,
+          "stanceMax": 60,
+          "weightMin": 60,
+          "weightMax": 80
+        },
+        "159MW": {
+          "size": 159,
+          "wide": false,
+          "flex": 7,
+          "waistWidth": 25.7,
+          "noseWidth": 30.5,
+          "tailWidth": 29.9,
+          "contactLength": 1150,
+          "sidecut": "8.4 / 6.4",
+          "stanceSetBack": -2.5,
+          "stanceMin": 50,
+          "stanceMax": 62,
+          "weightMin": 65,
+          "weightMax": 85
+        },
+        "163W": {
+          "size": 163,
+          "wide": true,
+          "flex": 7,
+          "waistWidth": 26.8,
+          "noseWidth": 31.7,
+          "tailWidth": 31.1,
+          "contactLength": 1180,
+          "sidecut": "8.6 / 6.6",
+          "stanceSetBack": -2.5,
+          "stanceMin": 50,
+          "stanceMax": 62,
+          "weightMin": 70,
+          "weightMaxOpenEnded": true
+        }
+      },
+      "imageUrl": "https://storage.yandexcloud.net/snowboardsdb/images/Nitro/W2026_2027/Squash/Nitro_W2026_2027_Squash.jpg",
+      "sourceUrl": "https://www.nitrosnowboards.com/collections/snowboards/products/squash-snowboard"
+    },
+    {
+      "name": "Santoku",
+      "brandname": "Nitro",
+      "season": "W2026_2027",
+      "riders": [
+        "MEN"
+      ],
+      "type": "SNOWBOARD",
+      "tagline": "True Twin ATV Style",
+      "sizes": [
+        "156",
+        "159MW",
+        "162MW"
+      ],
+      "specs": {
+        "156": {
+          "size": 156,
+          "wide": false,
+          "flex": 6,
+          "waistWidth": 25,
+          "noseWidth": 29.3,
+          "tailWidth": 29.3,
+          "contactLength": 1005,
+          "sidecut": "7.5 / 5.5 / 7.5",
+          "stanceSetBack": 0,
+          "stanceMin": 48,
+          "stanceMax": 60,
+          "weightMin": 60,
+          "weightMax": 80
+        },
+        "159MW": {
+          "size": 159,
+          "wide": false,
+          "flex": 6,
+          "waistWidth": 25.5,
+          "noseWidth": 30.1,
+          "tailWidth": 30.1,
+          "contactLength": 1035,
+          "sidecut": "7.5 / 5.5 / 7.5",
+          "stanceSetBack": 0,
+          "stanceMin": 50,
+          "stanceMax": 62,
+          "weightMin": 65,
+          "weightMax": 85
+        },
+        "162MW": {
+          "size": 162,
+          "wide": false,
+          "flex": 6,
+          "waistWidth": 26,
+          "noseWidth": 30.8,
+          "tailWidth": 30.8,
+          "contactLength": 1065,
+          "sidecut": "7.5 / 5.5 / 7.5",
+          "stanceSetBack": 0,
+          "stanceMin": 50,
+          "stanceMax": 62,
+          "weightMin": 70,
+          "weightMaxOpenEnded": true
+        }
+      },
+      "imageUrl": "https://storage.yandexcloud.net/snowboardsdb/images/Nitro/W2026_2027/Santoku/Nitro_W2026_2027_Santoku.jpg",
+      "sourceUrl": "https://www.nitrosnowboards.com/collections/snowboards/products/santoku-snowboard-1"
+    },
+    {
+      "name": "Team Pro",
+      "brandname": "Nitro",
+      "season": "W2026_2027",
+      "riders": [
+        "MEN"
+      ],
+      "type": "SNOWBOARD",
+      "tagline": "Next Level Pop, Speed, and Performance",
+      "sizes": [
+        "146",
+        "149",
+        "152",
+        "155",
+        "157",
+        "159",
+        "162"
+      ],
+      "specs": {
+        "146": {
+          "size": 146,
+          "wide": false,
+          "flex": 8,
+          "waistWidth": 24.2,
+          "noseWidth": 28.5,
+          "tailWidth": 28.5,
+          "contactLength": 1090,
+          "sidecut": "9.6/6.4/9.6",
+          "stanceSetBack": -1.5,
+          "stanceMin": 42,
+          "stanceMax": 54,
+          "weightMax": 60
+        },
+        "149": {
+          "size": 149,
+          "wide": false,
+          "flex": 8,
+          "waistWidth": 24.4,
+          "noseWidth": 28.7,
+          "tailWidth": 28.7,
+          "contactLength": 1120,
+          "sidecut": "10.1/6.7/10.1",
+          "stanceSetBack": -1.5,
+          "stanceMin": 46,
+          "stanceMax": 58,
+          "weightMax": 65
+        },
+        "152": {
+          "size": 152,
+          "wide": false,
+          "flex": 8,
+          "waistWidth": 24.8,
+          "noseWidth": 29.1,
+          "tailWidth": 29.1,
+          "contactLength": 1140,
+          "sidecut": "10.7/6.8/10.7",
+          "stanceSetBack": -1.5,
+          "stanceMin": 48,
+          "stanceMax": 60,
+          "weightMin": 50,
+          "weightMax": 70
+        },
+        "155": {
+          "size": 155,
+          "wide": false,
+          "flex": 8,
+          "waistWidth": 25,
+          "noseWidth": 29.3,
+          "tailWidth": 29.3,
+          "contactLength": 1160,
+          "sidecut": "11.0/7.2/11.0",
+          "stanceSetBack": -1.5,
+          "stanceMin": 48,
+          "stanceMax": 60,
+          "weightMin": 55,
+          "weightMax": 75
+        },
+        "157": {
+          "size": 157,
+          "wide": false,
+          "flex": 8,
+          "waistWidth": 25.2,
+          "noseWidth": 29.5,
+          "tailWidth": 29.5,
+          "contactLength": 1170,
+          "sidecut": "11.3/7.3/11.3",
+          "stanceSetBack": -1.5,
+          "stanceMin": 48,
+          "stanceMax": 60,
+          "weightMin": 60,
+          "weightMax": 80
+        },
+        "159": {
+          "size": 159,
+          "wide": false,
+          "flex": 8,
+          "waistWidth": 25.4,
+          "noseWidth": 29.7,
+          "tailWidth": 29.7,
+          "contactLength": 1180,
+          "sidecut": "11.7/7.3/11.7",
+          "stanceSetBack": -1.5,
+          "stanceMin": 50,
+          "stanceMax": 62,
+          "weightMin": 65,
+          "weightMax": 85
+        },
+        "162": {
+          "size": 162,
+          "wide": false,
+          "flex": 8,
+          "waistWidth": 25.6,
+          "noseWidth": 29.8,
+          "tailWidth": 29.7,
+          "contactLength": 1210,
+          "sidecut": "12.8/8.1/12.8",
+          "stanceSetBack": -1.5,
+          "stanceMin": 50,
+          "stanceMax": 62,
+          "weightMin": 70,
+          "weightMaxOpenEnded": true
+        }
+      },
+      "imageUrl": "https://storage.yandexcloud.net/snowboardsdb/images/Nitro/W2026_2027/Team%20Pro/Nitro_W2026_2027_Team%20Pro.jpg",
+      "sourceUrl": "https://www.nitrosnowboards.com/collections/snowboards/products/team-pro-snowboard"
+    },
+    {
+      "name": "Team Pro Wide",
+      "brandname": "Nitro",
+      "season": "W2026_2027",
+      "riders": [
+        "MEN"
+      ],
+      "type": "SNOWBOARD",
+      "tagline": "Next Level Pop, Speed, and Performance",
+      "sizes": [
+        "157W",
+        "159W",
+        "162W",
+        "165W"
+      ],
+      "specs": {
+        "157W": {
+          "size": 157,
+          "wide": true,
+          "flex": 8,
+          "waistWidth": 26.4,
+          "noseWidth": 30.7,
+          "tailWidth": 30.7,
+          "contactLength": 1170,
+          "sidecut": "11.3/7.3/11.3",
+          "stanceSetBack": -1.5,
+          "stanceMin": 48,
+          "stanceMax": 60,
+          "weightMin": 60,
+          "weightMax": 80
+        },
+        "159W": {
+          "size": 159,
+          "wide": true,
+          "flex": 8,
+          "waistWidth": 26.6,
+          "noseWidth": 30.9,
+          "tailWidth": 30.9,
+          "contactLength": 1180,
+          "sidecut": "11.7/7.3/11.7",
+          "stanceSetBack": -1.5,
+          "stanceMin": 50,
+          "stanceMax": 62,
+          "weightMin": 65,
+          "weightMax": 85
+        },
+        "162W": {
+          "size": 162,
+          "wide": true,
+          "flex": 8,
+          "waistWidth": 27,
+          "noseWidth": 31.1,
+          "tailWidth": 31.1,
+          "contactLength": 1210,
+          "sidecut": "12.8/8.1/12.8",
+          "stanceSetBack": -1.5,
+          "stanceMin": 50,
+          "stanceMax": 62,
+          "weightMin": 70,
+          "weightMaxOpenEnded": true
+        },
+        "165W": {
+          "size": 165,
+          "wide": true,
+          "flex": 8,
+          "waistWidth": 27.2,
+          "noseWidth": 31.3,
+          "tailWidth": 31.3,
+          "contactLength": 1240,
+          "sidecut": "12.4/8.8/12.4",
+          "stanceSetBack": -1.5,
+          "stanceMin": 52,
+          "stanceMax": 64,
+          "weightMin": 75,
+          "weightMaxOpenEnded": true
+        }
+      },
+      "imageUrl": "https://storage.yandexcloud.net/snowboardsdb/images/Nitro/W2026_2027/Team%20Pro%20Wide/Nitro_W2026_2027_Team%20Pro%20Wide.jpg",
+      "sourceUrl": "https://www.nitrosnowboards.com/collections/snowboards/products/team-pro-wide-snowboard"
+    },
+    {
+      "name": "Magnum",
+      "brandname": "Nitro",
+      "season": "W2026_2027",
+      "riders": [
+        "MEN"
+      ],
+      "type": "SNOWBOARD",
+      "tagline": "Bigger All-Mountain Performance!",
+      "sizes": [
+        "159W",
+        "163W",
+        "167W",
+        "171W"
+      ],
+      "specs": {
+        "159W": {
+          "size": 159,
+          "wide": true,
+          "flex": 7,
+          "waistWidth": 26.8,
+          "noseWidth": 31.7,
+          "tailWidth": 31.6,
+          "contactLength": 1090,
+          "sidecut": "7.0 / 4.1 / 7.0",
+          "stanceSetBack": -1.5,
+          "stanceMin": 50,
+          "stanceMax": 62,
+          "weightMin": 65,
+          "weightMax": 85
+        },
+        "163W": {
+          "size": 163,
+          "wide": true,
+          "flex": 7,
+          "waistWidth": 27,
+          "noseWidth": 32.1,
+          "tailWidth": 32,
+          "contactLength": 1120,
+          "sidecut": "7.0 / 4.1 / 7.0",
+          "stanceSetBack": -1.5,
+          "stanceMin": 50,
+          "stanceMax": 62,
+          "weightMin": 75,
+          "weightMaxOpenEnded": true
+        },
+        "167W": {
+          "size": 167,
+          "wide": true,
+          "flex": 7,
+          "waistWidth": 27.2,
+          "noseWidth": 32.4,
+          "tailWidth": 32.3,
+          "contactLength": 1150,
+          "sidecut": "7.5 / 4.8 / 7.5",
+          "stanceSetBack": -1.5,
+          "stanceMin": 52,
+          "stanceMax": 64,
+          "weightMin": 75,
+          "weightMaxOpenEnded": true
+        },
+        "171W": {
+          "size": 171,
+          "wide": true,
+          "flex": 7,
+          "waistWidth": 27.4,
+          "noseWidth": 32.6,
+          "tailWidth": 32.5,
+          "contactLength": 1180,
+          "sidecut": "8.0 / 4.8 / 8.0",
+          "stanceSetBack": -1.5,
+          "stanceMin": 52,
+          "stanceMax": 64,
+          "weightMin": 75,
+          "weightMaxOpenEnded": true
+        }
+      },
+      "imageUrl": "https://storage.yandexcloud.net/snowboardsdb/images/Nitro/W2026_2027/Magnum/Nitro_W2026_2027_Magnum.jpg",
+      "sourceUrl": "https://www.nitrosnowboards.com/collections/snowboards/products/magnum-snowboard-1"
+    },
+    {
+      "name": "Phase",
+      "brandname": "Nitro",
+      "season": "W2026_2027",
+      "riders": [
+        "MEN"
+      ],
+      "type": "SNOWBOARD",
+      "tagline": "The Fun Directional Adventure Seeker",
+      "sizes": [
+        "152MW",
+        "155MW",
+        "159MW",
+        "162W"
+      ],
+      "specs": {
+        "152MW": {
+          "size": 152,
+          "wide": false,
+          "flex": 6,
+          "waistWidth": 25.3,
+          "noseWidth": 29.6,
+          "tailWidth": 29.6,
+          "contactLength": 1060,
+          "sidecut": "9.4 / 6.1 / 9.4",
+          "stanceSetBack": -1.5,
+          "stanceMin": 48,
+          "stanceMax": 60,
+          "weightMin": 50,
+          "weightMax": 70
+        },
+        "155MW": {
+          "size": 155,
+          "wide": false,
+          "flex": 6,
+          "waistWidth": 25.5,
+          "noseWidth": 29.8,
+          "tailWidth": 29.8,
+          "contactLength": 1090,
+          "sidecut": "9.9 / 6.5 / 9.9",
+          "stanceSetBack": -1.5,
+          "stanceMin": 48,
+          "stanceMax": 60,
+          "weightMin": 55,
+          "weightMax": 75
+        },
+        "159MW": {
+          "size": 159,
+          "wide": false,
+          "flex": 6,
+          "waistWidth": 25.7,
+          "noseWidth": 30,
+          "tailWidth": 30,
+          "contactLength": 1120,
+          "sidecut": "10.3 / 6.9 / 10.3",
+          "stanceSetBack": -1.5,
+          "stanceMin": 50,
+          "stanceMax": 62,
+          "weightMin": 65,
+          "weightMaxOpenEnded": true
+        },
+        "162W": {
+          "size": 162,
+          "wide": true,
+          "flex": 6,
+          "waistWidth": 26.9,
+          "noseWidth": 31.2,
+          "tailWidth": 31.2,
+          "contactLength": 1150,
+          "sidecut": "11.0 / 7.2 / 11.0",
+          "stanceSetBack": -1.5,
+          "stanceMin": 50,
+          "stanceMax": 62,
+          "weightMin": 70,
+          "weightMaxOpenEnded": true
+        }
+      },
+      "imageUrl": "https://storage.yandexcloud.net/snowboardsdb/images/Nitro/W2026_2027/Phase/Nitro_W2026_2027_Phase.jpg",
+      "sourceUrl": "https://www.nitrosnowboards.com/collections/snowboards/products/phase-snowboard-1"
+    },
+    {
+      "name": "Phase x Motörhead",
+      "brandname": "Nitro",
+      "season": "W2026_2027",
+      "riders": [
+        "MEN"
+      ],
+      "type": "SNOWBOARD",
+      "tagline": "The Ace of Phase!",
+      "sizes": [
+        "152MW",
+        "155MW",
+        "159MW",
+        "162W"
+      ],
+      "specs": {
+        "152MW": {
+          "size": 152,
+          "wide": false,
+          "flex": 6,
+          "waistWidth": 25.3,
+          "noseWidth": 29.6,
+          "tailWidth": 29.6,
+          "contactLength": 1060,
+          "sidecut": "9.4 / 6.1 / 9.4",
+          "stanceSetBack": -1.5,
+          "stanceMin": 48,
+          "stanceMax": 60,
+          "weightMin": 50,
+          "weightMax": 70
+        },
+        "155MW": {
+          "size": 155,
+          "wide": false,
+          "flex": 6,
+          "waistWidth": 25.5,
+          "noseWidth": 29.8,
+          "tailWidth": 29.8,
+          "contactLength": 1090,
+          "sidecut": "9.9 / 6.5 / 9.9",
+          "stanceSetBack": -1.5,
+          "stanceMin": 48,
+          "stanceMax": 60,
+          "weightMin": 65,
+          "weightMaxOpenEnded": true
+        },
+        "159MW": {
+          "size": 159,
+          "wide": false,
+          "flex": 6,
+          "waistWidth": 25.7,
+          "noseWidth": 30,
+          "tailWidth": 30,
+          "contactLength": 1120,
+          "sidecut": "10.3 / 6.9 / 10.3",
+          "stanceSetBack": -1.5,
+          "stanceMin": 50,
+          "stanceMax": 62,
+          "weightMin": 55,
+          "weightMax": 75
+        },
+        "162W": {
+          "size": 162,
+          "wide": true,
+          "flex": 6,
+          "waistWidth": 26.9,
+          "noseWidth": 31.2,
+          "tailWidth": 31.2,
+          "contactLength": 1150,
+          "sidecut": "11.0 / 7.2 / 11.0",
+          "stanceSetBack": -1.5,
+          "stanceMin": 50,
+          "stanceMax": 62,
+          "weightMin": 70,
+          "weightMaxOpenEnded": true
+        }
+      },
+      "imageUrl": "https://storage.yandexcloud.net/snowboardsdb/images/Nitro/W2026_2027/Phase%20x%20Mot%C3%B6rhead/Nitro_W2026_2027_Phase%20x%20Mot%C3%B6rhead.jpg",
+      "sourceUrl": "https://www.nitrosnowboards.com/collections/snowboards/products/phase-x-motorhead-snowboard"
+    },
+    {
+      "name": "Prime Chroma",
+      "brandname": "Nitro",
+      "season": "W2026_2027",
+      "riders": [
+        "MEN"
+      ],
+      "type": "SNOWBOARD",
+      "tagline": "The Fun Machine!",
+      "sizes": [
+        "149",
+        "152MW",
+        "155MW",
+        "156W",
+        "158MW",
+        "160W",
+        "164W"
+      ],
+      "specs": {
+        "149": {
+          "size": 149,
+          "wide": false,
+          "flex": 5,
+          "waistWidth": 23.9,
+          "noseWidth": 28.6,
+          "tailWidth": 28.6,
+          "contactLength": 1020,
+          "sidecut": 6.8,
+          "stanceSetBack": -1.5,
+          "stanceMin": 42,
+          "stanceMax": 54,
+          "weightMin": 50,
+          "weightMax": 70
+        },
+        "152MW": {
+          "size": 152,
+          "wide": false,
+          "flex": 5,
+          "waistWidth": 25,
+          "noseWidth": 29.6,
+          "tailWidth": 29.6,
+          "contactLength": 1040,
+          "sidecut": 7.2,
+          "stanceSetBack": -1.5,
+          "stanceMin": 48,
+          "stanceMax": 60,
+          "weightMin": 50,
+          "weightMax": 70
+        },
+        "155MW": {
+          "size": 155,
+          "wide": false,
+          "flex": 5,
+          "waistWidth": 25.4,
+          "noseWidth": 30,
+          "tailWidth": 30,
+          "contactLength": 1060,
+          "sidecut": 7.4,
+          "stanceSetBack": -1.5,
+          "stanceMin": 48,
+          "stanceMax": 60,
+          "weightMin": 55,
+          "weightMax": 75
+        },
+        "156W": {
+          "size": 156,
+          "wide": true,
+          "flex": 5,
+          "waistWidth": 26.6,
+          "noseWidth": 31.2,
+          "tailWidth": 31.2,
+          "contactLength": 1070,
+          "sidecut": 7.4,
+          "stanceSetBack": -1.5,
+          "stanceMin": 48,
+          "stanceMax": 60,
+          "weightMin": 60,
+          "weightMax": 80
+        },
+        "158MW": {
+          "size": 158,
+          "wide": false,
+          "flex": 5,
+          "waistWidth": 25.6,
+          "noseWidth": 30.2,
+          "tailWidth": 30.2,
+          "contactLength": 1090,
+          "sidecut": 7.8,
+          "stanceSetBack": -1.5,
+          "stanceMin": 50,
+          "stanceMax": 62,
+          "weightMin": 65,
+          "weightMax": 85
+        },
+        "160W": {
+          "size": 160,
+          "wide": true,
+          "flex": 5,
+          "waistWidth": 27,
+          "noseWidth": 31.6,
+          "tailWidth": 31.6,
+          "contactLength": 1120,
+          "sidecut": 7.8,
+          "stanceSetBack": -1.5,
+          "stanceMin": 50,
+          "stanceMax": 62,
+          "weightMin": 65,
+          "weightMax": 85
+        },
+        "164W": {
+          "size": 164,
+          "wide": true,
+          "flex": 5,
+          "waistWidth": 27.2,
+          "noseWidth": 31.8,
+          "tailWidth": 31.8,
+          "contactLength": 1150,
+          "sidecut": 8.2,
+          "stanceSetBack": -1.5,
+          "stanceMin": 50,
+          "stanceMax": 62,
+          "weightMin": 70,
+          "weightMaxOpenEnded": true
+        }
+      },
+      "imageUrl": "https://storage.yandexcloud.net/snowboardsdb/images/Nitro/W2026_2027/Prime%20Chroma/Nitro_W2026_2027_Prime%20Chroma.jpg",
+      "sourceUrl": "https://www.nitrosnowboards.com/collections/snowboards/products/prime-chroma-snowboard"
+    },
+    {
+      "name": "Prime Raw",
+      "brandname": "Nitro",
+      "season": "W2026_2027",
+      "riders": [
+        "MEN"
+      ],
+      "type": "SNOWBOARD",
+      "tagline": "The Fun Machine!",
+      "sizes": [
+        "149",
+        "152MW",
+        "155MW",
+        "158MW"
+      ],
+      "specs": {
+        "149": {
+          "size": 149,
+          "wide": false,
+          "flex": 5,
+          "waistWidth": 23.9,
+          "noseWidth": 28.6,
+          "tailWidth": 28.6,
+          "contactLength": 1020,
+          "sidecut": 6.8,
+          "stanceSetBack": -1.5,
+          "stanceMin": 42,
+          "stanceMax": 54,
+          "weightMin": 50,
+          "weightMax": 70
+        },
+        "152MW": {
+          "size": 152,
+          "wide": false,
+          "flex": 5,
+          "waistWidth": 25,
+          "noseWidth": 29.6,
+          "tailWidth": 29.6,
+          "contactLength": 1040,
+          "sidecut": 7.2,
+          "stanceSetBack": -1.5,
+          "stanceMin": 48,
+          "stanceMax": 60,
+          "weightMin": 50,
+          "weightMax": 70
+        },
+        "155MW": {
+          "size": 155,
+          "wide": false,
+          "flex": 5,
+          "waistWidth": 25.4,
+          "noseWidth": 30,
+          "tailWidth": 30,
+          "contactLength": 1060,
+          "sidecut": 7.4,
+          "stanceSetBack": -1.5,
+          "stanceMin": 48,
+          "stanceMax": 60,
+          "weightMin": 55,
+          "weightMax": 75
+        },
+        "158MW": {
+          "size": 158,
+          "wide": false,
+          "flex": 5,
+          "waistWidth": 25.6,
+          "noseWidth": 30.2,
+          "tailWidth": 30.2,
+          "contactLength": 1090,
+          "sidecut": 7.8,
+          "stanceSetBack": -1.5,
+          "stanceMin": 50,
+          "stanceMax": 62,
+          "weightMin": 65,
+          "weightMax": 85
+        }
+      },
+      "imageUrl": "https://storage.yandexcloud.net/snowboardsdb/images/Nitro/W2026_2027/Prime%20Raw/Nitro_W2026_2027_Prime%20Raw.jpg",
+      "sourceUrl": "https://www.nitrosnowboards.com/collections/snowboards/products/prime-raw-snowboard"
+    },
+    {
+      "name": "Prime Raw Wide",
+      "brandname": "Nitro",
+      "season": "W2026_2027",
+      "riders": [
+        "MEN"
+      ],
+      "type": "SNOWBOARD",
+      "tagline": "The Fun Machine!",
+      "sizes": [
+        "156W",
+        "160W",
+        "164W"
+      ],
+      "specs": {
+        "156W": {
+          "size": 156,
+          "wide": true,
+          "flex": 5,
+          "waistWidth": 26.6,
+          "noseWidth": 31.2,
+          "tailWidth": 31.2,
+          "contactLength": 1070,
+          "sidecut": 7.4,
+          "stanceSetBack": -1.5,
+          "stanceMin": 48,
+          "stanceMax": 60,
+          "weightMin": 60,
+          "weightMax": 80
+        },
+        "160W": {
+          "size": 160,
+          "wide": true,
+          "flex": 5,
+          "waistWidth": 27,
+          "noseWidth": 31.6,
+          "tailWidth": 31.6,
+          "contactLength": 1120,
+          "sidecut": 7.8,
+          "stanceSetBack": -1.5,
+          "stanceMin": 50,
+          "stanceMax": 62,
+          "weightMin": 65,
+          "weightMax": 85
+        },
+        "164W": {
+          "size": 164,
+          "wide": true,
+          "flex": 5,
+          "waistWidth": 27.2,
+          "noseWidth": 31.8,
+          "tailWidth": 31.8,
+          "contactLength": 1150,
+          "sidecut": 8,
+          "stanceSetBack": -1.5,
+          "stanceMin": 50,
+          "stanceMax": 62,
+          "weightMin": 70,
+          "weightMaxOpenEnded": true
+        }
+      },
+      "imageUrl": "https://storage.yandexcloud.net/snowboardsdb/images/Nitro/W2026_2027/Prime%20Raw%20Wide/Nitro_W2026_2027_Prime%20Raw%20Wide.jpg",
+      "sourceUrl": "https://www.nitrosnowboards.com/collections/snowboards/products/prime-raw-wide-snowboard"
+    },
+    {
+      "name": "Team Pro Marcus Kleveland",
+      "brandname": "Nitro",
+      "season": "W2026_2027",
+      "riders": [
+        "MEN"
+      ],
+      "type": "SNOWBOARD",
+      "tagline": "Pro-Caliber Freestyle Performance",
+      "sizes": [
+        "152",
+        "155",
+        "157",
+        "159",
+        "159W",
+        "162W"
+      ],
+      "specs": {
+        "152": {
+          "size": 152,
+          "wide": false,
+          "flex": 8,
+          "waistWidth": 24.6,
+          "noseWidth": 28.9,
+          "tailWidth": 28.9,
+          "contactLength": 1140,
+          "sidecut": "10.7 / 6.8 / 10.7",
+          "stanceSetBack": -1.5,
+          "stanceMin": 48,
+          "stanceMax": 60,
+          "weightMin": 50,
+          "weightMax": 70
+        },
+        "155": {
+          "size": 155,
+          "wide": false,
+          "flex": 8,
+          "waistWidth": 25,
+          "noseWidth": 29.3,
+          "tailWidth": 29.3,
+          "contactLength": 1160,
+          "sidecut": "11.0 / 7.2 / 11.0",
+          "stanceSetBack": -1.5,
+          "stanceMin": 48,
+          "stanceMax": 60,
+          "weightMin": 55,
+          "weightMax": 75
+        },
+        "157": {
+          "size": 157,
+          "wide": false,
+          "flex": 8,
+          "waistWidth": 25.2,
+          "noseWidth": 29.5,
+          "tailWidth": 29.5,
+          "contactLength": 1170,
+          "sidecut": "11.3 / 7.3 / 11.3",
+          "stanceSetBack": -1.5,
+          "stanceMin": 48,
+          "stanceMax": 60,
+          "weightMin": 60,
+          "weightMax": 80
+        },
+        "159": {
+          "size": 159,
+          "wide": false,
+          "flex": 8,
+          "waistWidth": 25.4,
+          "noseWidth": 29.7,
+          "tailWidth": 29.7,
+          "contactLength": 1180,
+          "sidecut": "11.7 / 7.3 / 11.7",
+          "stanceSetBack": -1.5,
+          "stanceMin": 50,
+          "stanceMax": 62,
+          "weightMin": 65,
+          "weightMax": 85
+        },
+        "159W": {
+          "size": 159,
+          "wide": true,
+          "flex": 8,
+          "waistWidth": 26.6,
+          "noseWidth": 30.9,
+          "tailWidth": 30.9,
+          "contactLength": 1180,
+          "sidecut": "11.7 / 7.3 / 11.7",
+          "stanceSetBack": -1.5,
+          "stanceMin": 50,
+          "stanceMax": 62,
+          "weightMin": 65,
+          "weightMax": 85
+        },
+        "162W": {
+          "size": 162,
+          "wide": true,
+          "flex": 8,
+          "waistWidth": 27,
+          "noseWidth": 31.1,
+          "tailWidth": 31.1,
+          "contactLength": 1210,
+          "sidecut": "12.8 / 8.1 / 12.8",
+          "stanceSetBack": -1.5,
+          "stanceMin": 50,
+          "stanceMax": 62,
+          "weightMin": 70,
+          "weightMaxOpenEnded": true
+        }
+      },
+      "imageUrl": "https://storage.yandexcloud.net/snowboardsdb/images/Nitro/W2026_2027/Team%20Pro%20Marcus%20Kleveland/Nitro_W2026_2027_Team%20Pro%20Marcus%20Kleveland.jpg",
+      "sourceUrl": "https://www.nitrosnowboards.com/collections/snowboards/products/team-pro-marcus-kleveland-snowboard"
+    },
+    {
+      "name": "T1",
+      "brandname": "Nitro",
+      "season": "W2026_2027",
+      "riders": [
+        "MEN"
+      ],
+      "type": "SNOWBOARD",
+      "tagline": "The Legendary Freestyle Pro-Choice",
+      "sizes": [
+        "149",
+        "152",
+        "155",
+        "155MW",
+        "155W",
+        "158",
+        "158MW",
+        "158W"
+      ],
+      "specs": {
+        "149": {
+          "size": 149,
+          "wide": false,
+          "flex": 7,
+          "waistWidth": 24.5,
+          "noseWidth": 28.7,
+          "tailWidth": 28.7,
+          "contactLength": 1020,
+          "sidecut": 7.4,
+          "stanceSetBack": 0,
+          "stanceMin": 46,
+          "stanceMax": 58,
+          "weightMin": 50,
+          "weightMax": 70
+        },
+        "152": {
+          "size": 152,
+          "wide": false,
+          "flex": 7,
+          "waistWidth": 24.6,
+          "noseWidth": 28.8,
+          "tailWidth": 28.8,
+          "contactLength": 1040,
+          "sidecut": 7.8,
+          "stanceSetBack": 0,
+          "stanceMin": 48,
+          "stanceMax": 60,
+          "weightMin": 55,
+          "weightMax": 75
+        },
+        "155": {
+          "size": 155,
+          "wide": false,
+          "flex": 7,
+          "waistWidth": 25,
+          "noseWidth": 29.2,
+          "tailWidth": 29.2,
+          "contactLength": 1060,
+          "sidecut": 8.2,
+          "stanceSetBack": 0,
+          "stanceMin": 48,
+          "stanceMax": 60,
+          "weightMin": 60,
+          "weightMax": 80
+        },
+        "155MW": {
+          "size": 155,
+          "wide": false,
+          "flex": 7,
+          "waistWidth": 25.5,
+          "noseWidth": 29.6,
+          "tailWidth": 29.6,
+          "contactLength": 1060,
+          "sidecut": 8.2,
+          "stanceSetBack": 0,
+          "stanceMin": 48,
+          "stanceMax": 60,
+          "weightMin": 60,
+          "weightMax": 80
+        },
+        "155W": {
+          "size": 155,
+          "wide": true,
+          "flex": 7,
+          "waistWidth": 26.4,
+          "noseWidth": 30.5,
+          "tailWidth": 30.5,
+          "contactLength": 1060,
+          "sidecut": 8.2,
+          "stanceSetBack": 0,
+          "stanceMin": 48,
+          "stanceMax": 60,
+          "weightMin": 60,
+          "weightMax": 80
+        },
+        "158": {
+          "size": 158,
+          "wide": false,
+          "flex": 7,
+          "waistWidth": 25.2,
+          "noseWidth": 29.4,
+          "tailWidth": 29.4,
+          "contactLength": 1090,
+          "sidecut": 8.6,
+          "stanceSetBack": 0,
+          "stanceMin": 50,
+          "stanceMax": 62,
+          "weightMin": 65,
+          "weightMaxOpenEnded": true
+        },
+        "158MW": {
+          "size": 158,
+          "wide": false,
+          "flex": 7,
+          "waistWidth": 25.8,
+          "noseWidth": 29.9,
+          "tailWidth": 29.9,
+          "contactLength": 1090,
+          "sidecut": 8.6,
+          "stanceSetBack": 0,
+          "stanceMin": 50,
+          "stanceMax": 62,
+          "weightMin": 65,
+          "weightMaxOpenEnded": true
+        },
+        "158W": {
+          "size": 158,
+          "wide": true,
+          "flex": 7,
+          "waistWidth": 26.6,
+          "noseWidth": 30.7,
+          "tailWidth": 30.7,
+          "contactLength": 1090,
+          "sidecut": 8.6,
+          "stanceSetBack": 0,
+          "stanceMin": 50,
+          "stanceMax": 62,
+          "weightMin": 65,
+          "weightMaxOpenEnded": true
+        }
+      },
+      "imageUrl": "https://storage.yandexcloud.net/snowboardsdb/images/Nitro/W2026_2027/T1/Nitro_W2026_2027_T1.jpg",
+      "sourceUrl": "https://www.nitrosnowboards.com/collections/snowboards/products/t1-snowboard-1"
+    },
+    {
+      "name": "Optisym",
+      "brandname": "Nitro",
+      "season": "W2026_2027",
+      "riders": [
+        "MEN"
+      ],
+      "type": "SNOWBOARD",
+      "tagline": "The Friendly Freestyle Snowboard",
+      "sizes": [
+        "146MW",
+        "149MW",
+        "153MW",
+        "156MW",
+        "159MW"
+      ],
+      "specs": {
+        "146MW": {
+          "size": 146,
+          "wide": false,
+          "flex": 6,
+          "waistWidth": 24.5,
+          "noseWidth": 28.7,
+          "tailWidth": 28.7,
+          "contactLength": 990,
+          "sidecut": "9.0 / 5.6 / 9.0 · 8.5 / 5.1 / 8.5",
+          "stanceSetBack": 0,
+          "stanceMin": 46,
+          "stanceMax": 58,
+          "weightMin": 50,
+          "weightMax": 70
+        },
+        "149MW": {
+          "size": 149,
+          "wide": false,
+          "flex": 6,
+          "waistWidth": 24.8,
+          "noseWidth": 28.9,
+          "tailWidth": 28.9,
+          "contactLength": 1030,
+          "sidecut": "9.0 / 5.6 / 9.0 · 8.5 / 5.1 / 8.5",
+          "stanceSetBack": 0,
+          "stanceMin": 46,
+          "stanceMax": 58,
+          "weightMin": 50,
+          "weightMax": 70
+        },
+        "153MW": {
+          "size": 153,
+          "wide": false,
+          "flex": 6,
+          "waistWidth": 25.2,
+          "noseWidth": 29.6,
+          "tailWidth": 29.6,
+          "contactLength": 1060,
+          "sidecut": "9.0 / 5.6 / 9.0 · 8.5 / 5.1 / 8.5",
+          "stanceSetBack": 0,
+          "stanceMin": 48,
+          "stanceMax": 60,
+          "weightMin": 55,
+          "weightMax": 75
+        },
+        "156MW": {
+          "size": 156,
+          "wide": false,
+          "flex": 6,
+          "waistWidth": 25.5,
+          "noseWidth": 29.9,
+          "tailWidth": 29.9,
+          "contactLength": 1090,
+          "sidecut": "9.0 / 5.6 / 9.0 · 8.5 / 5.1 / 8.5",
+          "stanceSetBack": 0,
+          "stanceMin": 48,
+          "stanceMax": 60,
+          "weightMin": 60,
+          "weightMax": 80
+        },
+        "159MW": {
+          "size": 159,
+          "wide": false,
+          "flex": 6,
+          "waistWidth": 25.8,
+          "noseWidth": 30.2,
+          "tailWidth": 30.2,
+          "contactLength": 1120,
+          "sidecut": "9.0 / 5.6 / 9.0 · 8.5 / 5.1 / 8.5",
+          "stanceSetBack": 0,
+          "stanceMin": 50,
+          "stanceMax": 62,
+          "weightMin": 65,
+          "weightMaxOpenEnded": true
+        }
+      },
+      "imageUrl": "https://storage.yandexcloud.net/snowboardsdb/images/Nitro/W2026_2027/Optisym/Nitro_W2026_2027_Optisym.jpg",
+      "sourceUrl": "https://www.nitrosnowboards.com/collections/snowboards/products/optisym-snowboard-1"
+    },
+    {
+      "name": "Cheap Thrills",
+      "brandname": "Nitro",
+      "season": "W2026_2027",
+      "riders": [
+        "MEN"
+      ],
+      "type": "SNOWBOARD",
+      "tagline": "Voted Best Ride in the Park",
+      "sizes": [
+        "148",
+        "152",
+        "155",
+        "155W",
+        "157",
+        "157W"
+      ],
+      "specs": {
+        "148": {
+          "size": 148,
+          "wide": false,
+          "flex": 5,
+          "waistWidth": 24.7,
+          "noseWidth": 28.7,
+          "tailWidth": 28.7,
+          "contactLength": 1030,
+          "sidecut": 8,
+          "stanceSetBack": 0,
+          "stanceMin": 46,
+          "stanceMax": 58,
+          "weightMin": 50,
+          "weightMax": 70
+        },
+        "152": {
+          "size": 152,
+          "wide": false,
+          "flex": 5,
+          "waistWidth": 24.8,
+          "noseWidth": 28.9,
+          "tailWidth": 28.9,
+          "contactLength": 1050,
+          "sidecut": 8.3,
+          "stanceSetBack": 0,
+          "stanceMin": 48,
+          "stanceMax": 60,
+          "weightMin": 55,
+          "weightMax": 75
+        },
+        "155": {
+          "size": 155,
+          "wide": false,
+          "flex": 5,
+          "waistWidth": 25.2,
+          "noseWidth": 29.2,
+          "tailWidth": 29.2,
+          "contactLength": 1060,
+          "sidecut": 8.6,
+          "stanceSetBack": 0,
+          "stanceMin": 48,
+          "stanceMax": 60,
+          "weightMin": 60,
+          "weightMax": 80
+        },
+        "155W": {
+          "size": 155,
+          "wide": true,
+          "flex": 5,
+          "waistWidth": 26.2,
+          "noseWidth": 30.3,
+          "tailWidth": 30.3,
+          "contactLength": 1060,
+          "sidecut": 8.6,
+          "stanceSetBack": 0,
+          "stanceMin": 48,
+          "stanceMax": 60,
+          "weightMin": 60,
+          "weightMax": 80
+        },
+        "157": {
+          "size": 157,
+          "wide": false,
+          "flex": 5,
+          "waistWidth": 25.4,
+          "noseWidth": 29.5,
+          "tailWidth": 29.5,
+          "contactLength": 1080,
+          "sidecut": 8.8,
+          "stanceSetBack": 0,
+          "stanceMin": 48,
+          "stanceMax": 60,
+          "weightMin": 65,
+          "weightMaxOpenEnded": true
+        },
+        "157W": {
+          "size": 157,
+          "wide": true,
+          "flex": 5,
+          "waistWidth": 26.4,
+          "noseWidth": 30.5,
+          "tailWidth": 30.5,
+          "contactLength": 1080,
+          "sidecut": 8.8,
+          "stanceSetBack": 0,
+          "stanceMin": 48,
+          "stanceMax": 60,
+          "weightMin": 65,
+          "weightMaxOpenEnded": true
+        }
+      },
+      "imageUrl": "https://storage.yandexcloud.net/snowboardsdb/images/Nitro/W2026_2027/Cheap%20Thrills/Nitro_W2026_2027_Cheap%20Thrills.jpg",
+      "sourceUrl": "https://www.nitrosnowboards.com/collections/snowboards/products/cheap-thrills-snowboard-1"
+    },
+    {
+      "name": "Cheap Thrills x Love",
+      "brandname": "Nitro",
+      "season": "W2026_2027",
+      "riders": [
+        "MEN"
+      ],
+      "type": "SNOWBOARD",
+      "tagline": "For The Park Lovers",
+      "sizes": [
+        "148",
+        "152",
+        "155"
+      ],
+      "specs": {
+        "148": {
+          "size": 148,
+          "wide": false,
+          "flex": 5,
+          "waistWidth": 24.7,
+          "noseWidth": 28.7,
+          "tailWidth": 28.7,
+          "contactLength": 1030,
+          "sidecut": 8,
+          "stanceSetBack": 0,
+          "stanceMin": 46,
+          "stanceMax": 58,
+          "weightMin": 50,
+          "weightMax": 70
+        },
+        "152": {
+          "size": 152,
+          "wide": false,
+          "flex": 5,
+          "waistWidth": 24.8,
+          "noseWidth": 28.9,
+          "tailWidth": 28.9,
+          "contactLength": 1050,
+          "sidecut": 8.3,
+          "stanceSetBack": 0,
+          "stanceMin": 48,
+          "stanceMax": 60,
+          "weightMin": 55,
+          "weightMax": 75
+        },
+        "155": {
+          "size": 155,
+          "wide": false,
+          "flex": 5,
+          "waistWidth": 25.2,
+          "noseWidth": 29.2,
+          "tailWidth": 29.2,
+          "contactLength": 1060,
+          "sidecut": 8.6,
+          "stanceSetBack": 0,
+          "stanceMin": 48,
+          "stanceMax": 60,
+          "weightMin": 60,
+          "weightMax": 80
+        }
+      },
+      "imageUrl": "https://storage.yandexcloud.net/snowboardsdb/images/Nitro/W2026_2027/Cheap%20Thrills%20x%20Love/Nitro_W2026_2027_Cheap%20Thrills%20x%20Love.jpg",
+      "sourceUrl": "https://www.nitrosnowboards.com/collections/snowboards/products/cheap-thrills-x-love-snowboard"
+    },
+    {
+      "name": "Altura",
+      "brandname": "Nitro",
+      "season": "W2026_2027",
+      "riders": [
+        "WOMEN"
+      ],
+      "type": "SNOWBOARD",
+      "tagline": "A new level of performance",
+      "sizes": [
+        "146MW",
+        "149MW",
+        "153MW"
+      ],
+      "specs": {
+        "146MW": {
+          "size": 146,
+          "wide": false,
+          "flex": 7,
+          "waistWidth": 24.1,
+          "noseWidth": 28.3,
+          "tailWidth": 28.1,
+          "contactLength": 1050,
+          "sidecut": "7.6 / 5.8",
+          "stanceSetBack": -1.5,
+          "stanceMin": 42,
+          "stanceMax": 54,
+          "weightMax": 65
+        },
+        "149MW": {
+          "size": 149,
+          "wide": false,
+          "flex": 7,
+          "waistWidth": 24.4,
+          "noseWidth": 28.7,
+          "tailWidth": 28.6,
+          "contactLength": 1070,
+          "sidecut": "7.8 / 5.9",
+          "stanceSetBack": -1.5,
+          "stanceMin": 44,
+          "stanceMax": 56,
+          "weightMin": 45,
+          "weightMax": 65
+        },
+        "153MW": {
+          "size": 153,
+          "wide": false,
+          "flex": 7,
+          "waistWidth": 24.5,
+          "noseWidth": 28.9,
+          "tailWidth": 28.8,
+          "contactLength": 1090,
+          "sidecut": "7.9 / 6.0",
+          "stanceSetBack": -1.5,
+          "stanceMin": 46,
+          "stanceMax": 58,
+          "weightMin": 50,
+          "weightMaxOpenEnded": true
+        }
+      },
+      "imageUrl": "https://storage.yandexcloud.net/snowboardsdb/images/Nitro/W2026_2027/Altura/Nitro_W2026_2027_Altura.jpg",
+      "sourceUrl": "https://www.nitrosnowboards.com/collections/snowboards/products/altura-womens-snowboard"
+    },
+    {
+      "name": "Alternator x Hailey",
+      "brandname": "Nitro",
+      "season": "W2026_2027",
+      "riders": [
+        "WOMEN"
+      ],
+      "type": "SNOWBOARD",
+      "tagline": "The New Women's All-Mountain Powerhouse",
+      "sizes": [
+        "142MW",
+        "146MW",
+        "149MW",
+        "152MW"
+      ],
+      "specs": {
+        "142MW": {
+          "size": 142,
+          "wide": false,
+          "flex": 7,
+          "waistWidth": 23.8,
+          "noseWidth": 28.2,
+          "tailWidth": 27.7,
+          "contactLength": 1000,
+          "sidecut": "8.5 / 5.6 / 8.5",
+          "stanceSetBack": -1.5,
+          "stanceMin": 42,
+          "stanceMax": 54,
+          "weightMax": 55
+        },
+        "146MW": {
+          "size": 146,
+          "wide": false,
+          "flex": 7,
+          "waistWidth": 24.2,
+          "noseWidth": 28.6,
+          "tailWidth": 28.1,
+          "contactLength": 1030,
+          "sidecut": "8.8 / 6.0 / 8.8",
+          "stanceSetBack": -1.5,
+          "stanceMin": 42,
+          "stanceMax": 54,
+          "weightMax": 60
+        },
+        "149MW": {
+          "size": 149,
+          "wide": false,
+          "flex": 7,
+          "waistWidth": 24.4,
+          "noseWidth": 28.8,
+          "tailWidth": 28.3,
+          "contactLength": 1050,
+          "sidecut": "9.3 / 6.2 / 9.3",
+          "stanceSetBack": -1.5,
+          "stanceMin": 44,
+          "stanceMax": 56,
+          "weightMin": 45,
+          "weightMax": 65
+        },
+        "152MW": {
+          "size": 152,
+          "wide": false,
+          "flex": 7,
+          "waistWidth": 24.6,
+          "noseWidth": 29,
+          "tailWidth": 28.5,
+          "contactLength": 1070,
+          "sidecut": "9.6 / 6.5 / 9.6",
+          "stanceSetBack": -1.5,
+          "stanceMin": 46,
+          "stanceMax": 58,
+          "weightMin": 55,
+          "weightMaxOpenEnded": true
+        }
+      },
+      "imageUrl": "https://storage.yandexcloud.net/snowboardsdb/images/Nitro/W2026_2027/Alternator%20x%20Hailey/Nitro_W2026_2027_Alternator%20x%20Hailey.jpg",
+      "sourceUrl": "https://www.nitrosnowboards.com/collections/snowboards/products/alternator-x-hailey-womens-snowboard-1"
+    },
+    {
+      "name": "Drop",
+      "brandname": "Nitro",
+      "season": "W2026_2027",
+      "riders": [
+        "WOMEN"
+      ],
+      "type": "SNOWBOARD",
+      "tagline": "The Versatile Fun Slasher!",
+      "sizes": [
+        "142",
+        "146",
+        "149",
+        "152"
+      ],
+      "specs": {
+        "142": {
+          "size": 142,
+          "wide": false,
+          "flex": 6,
+          "waistWidth": 23.3,
+          "noseWidth": 27.4,
+          "tailWidth": 27.3,
+          "contactLength": 960,
+          "sidecut": "6.0 / 4.0 / 6.0",
+          "stanceSetBack": -1.5,
+          "stanceMin": 42,
+          "stanceMax": 54,
+          "weightMax": 60
+        },
+        "146": {
+          "size": 146,
+          "wide": false,
+          "flex": 6,
+          "waistWidth": 23.5,
+          "noseWidth": 27.9,
+          "tailWidth": 27.8,
+          "contactLength": 990,
+          "sidecut": "6.0 / 4.0 / 6.0",
+          "stanceSetBack": -2,
+          "stanceMin": 42,
+          "stanceMax": 54,
+          "weightMax": 60
+        },
+        "149": {
+          "size": 149,
+          "wide": false,
+          "flex": 6,
+          "waistWidth": 23.9,
+          "noseWidth": 28.5,
+          "tailWidth": 28.4,
+          "contactLength": 1020,
+          "sidecut": "6.0 / 4.0 / 6.0",
+          "stanceSetBack": -2,
+          "stanceMin": 44,
+          "stanceMax": 56,
+          "weightMin": 45,
+          "weightMax": 65
+        },
+        "152": {
+          "size": 152,
+          "wide": false,
+          "flex": 6,
+          "waistWidth": 24.3,
+          "noseWidth": 29.1,
+          "tailWidth": 29,
+          "contactLength": 1040,
+          "sidecut": "6.0 / 4.0 / 6.0",
+          "stanceSetBack": -2,
+          "stanceMin": 46,
+          "stanceMax": 58,
+          "weightMin": 50,
+          "weightMax": 70
+        }
+      },
+      "imageUrl": "https://storage.yandexcloud.net/snowboardsdb/images/Nitro/W2026_2027/Drop/Nitro_W2026_2027_Drop.jpg",
+      "sourceUrl": "https://www.nitrosnowboards.com/collections/snowboards/products/drop-womens-snowboard-1"
+    },
+    {
+      "name": "Fate",
+      "brandname": "Nitro",
+      "season": "W2026_2027",
+      "riders": [
+        "WOMEN"
+      ],
+      "type": "SNOWBOARD",
+      "tagline": "The Legendary All-Mountain Snowboard",
+      "sizes": [
+        "144",
+        "147",
+        "150",
+        "153"
+      ],
+      "specs": {
+        "144": {
+          "size": 144,
+          "wide": false,
+          "flex": 5,
+          "waistWidth": 23.6,
+          "noseWidth": 28.2,
+          "tailWidth": 28.2,
+          "contactLength": 1060,
+          "sidecut": "7.4 / 6.1 / 7.4",
+          "stanceSetBack": -1.5,
+          "stanceMin": 42,
+          "stanceMax": 54,
+          "weightMax": 65
+        },
+        "147": {
+          "size": 147,
+          "wide": false,
+          "flex": 5,
+          "waistWidth": 23.9,
+          "noseWidth": 28.6,
+          "tailWidth": 28.6,
+          "contactLength": 1090,
+          "sidecut": "7.6 / 6.4 / 7.6",
+          "stanceSetBack": -1.5,
+          "stanceMin": 42,
+          "stanceMax": 54,
+          "weightMax": 65
+        },
+        "150": {
+          "size": 150,
+          "wide": false,
+          "flex": 5,
+          "waistWidth": 24.1,
+          "noseWidth": 28.8,
+          "tailWidth": 28.8,
+          "contactLength": 1120,
+          "sidecut": "7.8 / 6.8 / 7.8",
+          "stanceSetBack": -1.5,
+          "stanceMin": 46,
+          "stanceMax": 58,
+          "weightMin": 45,
+          "weightMax": 65
+        },
+        "153": {
+          "size": 153,
+          "wide": false,
+          "flex": 5,
+          "waistWidth": 24.2,
+          "noseWidth": 29,
+          "tailWidth": 29,
+          "contactLength": 1150,
+          "sidecut": "8.0 / 7.0 / 8.0",
+          "stanceSetBack": -1.5,
+          "stanceMin": 46,
+          "stanceMax": 58,
+          "weightMin": 55,
+          "weightMaxOpenEnded": true
+        }
+      },
+      "imageUrl": "https://storage.yandexcloud.net/snowboardsdb/images/Nitro/W2026_2027/Fate/Nitro_W2026_2027_Fate.jpg",
+      "sourceUrl": "https://www.nitrosnowboards.com/collections/snowboards/products/fate-womens-snowboard-1"
+    },
+    {
+      "name": "Nova",
+      "brandname": "Nitro",
+      "season": "W2026_2027",
+      "riders": [
+        "WOMEN"
+      ],
+      "type": "SNOWBOARD",
+      "tagline": "The Directional Fun Deck!",
+      "sizes": [
+        "139",
+        "144",
+        "148",
+        "152"
+      ],
+      "specs": {
+        "139": {
+          "size": 139,
+          "wide": false,
+          "flex": 5,
+          "waistWidth": 22.9,
+          "noseWidth": 27.2,
+          "tailWidth": 27.2,
+          "contactLength": 960,
+          "sidecut": "8.4 / 4.9 / 8.4",
+          "stanceSetBack": -1,
+          "stanceMin": 42,
+          "stanceMax": 54,
+          "weightMax": 45
+        },
+        "144": {
+          "size": 144,
+          "wide": false,
+          "flex": 5,
+          "waistWidth": 23.5,
+          "noseWidth": 27.8,
+          "tailWidth": 27.8,
+          "contactLength": 1000,
+          "sidecut": "8.7 / 5.4 / 8.7",
+          "stanceSetBack": -1.5,
+          "stanceMin": 42,
+          "stanceMax": 54,
+          "weightMax": 65
+        },
+        "148": {
+          "size": 148,
+          "wide": false,
+          "flex": 5,
+          "waistWidth": 24.1,
+          "noseWidth": 28.4,
+          "tailWidth": 28.4,
+          "contactLength": 1030,
+          "sidecut": "9.0 / 5.8 / 9.0",
+          "stanceSetBack": -1.5,
+          "stanceMin": 46,
+          "stanceMax": 58,
+          "weightMin": 45,
+          "weightMax": 65
+        },
+        "152": {
+          "size": 152,
+          "wide": false,
+          "flex": 5,
+          "waistWidth": 24.7,
+          "noseWidth": 29,
+          "tailWidth": 29,
+          "contactLength": 1060,
+          "sidecut": "9.4 / 6.1 / 9.4",
+          "stanceSetBack": -1.5,
+          "stanceMin": 46,
+          "stanceMax": 58,
+          "weightMin": 55,
+          "weightMaxOpenEnded": true
+        }
+      },
+      "imageUrl": "https://storage.yandexcloud.net/snowboardsdb/images/Nitro/W2026_2027/Nova/Nitro_W2026_2027_Nova.jpg",
+      "sourceUrl": "https://www.nitrosnowboards.com/collections/snowboards/products/nova-womens-snowboard-1"
+    },
+    {
+      "name": "Mystique",
+      "brandname": "Nitro",
+      "season": "W2026_2027",
+      "riders": [
+        "WOMEN"
+      ],
+      "type": "SNOWBOARD",
+      "tagline": "Progression-Friendly Hybrid Performance",
+      "sizes": [
+        "142",
+        "146",
+        "149",
+        "152"
+      ],
+      "specs": {
+        "142": {
+          "size": 142,
+          "wide": false,
+          "flex": 4,
+          "waistWidth": 23,
+          "noseWidth": 27.6,
+          "tailWidth": 27.6,
+          "contactLength": 1040,
+          "sidecut": 6.2,
+          "stanceSetBack": -1.5,
+          "stanceMin": 42,
+          "stanceMax": 54,
+          "weightMin": 40,
+          "weightMax": 60
+        },
+        "146": {
+          "size": 146,
+          "wide": false,
+          "flex": 4,
+          "waistWidth": 23.4,
+          "noseWidth": 28,
+          "tailWidth": 28,
+          "contactLength": 1070,
+          "sidecut": 6.5,
+          "stanceSetBack": -1.5,
+          "stanceMin": 42,
+          "stanceMax": 54,
+          "weightMin": 45,
+          "weightMax": 65
+        },
+        "149": {
+          "size": 149,
+          "wide": false,
+          "flex": 4,
+          "waistWidth": 23.8,
+          "noseWidth": 28.4,
+          "tailWidth": 28.4,
+          "contactLength": 1090,
+          "sidecut": 6.8,
+          "stanceSetBack": -1.5,
+          "stanceMin": 44,
+          "stanceMax": 56,
+          "weightMin": 50,
+          "weightMax": 70
+        },
+        "152": {
+          "size": 152,
+          "wide": false,
+          "flex": 4,
+          "waistWidth": 24.2,
+          "noseWidth": 28.8,
+          "tailWidth": 28.8,
+          "contactLength": 1120,
+          "sidecut": 7.2,
+          "stanceSetBack": -1.5,
+          "stanceMin": 46,
+          "stanceMax": 58,
+          "weightMin": 55,
+          "weightMaxOpenEnded": true
+        }
+      },
+      "imageUrl": "https://storage.yandexcloud.net/snowboardsdb/images/Nitro/W2026_2027/Mystique/Nitro_W2026_2027_Mystique.jpg",
+      "sourceUrl": "https://www.nitrosnowboards.com/collections/snowboards/products/mystique-womens-snowboard-1"
+    },
+    {
+      "name": "Lectra Abstract",
+      "brandname": "Nitro",
+      "season": "W2026_2027",
+      "riders": [
+        "WOMEN"
+      ],
+      "type": "SNOWBOARD",
+      "tagline": "The Fun Machine!",
+      "sizes": [
+        "138",
+        "142",
+        "146",
+        "149",
+        "152"
+      ],
+      "specs": {
+        "138": {
+          "size": 138,
+          "wide": false,
+          "flex": 4,
+          "waistWidth": 22.7,
+          "noseWidth": 27.2,
+          "tailWidth": 27.2,
+          "contactLength": 940,
+          "sidecut": 6,
+          "stanceSetBack": -1,
+          "stanceMin": 42,
+          "stanceMax": 54,
+          "weightMax": 45
+        },
+        "142": {
+          "size": 142,
+          "wide": false,
+          "flex": 4,
+          "waistWidth": 23,
+          "noseWidth": 27.6,
+          "tailWidth": 27.6,
+          "contactLength": 960,
+          "sidecut": 6.2,
+          "stanceSetBack": -1.5,
+          "stanceMin": 42,
+          "stanceMax": 54,
+          "weightMax": 60
+        },
+        "146": {
+          "size": 146,
+          "wide": false,
+          "flex": 4,
+          "waistWidth": 23.4,
+          "noseWidth": 28,
+          "tailWidth": 28,
+          "contactLength": 990,
+          "sidecut": 6.5,
+          "stanceSetBack": -1.5,
+          "stanceMin": 42,
+          "stanceMax": 54,
+          "weightMin": 45,
+          "weightMax": 65
+        },
+        "149": {
+          "size": 149,
+          "wide": false,
+          "flex": 4,
+          "waistWidth": 23.9,
+          "noseWidth": 28.6,
+          "tailWidth": 28.6,
+          "contactLength": 1020,
+          "sidecut": 6.8,
+          "stanceSetBack": -1.5,
+          "stanceMin": 42,
+          "stanceMax": 54,
+          "weightMin": 50,
+          "weightMax": 70
+        },
+        "152": {
+          "size": 152,
+          "wide": false,
+          "flex": 4,
+          "waistWidth": 24.6,
+          "noseWidth": 29.2,
+          "tailWidth": 29.2,
+          "contactLength": 1040,
+          "sidecut": 7.2,
+          "stanceSetBack": -1.5,
+          "stanceMin": 48,
+          "stanceMax": 60,
+          "weightMin": 50,
+          "weightMax": 70
+        }
+      },
+      "imageUrl": "https://storage.yandexcloud.net/snowboardsdb/images/Nitro/W2026_2027/Lectra%20Abstract/Nitro_W2026_2027_Lectra%20Abstract.jpg",
+      "sourceUrl": "https://www.nitrosnowboards.com/collections/snowboards/products/lectra-abstract-womens-snowboard"
+    },
+    {
+      "name": "Lectra Leaf",
+      "brandname": "Nitro",
+      "season": "W2026_2027",
+      "riders": [
+        "WOMEN"
+      ],
+      "type": "SNOWBOARD",
+      "tagline": "The Fun Machine!",
+      "sizes": [
+        "138",
+        "142",
+        "146",
+        "149",
+        "152"
+      ],
+      "specs": {
+        "138": {
+          "size": 138,
+          "wide": false,
+          "flex": 4,
+          "waistWidth": 22.7,
+          "noseWidth": 27.2,
+          "tailWidth": 27.2,
+          "contactLength": 940,
+          "sidecut": 6,
+          "stanceSetBack": -1,
+          "stanceMin": 42,
+          "stanceMax": 54,
+          "weightMax": 45
+        },
+        "142": {
+          "size": 142,
+          "wide": false,
+          "flex": 4,
+          "waistWidth": 23,
+          "noseWidth": 27.6,
+          "tailWidth": 27.6,
+          "contactLength": 960,
+          "sidecut": 6.2,
+          "stanceSetBack": -1.5,
+          "stanceMin": 42,
+          "stanceMax": 54,
+          "weightMax": 60
+        },
+        "146": {
+          "size": 146,
+          "wide": false,
+          "flex": 4,
+          "waistWidth": 23.4,
+          "noseWidth": 28,
+          "tailWidth": 28,
+          "contactLength": 990,
+          "sidecut": 6.5,
+          "stanceSetBack": -1.5,
+          "stanceMin": 42,
+          "stanceMax": 54,
+          "weightMin": 45,
+          "weightMax": 65
+        },
+        "149": {
+          "size": 149,
+          "wide": false,
+          "flex": 4,
+          "waistWidth": 23.9,
+          "noseWidth": 28.6,
+          "tailWidth": 28.6,
+          "contactLength": 990,
+          "sidecut": 6.8,
+          "stanceSetBack": -1.5,
+          "stanceMin": 42,
+          "stanceMax": 54,
+          "weightMin": 50,
+          "weightMax": 70
+        },
+        "152": {
+          "size": 152,
+          "wide": false,
+          "flex": 4,
+          "waistWidth": 24.6,
+          "noseWidth": 29.2,
+          "tailWidth": 29.2,
+          "contactLength": 1040,
+          "sidecut": 7.2,
+          "stanceSetBack": -1.5,
+          "stanceMin": 48,
+          "stanceMax": 60,
+          "weightMin": 50,
+          "weightMax": 70
+        }
+      },
+      "imageUrl": "https://storage.yandexcloud.net/snowboardsdb/images/Nitro/W2026_2027/Lectra%20Leaf/Nitro_W2026_2027_Lectra%20Leaf.jpg",
+      "sourceUrl": "https://www.nitrosnowboards.com/collections/snowboards/products/lectra-leaf-womens-snowboard"
+    },
+    {
+      "name": "Fate Pro",
+      "brandname": "Nitro",
+      "season": "W2026_2027",
+      "riders": [
+        "WOMEN"
+      ],
+      "type": "SNOWBOARD",
+      "tagline": "Pro-Caliber Freestyle Performance",
+      "sizes": [
+        "146",
+        "149",
+        "152"
+      ],
+      "specs": {
+        "146": {
+          "size": 146,
+          "wide": false,
+          "flex": 8,
+          "waistWidth": 24.2,
+          "noseWidth": 28.5,
+          "tailWidth": 28.5,
+          "contactLength": 1090,
+          "sidecut": "9.6 / 6.4 / 9.6",
+          "stanceSetBack": -1.5,
+          "stanceMin": 42,
+          "stanceMax": 54,
+          "weightMax": 60
+        },
+        "149": {
+          "size": 149,
+          "wide": false,
+          "flex": 8,
+          "waistWidth": 24.4,
+          "noseWidth": 28.7,
+          "tailWidth": 28.7,
+          "contactLength": 1120,
+          "sidecut": "10.1 / 6.7 / 10.1",
+          "stanceSetBack": -1.5,
+          "stanceMin": 46,
+          "stanceMax": 58,
+          "weightMax": 65
+        },
+        "152": {
+          "size": 152,
+          "wide": false,
+          "flex": 8,
+          "waistWidth": 24.8,
+          "noseWidth": 29.1,
+          "tailWidth": 29.1,
+          "contactLength": 1140,
+          "sidecut": "10.7 / 6.8 / 10.7",
+          "stanceSetBack": -1.5,
+          "stanceMin": 48,
+          "stanceMax": 60,
+          "weightMin": 50,
+          "weightMax": 70
+        }
+      },
+      "imageUrl": "https://storage.yandexcloud.net/snowboardsdb/images/Nitro/W2026_2027/Fate%20Pro/Nitro_W2026_2027_Fate%20Pro.jpg",
+      "sourceUrl": "https://www.nitrosnowboards.com/collections/snowboards/products/fate-pro-womens-snowboard"
+    },
+    {
+      "name": "Zaza",
+      "brandname": "Nitro",
+      "season": "W2026_2027",
+      "riders": [
+        "WOMEN"
+      ],
+      "type": "SNOWBOARD",
+      "tagline": "Creative Freestyle by Iris Pham",
+      "sizes": [
+        "143",
+        "146",
+        "149",
+        "152"
+      ],
+      "specs": {
+        "143": {
+          "size": 143,
+          "wide": false,
+          "flex": 7,
+          "waistWidth": 23.4,
+          "noseWidth": 27.6,
+          "tailWidth": 27.6,
+          "contactLength": 960,
+          "sidecut": 6.5,
+          "stanceSetBack": 0,
+          "stanceMin": 42,
+          "stanceMax": 54,
+          "weightMax": 45
+        },
+        "146": {
+          "size": 146,
+          "wide": false,
+          "flex": 7,
+          "waistWidth": 23.8,
+          "noseWidth": 28,
+          "tailWidth": 28,
+          "contactLength": 980,
+          "sidecut": 6.8,
+          "stanceSetBack": 0,
+          "stanceMin": 42,
+          "stanceMax": 54,
+          "weightMax": 65
+        },
+        "149": {
+          "size": 149,
+          "wide": false,
+          "flex": 7,
+          "waistWidth": 24.2,
+          "noseWidth": 28.4,
+          "tailWidth": 28.4,
+          "contactLength": 1010,
+          "sidecut": 7.2,
+          "stanceSetBack": 0,
+          "stanceMin": 44,
+          "stanceMax": 56,
+          "weightMin": 45,
+          "weightMax": 65
+        },
+        "152": {
+          "size": 152,
+          "wide": false,
+          "flex": 7,
+          "waistWidth": 24.6,
+          "noseWidth": 28.8,
+          "tailWidth": 28.8,
+          "contactLength": 1040,
+          "sidecut": 7.6,
+          "stanceSetBack": 0,
+          "stanceMin": 46,
+          "stanceMax": 58,
+          "weightMax": 65
+        }
+      },
+      "imageUrl": "https://storage.yandexcloud.net/snowboardsdb/images/Nitro/W2026_2027/Zaza/Nitro_W2026_2027_Zaza.jpg",
+      "sourceUrl": "https://www.nitrosnowboards.com/collections/snowboards/products/zaza-womens-snowboard"
+    },
+    {
+      "name": "Women's Optisym",
+      "brandname": "Nitro",
+      "season": "W2026_2027",
+      "riders": [
+        "WOMEN"
+      ],
+      "type": "SNOWBOARD",
+      "tagline": "The Friendly Freestyle Snowboard",
+      "sizes": [
+        "138MW",
+        "142MW",
+        "146MW"
+      ],
+      "specs": {
+        "138MW": {
+          "size": 138,
+          "wide": false,
+          "flex": 5,
+          "waistWidth": 23,
+          "noseWidth": 27.2,
+          "tailWidth": 27.2,
+          "contactLength": 940,
+          "sidecut": "9.0 / 5.6 / 9.0 · 8.5 / 5.1 / 8.5",
+          "stanceSetBack": 0,
+          "stanceMin": 42,
+          "stanceMax": 54,
+          "weightMax": 45
+        },
+        "142MW": {
+          "size": 142,
+          "wide": false,
+          "flex": 5,
+          "waistWidth": 23.4,
+          "noseWidth": 27.6,
+          "tailWidth": 27.6,
+          "contactLength": 960,
+          "sidecut": "9.0 / 5.6 / 9.0 · 8.5 / 5.1 / 8.5",
+          "stanceSetBack": 0,
+          "stanceMin": 42,
+          "stanceMax": 54,
+          "weightMax": 65
+        },
+        "146MW": {
+          "size": 146,
+          "wide": false,
+          "flex": 5,
+          "waistWidth": 23.8,
+          "noseWidth": 28,
+          "tailWidth": 28,
+          "contactLength": 990,
+          "sidecut": "9.0 / 5.6 / 9.0 · 8.5 / 5.1 / 8.5",
+          "stanceSetBack": 0,
+          "stanceMin": 44,
+          "stanceMax": 56,
+          "weightMin": 45,
+          "weightMax": 65
+        }
+      },
+      "imageUrl": "https://storage.yandexcloud.net/snowboardsdb/images/Nitro/W2026_2027/Women's%20Optisym/Nitro_W2026_2027_Women's%20Optisym.jpg",
+      "sourceUrl": "https://www.nitrosnowboards.com/collections/snowboards/products/optisym-womens-snowboard"
+    },
+    {
+      "name": "Mercy",
+      "brandname": "Nitro",
+      "season": "W2026_2027",
+      "riders": [
+        "WOMEN"
+      ],
+      "type": "SNOWBOARD",
+      "tagline": "Undeniable Freestyle Performance",
+      "sizes": [
+        "138",
+        "142",
+        "146",
+        "149"
+      ],
+      "specs": {
+        "138": {
+          "size": 138,
+          "wide": false,
+          "flex": 4,
+          "waistWidth": 22.8,
+          "noseWidth": 26.9,
+          "tailWidth": 26.9,
+          "contactLength": 940,
+          "sidecut": "8.1 / 5.9 / 8.1",
+          "stanceSetBack": 0,
+          "stanceMin": 42,
+          "stanceMax": 54,
+          "weightMax": 45
+        },
+        "142": {
+          "size": 142,
+          "wide": false,
+          "flex": 4,
+          "waistWidth": 23.2,
+          "noseWidth": 27.4,
+          "tailWidth": 27.4,
+          "contactLength": 960,
+          "sidecut": "8.5 / 6.1 / 8.5",
+          "stanceSetBack": 0,
+          "stanceMin": 42,
+          "stanceMax": 54,
+          "weightMax": 65
+        },
+        "146": {
+          "size": 146,
+          "wide": false,
+          "flex": 4,
+          "waistWidth": 23.4,
+          "noseWidth": 27.6,
+          "tailWidth": 27.6,
+          "contactLength": 990,
+          "sidecut": "8.9 / 6.5 / 8.9",
+          "stanceSetBack": 0,
+          "stanceMin": 44,
+          "stanceMax": 56,
+          "weightMin": 45,
+          "weightMax": 65
+        },
+        "149": {
+          "size": 149,
+          "wide": false,
+          "flex": 4,
+          "waistWidth": 23.8,
+          "noseWidth": 27.9,
+          "tailWidth": 27.9,
+          "contactLength": 1020,
+          "sidecut": "9.4 / 6.9 / 9.4",
+          "stanceSetBack": 0,
+          "stanceMin": 46,
+          "stanceMax": 58,
+          "weightMin": 50,
+          "weightMax": 70
+        }
+      },
+      "imageUrl": "https://storage.yandexcloud.net/snowboardsdb/images/Nitro/W2026_2027/Mercy/Nitro_W2026_2027_Mercy.jpg",
+      "sourceUrl": "https://www.nitrosnowboards.com/collections/snowboards/products/mercy-womens-snowboard-1"
+    },
+    {
+      "name": "Future Team Pro MK",
+      "brandname": "Nitro",
+      "season": "W2026_2027",
+      "riders": [
+        "YOUTH"
+      ],
+      "type": "SNOWBOARD",
+      "tagline": "Designed for the Future Pros",
+      "sizes": [
+        "126MW",
+        "132MW",
+        "138MW",
+        "142MW",
+        "147MW"
+      ],
+      "specs": {
+        "126MW": {
+          "size": 126,
+          "wide": false,
+          "flex": 5,
+          "waistWidth": 22.6,
+          "noseWidth": 25.7,
+          "tailWidth": 25.7,
+          "contactLength": 820,
+          "sidecut": 6.4,
+          "stanceSetBack": 0,
+          "stanceMin": 40,
+          "stanceMax": 52,
+          "weightMin": 25,
+          "weightMax": 45
+        },
+        "132MW": {
+          "size": 132,
+          "wide": false,
+          "flex": 5,
+          "waistWidth": 23,
+          "noseWidth": 26.5,
+          "tailWidth": 26.5,
+          "contactLength": 880,
+          "sidecut": 6.6,
+          "stanceSetBack": 0,
+          "stanceMin": 42,
+          "stanceMax": 54,
+          "weightMin": 30,
+          "weightMax": 50
+        },
+        "138MW": {
+          "size": 138,
+          "wide": false,
+          "flex": 5,
+          "waistWidth": 23.7,
+          "noseWidth": 27.5,
+          "tailWidth": 27.5,
+          "contactLength": 940,
+          "sidecut": 6.8,
+          "stanceSetBack": 0,
+          "stanceMin": 44,
+          "stanceMax": 56,
+          "weightMin": 35,
+          "weightMax": 55
+        },
+        "142MW": {
+          "size": 142,
+          "wide": false,
+          "flex": 5,
+          "waistWidth": 24.4,
+          "noseWidth": 28.3,
+          "tailWidth": 28.3,
+          "contactLength": 960,
+          "sidecut": 7.1,
+          "stanceSetBack": 0,
+          "stanceMin": 46,
+          "stanceMax": 58,
+          "weightMin": 40,
+          "weightMax": 60
+        },
+        "147MW": {
+          "size": 147,
+          "wide": false,
+          "flex": 5,
+          "waistWidth": 25.2,
+          "noseWidth": 29.1,
+          "tailWidth": 29.1,
+          "contactLength": 990,
+          "sidecut": 7.6,
+          "stanceSetBack": 0,
+          "stanceMin": 46,
+          "stanceMax": 58,
+          "weightMin": 45,
+          "weightMax": 65
+        }
+      },
+      "imageUrl": "https://storage.yandexcloud.net/snowboardsdb/images/Nitro/W2026_2027/Future%20Team%20Pro%20MK/Nitro_W2026_2027_Future%20Team%20Pro%20MK.jpg",
+      "sourceUrl": "https://www.nitrosnowboards.com/collections/snowboards/products/future-team-pro-mk-youth-snowboard-1"
+    },
+    {
+      "name": "Future Team",
+      "brandname": "Nitro",
+      "season": "W2026_2027",
+      "riders": [
+        "YOUTH"
+      ],
+      "type": "SNOWBOARD",
+      "tagline": "A New Generation of Progression",
+      "sizes": [
+        "142MW",
+        "147MW",
+        "151MW"
+      ],
+      "specs": {
+        "142MW": {
+          "size": 142,
+          "wide": false,
+          "flex": 3,
+          "waistWidth": 24.4,
+          "noseWidth": 28.3,
+          "tailWidth": 28.3,
+          "contactLength": 960,
+          "sidecut": 7.1,
+          "stanceSetBack": 0,
+          "stanceMin": 46,
+          "stanceMax": 58,
+          "weightMin": 40,
+          "weightMax": 60
+        },
+        "147MW": {
+          "size": 147,
+          "wide": false,
+          "flex": 3,
+          "waistWidth": 25.2,
+          "noseWidth": 29.1,
+          "tailWidth": 29.1,
+          "contactLength": 990,
+          "sidecut": 7.6,
+          "stanceSetBack": 0,
+          "stanceMin": 46,
+          "stanceMax": 58,
+          "weightMin": 45,
+          "weightMax": 65
+        },
+        "151MW": {
+          "size": 151,
+          "wide": false,
+          "flex": 3,
+          "waistWidth": 25.4,
+          "noseWidth": 29.5,
+          "tailWidth": 29.5,
+          "contactLength": 1020,
+          "sidecut": 7.8,
+          "stanceSetBack": 0,
+          "stanceMin": 46,
+          "stanceMax": 58,
+          "weightMin": 50,
+          "weightMax": 70
+        }
+      },
+      "imageUrl": "https://storage.yandexcloud.net/snowboardsdb/images/Nitro/W2026_2027/Future%20Team/Nitro_W2026_2027_Future%20Team.jpg",
+      "sourceUrl": "https://www.nitrosnowboards.com/collections/snowboards/products/future-team-youth-snowboard-1"
+    },
+    {
+      "name": "Future Team Small",
+      "brandname": "Nitro",
+      "season": "W2026_2027",
+      "riders": [
+        "YOUTH"
+      ],
+      "type": "SNOWBOARD",
+      "tagline": "A New Generation of Progression",
+      "sizes": [
+        "126MW",
+        "132MW",
+        "138MW"
+      ],
+      "specs": {
+        "126MW": {
+          "size": 126,
+          "wide": false,
+          "flex": 3,
+          "waistWidth": 22.6,
+          "noseWidth": 25.7,
+          "tailWidth": 25.7,
+          "contactLength": 820,
+          "sidecut": 6.4,
+          "stanceSetBack": 0,
+          "stanceMin": 40,
+          "stanceMax": 52,
+          "weightMin": 25,
+          "weightMax": 45
+        },
+        "132MW": {
+          "size": 132,
+          "wide": false,
+          "flex": 3,
+          "waistWidth": 23,
+          "noseWidth": 26.5,
+          "tailWidth": 26.5,
+          "contactLength": 880,
+          "sidecut": 6.6,
+          "stanceSetBack": 0,
+          "stanceMin": 42,
+          "stanceMax": 54,
+          "weightMin": 30,
+          "weightMax": 50
+        },
+        "138MW": {
+          "size": 138,
+          "wide": false,
+          "flex": 3,
+          "waistWidth": 23.7,
+          "noseWidth": 27.5,
+          "tailWidth": 27.5,
+          "contactLength": 940,
+          "sidecut": 6.8,
+          "stanceSetBack": 0,
+          "stanceMin": 44,
+          "stanceMax": 56,
+          "weightMin": 35,
+          "weightMax": 55
+        }
+      },
+      "imageUrl": "https://storage.yandexcloud.net/snowboardsdb/images/Nitro/W2026_2027/Future%20Team%20Small/Nitro_W2026_2027_Future%20Team%20Small.jpg",
+      "sourceUrl": "https://www.nitrosnowboards.com/collections/snowboards/products/future-team-small-youth-snowboard"
+    },
+    {
+      "name": "Arial",
+      "brandname": "Nitro",
+      "season": "W2026_2027",
+      "riders": [
+        "YOUTH"
+      ],
+      "type": "SNOWBOARD",
+      "tagline": "Progression's Next Step!",
+      "sizes": [
+        "138",
+        "142",
+        "146"
+      ],
+      "specs": {
+        "138": {
+          "size": 138,
+          "wide": false,
+          "flex": 3,
+          "waistWidth": 22.5,
+          "noseWidth": 26.3,
+          "tailWidth": 26.3,
+          "contactLength": 940,
+          "sidecut": 6.8,
+          "stanceSetBack": 0,
+          "stanceMin": 42,
+          "stanceMax": 54,
+          "weightMin": 35,
+          "weightMax": 55
+        },
+        "142": {
+          "size": 142,
+          "wide": false,
+          "flex": 3,
+          "waistWidth": 23,
+          "noseWidth": 26.9,
+          "tailWidth": 26.9,
+          "contactLength": 960,
+          "sidecut": 7.1,
+          "stanceSetBack": 0,
+          "stanceMin": 42,
+          "stanceMax": 54,
+          "weightMin": 40,
+          "weightMax": 60
+        },
+        "146": {
+          "size": 146,
+          "wide": false,
+          "flex": 3,
+          "waistWidth": 23.4,
+          "noseWidth": 27.3,
+          "tailWidth": 27.3,
+          "contactLength": 990,
+          "sidecut": 7.6,
+          "stanceSetBack": 0,
+          "stanceMin": 42,
+          "stanceMax": 54,
+          "weightMin": 45,
+          "weightMax": 65
+        }
+      },
+      "imageUrl": "https://storage.yandexcloud.net/snowboardsdb/images/Nitro/W2026_2027/Arial/Nitro_W2026_2027_Arial.jpg",
+      "sourceUrl": "https://www.nitrosnowboards.com/collections/snowboards/products/arial-youth-snowboard-1"
+    },
+    {
+      "name": "Mini Thrills",
+      "brandname": "Nitro",
+      "season": "W2026_2027",
+      "riders": [
+        "YOUTH"
+      ],
+      "type": "SNOWBOARD",
+      "tagline": "For the Young Park Shredders",
+      "sizes": [
+        "138",
+        "143MW",
+        "148MW"
+      ],
+      "specs": {
+        "138": {
+          "size": 138,
+          "wide": false,
+          "flex": 2,
+          "waistWidth": 23.4,
+          "noseWidth": 27.3,
+          "tailWidth": 27.3,
+          "contactLength": 920,
+          "sidecut": 7.5,
+          "stanceSetBack": 0,
+          "stanceMin": 44,
+          "stanceMax": 56,
+          "weightMin": 35,
+          "weightMax": 55
+        },
+        "143MW": {
+          "size": 143,
+          "wide": false,
+          "flex": 2,
+          "waistWidth": 24.2,
+          "noseWidth": 28.1,
+          "tailWidth": 28.1,
+          "contactLength": 960,
+          "sidecut": 8,
+          "stanceSetBack": 0,
+          "stanceMin": 46,
+          "stanceMax": 58,
+          "weightMin": 40,
+          "weightMax": 60
+        },
+        "148MW": {
+          "size": 148,
+          "wide": false,
+          "flex": 2,
+          "waistWidth": 25.2,
+          "noseWidth": 29.1,
+          "tailWidth": 29.1,
+          "contactLength": 1000,
+          "sidecut": 8.5,
+          "stanceSetBack": 0,
+          "stanceMin": 46,
+          "stanceMax": 58,
+          "weightMin": 45,
+          "weightMax": 65
+        }
+      },
+      "imageUrl": "https://storage.yandexcloud.net/snowboardsdb/images/Nitro/W2026_2027/Mini%20Thrills/Nitro_W2026_2027_Mini%20Thrills.jpg",
+      "sourceUrl": "https://www.nitrosnowboards.com/collections/snowboards/products/mini-thrills-youth-snowboard-1"
+    },
+    {
+      "name": "Spirit Youth",
+      "brandname": "Nitro",
+      "season": "W2026_2027",
+      "riders": [
+        "YOUTH"
+      ],
+      "type": "SNOWBOARD",
+      "tagline": "The All-Mountain Fun Maker!",
+      "sizes": [
+        "132",
+        "137"
+      ],
+      "specs": {
+        "132": {
+          "size": 132,
+          "wide": false,
+          "flex": 2,
+          "waistWidth": 22.4,
+          "noseWidth": 26.1,
+          "tailWidth": 26.1,
+          "contactLength": 960,
+          "sidecut": 7,
+          "stanceSetBack": 0,
+          "stanceMin": 42,
+          "stanceMax": 54,
+          "weightMin": 30,
+          "weightMax": 50
+        },
+        "137": {
+          "size": 137,
+          "wide": false,
+          "flex": 2,
+          "waistWidth": 23.2,
+          "noseWidth": 27.1,
+          "tailWidth": 27.1,
+          "contactLength": 1000,
+          "sidecut": 7.1,
+          "stanceSetBack": 0,
+          "stanceMin": 44,
+          "stanceMax": 56,
+          "weightMin": 35,
+          "weightMax": 55
+        }
+      },
+      "imageUrl": "https://storage.yandexcloud.net/snowboardsdb/images/Nitro/W2026_2027/Spirit%20Youth/Nitro_W2026_2027_Spirit%20Youth.jpg",
+      "sourceUrl": "https://www.nitrosnowboards.com/products/spirit-youth-snowboard-1"
+    },
+    {
+      "name": "Spirit Kids",
+      "brandname": "Nitro",
+      "season": "W2026_2027",
+      "riders": [
+        "YOUTH"
+      ],
+      "type": "SNOWBOARD",
+      "tagline": "The All-Mountain Fun Maker!",
+      "sizes": [
+        "86",
+        "96",
+        "106",
+        "116",
+        "121",
+        "126"
+      ],
+      "specs": {
+        "86": {
+          "size": 86,
+          "wide": false,
+          "flex": 1,
+          "waistWidth": 18,
+          "noseWidth": 19.3,
+          "tailWidth": 19.3,
+          "contactLength": 500,
+          "sidecut": 6,
+          "stanceSetBack": 0,
+          "stanceMin": 26,
+          "stanceMax": 34,
+          "weightMax": 25
+        },
+        "96": {
+          "size": 96,
+          "wide": false,
+          "flex": 1,
+          "waistWidth": 19,
+          "noseWidth": 20.7,
+          "tailWidth": 20.7,
+          "contactLength": 600,
+          "sidecut": 6.5,
+          "stanceSetBack": 0,
+          "stanceMin": 30,
+          "stanceMax": 38,
+          "weightMax": 30
+        },
+        "106": {
+          "size": 106,
+          "wide": false,
+          "flex": 1,
+          "waistWidth": 20,
+          "noseWidth": 22.1,
+          "tailWidth": 22.1,
+          "contactLength": 700,
+          "sidecut": 6.7,
+          "stanceSetBack": 0,
+          "stanceMin": 34,
+          "stanceMax": 42,
+          "weightMax": 35
+        },
+        "116": {
+          "size": 116,
+          "wide": false,
+          "flex": 1,
+          "waistWidth": 20.8,
+          "noseWidth": 23.5,
+          "tailWidth": 23.5,
+          "contactLength": 800,
+          "sidecut": 6.8,
+          "stanceSetBack": 0,
+          "stanceMin": 38,
+          "stanceMax": 46,
+          "weightMin": 20,
+          "weightMax": 40
+        },
+        "121": {
+          "size": 121,
+          "wide": false,
+          "flex": 1,
+          "waistWidth": 21.6,
+          "noseWidth": 24.6,
+          "tailWidth": 24.6,
+          "contactLength": 850,
+          "sidecut": 6.9,
+          "stanceSetBack": 0,
+          "stanceMin": 40,
+          "stanceMax": 48,
+          "weightMin": 20,
+          "weightMax": 40
+        },
+        "126": {
+          "size": 126,
+          "wide": false,
+          "flex": 1,
+          "waistWidth": 21.8,
+          "noseWidth": 25.1,
+          "tailWidth": 25.1,
+          "contactLength": 900,
+          "sidecut": 6.9,
+          "stanceSetBack": 0,
+          "stanceMin": 42,
+          "stanceMax": 50,
+          "weightMin": 25,
+          "weightMax": 45
+        }
+      },
+      "imageUrl": "https://storage.yandexcloud.net/snowboardsdb/images/Nitro/W2026_2027/Spirit%20Kids/Nitro_W2026_2027_Spirit%20Kids.jpg",
+      "sourceUrl": "https://www.nitrosnowboards.com/products/spirit-kids-snowboard-1"
+    },
+    {
+      "name": "Ripper Youth",
+      "brandname": "Nitro",
+      "season": "W2026_2027",
+      "riders": [
+        "YOUTH"
+      ],
+      "type": "SNOWBOARD",
+      "tagline": "The All-Mountain Fun Maker!",
+      "sizes": [
+        "132",
+        "137"
+      ],
+      "specs": {
+        "132": {
+          "size": 132,
+          "wide": false,
+          "flex": 2,
+          "waistWidth": 23.2,
+          "noseWidth": 26.7,
+          "tailWidth": 26.7,
+          "contactLength": 960,
+          "sidecut": 7,
+          "stanceSetBack": 0,
+          "stanceMin": 42,
+          "stanceMax": 54,
+          "weightMin": 30,
+          "weightMax": 50
+        },
+        "137": {
+          "size": 137,
+          "wide": false,
+          "flex": 2,
+          "waistWidth": 23.8,
+          "noseWidth": 27.7,
+          "tailWidth": 27.7,
+          "contactLength": 1000,
+          "sidecut": 7.1,
+          "stanceSetBack": 0,
+          "stanceMin": 44,
+          "stanceMax": 56,
+          "weightMin": 35,
+          "weightMax": 55
+        }
+      },
+      "imageUrl": "https://storage.yandexcloud.net/snowboardsdb/images/Nitro/W2026_2027/Ripper%20Youth/Nitro_W2026_2027_Ripper%20Youth.jpg",
+      "sourceUrl": "https://www.nitrosnowboards.com/collections/snowboards/products/ripper-youth-youth-snowboard"
+    },
+    {
+      "name": "Ripper Kids",
+      "brandname": "Nitro",
+      "season": "W2026_2027",
+      "riders": [
+        "YOUTH"
+      ],
+      "type": "SNOWBOARD",
+      "tagline": "The All-Mountain Fun Maker!",
+      "sizes": [
+        "86",
+        "96",
+        "106",
+        "116",
+        "121",
+        "126"
+      ],
+      "specs": {
+        "86": {
+          "size": 86,
+          "wide": false,
+          "flex": 1,
+          "waistWidth": 18,
+          "noseWidth": 19.3,
+          "tailWidth": 19.3,
+          "contactLength": 500,
+          "sidecut": 6,
+          "stanceSetBack": 0,
+          "stanceMin": 26,
+          "stanceMax": 34,
+          "weightMax": 25
+        },
+        "96": {
+          "size": 96,
+          "wide": false,
+          "flex": 1,
+          "waistWidth": 19,
+          "noseWidth": 20.7,
+          "tailWidth": 20.7,
+          "contactLength": 600,
+          "sidecut": 6.5,
+          "stanceSetBack": 0,
+          "stanceMin": 30,
+          "stanceMax": 38,
+          "weightMax": 30
+        },
+        "106": {
+          "size": 106,
+          "wide": false,
+          "flex": 1,
+          "waistWidth": 20,
+          "noseWidth": 22.1,
+          "tailWidth": 22.1,
+          "contactLength": 700,
+          "sidecut": 6.7,
+          "stanceSetBack": 0,
+          "stanceMin": 34,
+          "stanceMax": 42,
+          "weightMax": 35
+        },
+        "116": {
+          "size": 116,
+          "wide": false,
+          "flex": 1,
+          "waistWidth": 21.6,
+          "noseWidth": 24.3,
+          "tailWidth": 24.3,
+          "contactLength": 800,
+          "sidecut": 6.8,
+          "stanceSetBack": 0,
+          "stanceMin": 38,
+          "stanceMax": 46,
+          "weightMin": 20,
+          "weightMax": 40
+        },
+        "121": {
+          "size": 121,
+          "wide": false,
+          "flex": 1,
+          "waistWidth": 22.2,
+          "noseWidth": 25.2,
+          "tailWidth": 25.2,
+          "contactLength": 850,
+          "sidecut": 6.9,
+          "stanceSetBack": 0,
+          "stanceMin": 40,
+          "stanceMax": 48,
+          "weightMin": 20,
+          "weightMax": 40
+        },
+        "126": {
+          "size": 126,
+          "wide": false,
+          "flex": 1,
+          "waistWidth": 22.8,
+          "noseWidth": 26.1,
+          "tailWidth": 26.1,
+          "contactLength": 900,
+          "sidecut": 6.9,
+          "stanceSetBack": 0,
+          "stanceMin": 42,
+          "stanceMax": 50,
+          "weightMin": 25,
+          "weightMax": 45
+        }
+      },
+      "imageUrl": "https://storage.yandexcloud.net/snowboardsdb/images/Nitro/W2026_2027/Ripper%20Kids/Nitro_W2026_2027_Ripper%20Kids.jpg",
+      "sourceUrl": "https://www.nitrosnowboards.com/products/ripper-kids-kids-snowboard"
+    },
+    {
+      "name": "Doppleganger Split",
+      "brandname": "Nitro",
+      "season": "W2026_2027",
+      "riders": [
+        "MEN",
+        "WOMEN"
+      ],
+      "type": "SPLITBOARD",
+      "tagline": "Built to Do It All",
+      "sizes": [
+        "148",
+        "152",
+        "156MW",
+        "160MW",
+        "164MW"
+      ],
+      "specs": {
+        "148": {
+          "size": 148,
+          "wide": false,
+          "flex": 8,
+          "waistWidth": 23.8,
+          "noseWidth": 27.8,
+          "tailWidth": 26.8,
+          "contactLength": 1005,
+          "sidecut": "8.2 / 7.4",
+          "stanceSetBack": -2,
+          "stanceMin": 45.8,
+          "stanceMax": 61.1,
+          "weightMin": 50,
+          "weightMax": 70
+        },
+        "152": {
+          "size": 152,
+          "wide": false,
+          "flex": 8,
+          "waistWidth": 24.2,
+          "noseWidth": 28.4,
+          "tailWidth": 27.4,
+          "contactLength": 1035,
+          "sidecut": "8.2 / 7.4",
+          "stanceSetBack": -2.5,
+          "stanceMin": 48.4,
+          "stanceMax": 63.6,
+          "weightMin": 50,
+          "weightMaxOpenEnded": true
+        },
+        "156MW": {
+          "size": 156,
+          "wide": false,
+          "flex": 8,
+          "waistWidth": 25,
+          "noseWidth": 29.5,
+          "tailWidth": 28.5,
+          "contactLength": 1065,
+          "sidecut": "8.2 / 7.4",
+          "stanceSetBack": -2.5,
+          "stanceMin": 48.4,
+          "stanceMax": 63.6,
+          "weightMin": 50,
+          "weightMaxOpenEnded": true
+        },
+        "160MW": {
+          "size": 160,
+          "wide": false,
+          "flex": 8,
+          "waistWidth": 25.6,
+          "noseWidth": 30.2,
+          "tailWidth": 29.3,
+          "contactLength": 1100,
+          "sidecut": "8.2 / 7.4",
+          "stanceSetBack": -2.5,
+          "stanceMin": 50.8,
+          "stanceMax": 66.1,
+          "weightMin": 60,
+          "weightMaxOpenEnded": true
+        },
+        "164MW": {
+          "size": 164,
+          "wide": false,
+          "flex": 8,
+          "waistWidth": 25.7,
+          "noseWidth": 30.4,
+          "tailWidth": 29.5,
+          "contactLength": 1140,
+          "sidecut": "8.5 / 7.7",
+          "stanceSetBack": -2.5,
+          "stanceMin": 50.8,
+          "stanceMax": 66.1,
+          "weightMin": 70,
+          "weightMaxOpenEnded": true
+        }
+      },
+      "imageUrl": "https://storage.yandexcloud.net/snowboardsdb/images/Nitro/W2026_2027/Doppleganger%20Split/Nitro_W2026_2027_Doppleganger%20Split.jpg",
+      "sourceUrl": "https://www.nitrosnowboards.com/products/doppleganger-splitboard"
+    },
+    {
+      "name": "Nomad Split",
+      "brandname": "Nitro",
+      "season": "W2026_2027",
+      "riders": [
+        "MEN"
+      ],
+      "type": "SPLITBOARD",
+      "tagline": "The Affordable Adventure Split",
+      "sizes": [
+        "156",
+        "159MW",
+        "162MW"
+      ],
+      "specs": {
+        "156": {
+          "size": 156,
+          "wide": false,
+          "flex": 6,
+          "waistWidth": 25.2,
+          "noseWidth": 29.8,
+          "tailWidth": 29.7,
+          "contactLength": 1060,
+          "sidecut": "7.0 / 4.1 / 7.0",
+          "stanceSetBack": -2.5,
+          "stanceMin": 48.4,
+          "stanceMax": 63.6,
+          "weightMin": 50,
+          "weightMaxOpenEnded": true
+        },
+        "159MW": {
+          "size": 159,
+          "wide": false,
+          "flex": 6,
+          "waistWidth": 25.6,
+          "noseWidth": 30.5,
+          "tailWidth": 30.4,
+          "contactLength": 1090,
+          "sidecut": "7.0 / 4.1 / 7.0",
+          "stanceSetBack": -2.5,
+          "stanceMin": 50.8,
+          "stanceMax": 66.1,
+          "weightMin": 60,
+          "weightMaxOpenEnded": true
+        },
+        "162MW": {
+          "size": 162,
+          "wide": false,
+          "flex": 6,
+          "waistWidth": 25.6,
+          "noseWidth": 30.7,
+          "tailWidth": 30.6,
+          "contactLength": 1120,
+          "sidecut": "7.0 / 4.1 / 7.0",
+          "stanceSetBack": -2.5,
+          "stanceMin": 50.8,
+          "stanceMax": 66.1,
+          "weightMin": 70,
+          "weightMaxOpenEnded": true
+        }
+      },
+      "imageUrl": "https://storage.yandexcloud.net/snowboardsdb/images/Nitro/W2026_2027/Nomad%20Split/Nitro_W2026_2027_Nomad%20Split.jpg",
+      "sourceUrl": "https://www.nitrosnowboards.com/products/nomad-splitboard"
+    },
+    {
+      "name": "Alternator FX Split",
+      "brandname": "Nitro",
+      "season": "W2026_2027",
+      "riders": [
+        "MEN",
+        "WOMEN"
+      ],
+      "type": "SPLITBOARD",
+      "tagline": "The most capable ATV Splitboard",
+      "sizes": [
+        "148MW",
+        "152MW",
+        "154MW",
+        "158MW",
+        "162MW"
+      ],
+      "specs": {
+        "148MW": {
+          "size": 148,
+          "wide": false,
+          "flex": 8,
+          "waistWidth": 24.4,
+          "noseWidth": 28.8,
+          "tailWidth": 28.3,
+          "contactLength": 1050,
+          "sidecut": "9.3 / 6.2 / 9.3",
+          "stanceSetBack": -1.5,
+          "stanceMin": 45.8,
+          "stanceMax": 61.1,
+          "weightMin": 45,
+          "weightMax": 65
+        },
+        "152MW": {
+          "size": 152,
+          "wide": false,
+          "flex": 8,
+          "waistWidth": 24.6,
+          "noseWidth": 29,
+          "tailWidth": 28.5,
+          "contactLength": 1070,
+          "sidecut": "9.6 / 6.5 / 9.6",
+          "stanceSetBack": -1.5,
+          "stanceMin": 48.4,
+          "stanceMax": 63.6,
+          "weightMin": 55,
+          "weightMaxOpenEnded": true
+        },
+        "154MW": {
+          "size": 154,
+          "wide": false,
+          "flex": 8,
+          "waistWidth": 25.2,
+          "noseWidth": 29.6,
+          "tailWidth": 29.1,
+          "contactLength": 1090,
+          "sidecut": "10.3 / 6.6 / 10.3",
+          "stanceSetBack": -1.5,
+          "stanceMin": 48.4,
+          "stanceMax": 63.6,
+          "weightMin": 55,
+          "weightMax": 75
+        },
+        "158MW": {
+          "size": 158,
+          "wide": false,
+          "flex": 8,
+          "waistWidth": 25.4,
+          "noseWidth": 29.8,
+          "tailWidth": 29.3,
+          "contactLength": 1110,
+          "sidecut": "10.8 / 6.8 / 10.8",
+          "stanceSetBack": -1.5,
+          "stanceMin": 48.4,
+          "stanceMax": 63.6,
+          "weightMin": 60,
+          "weightMax": 80
+        },
+        "162MW": {
+          "size": 162,
+          "wide": false,
+          "flex": 8,
+          "waistWidth": 26.4,
+          "noseWidth": 30.8,
+          "tailWidth": 30.4,
+          "contactLength": 1140,
+          "sidecut": "11.0 / 7.3 / 11.0",
+          "stanceSetBack": -1.5,
+          "stanceMin": 50.8,
+          "stanceMax": 66.1,
+          "weightMin": 70,
+          "weightMaxOpenEnded": true
+        }
+      },
+      "imageUrl": "https://storage.yandexcloud.net/snowboardsdb/images/Nitro/W2026_2027/Alternator%20FX%20Split/Nitro_W2026_2027_Alternator%20FX%20Split.jpg",
+      "sourceUrl": "https://www.nitrosnowboards.com/products/alternator-fx-splitboard"
+    },
+    {
+      "name": "Volta Split",
+      "brandname": "Nitro",
+      "season": "W2026_2027",
+      "riders": [
+        "WOMEN"
+      ],
+      "type": "SPLITBOARD",
+      "tagline": "The Affordable Adventure Split",
+      "sizes": [
+        "146",
+        "152"
+      ],
+      "specs": {
+        "146": {
+          "size": 146,
+          "wide": false,
+          "flex": 5,
+          "waistWidth": 23.9,
+          "noseWidth": 27.2,
+          "tailWidth": 27.1,
+          "contactLength": 990,
+          "sidecut": "8.5 / 6.5 / 8.5",
+          "stanceSetBack": -2,
+          "stanceMin": 45.8,
+          "stanceMax": 61.1,
+          "weightMin": 50,
+          "weightMax": 70
+        },
+        "152": {
+          "size": 152,
+          "wide": false,
+          "flex": 5,
+          "waistWidth": 24.2,
+          "noseWidth": 27.8,
+          "tailWidth": 27.7,
+          "contactLength": 1040,
+          "sidecut": "8.5 / 6.5 / 8.5",
+          "stanceSetBack": -2,
+          "stanceMin": 48.4,
+          "stanceMax": 63.6,
+          "weightMin": 50,
+          "weightMaxOpenEnded": true
+        }
+      },
+      "imageUrl": "https://storage.yandexcloud.net/snowboardsdb/images/Nitro/W2026_2027/Volta%20Split/Nitro_W2026_2027_Volta%20Split.jpg",
+      "sourceUrl": "https://www.nitrosnowboards.com/products/volta-womens-splitboard"
+    },
+    {
+      "name": "Miniganger Split",
+      "brandname": "Nitro",
+      "season": "W2026_2027",
+      "riders": [
+        "YOUTH"
+      ],
+      "type": "SPLITBOARD",
+      "tagline": "Get Out & Split Together!",
+      "sizes": [
+        "132",
+        "141"
+      ],
+      "specs": {
+        "132": {
+          "size": 132,
+          "wide": false,
+          "flex": 5,
+          "waistWidth": 22.7,
+          "noseWidth": 25.6,
+          "tailWidth": 25.2,
+          "contactLength": 940,
+          "sidecut": 8,
+          "stanceSetBack": -2,
+          "stanceMin": 42,
+          "stanceMax": 52,
+          "weightMin": 30,
+          "weightMax": 50
+        },
+        "141": {
+          "size": 141,
+          "wide": false,
+          "flex": 5,
+          "waistWidth": 23.2,
+          "noseWidth": 26.3,
+          "tailWidth": 25.8,
+          "contactLength": 960,
+          "sidecut": 8.5,
+          "stanceSetBack": -2,
+          "stanceMin": 42,
+          "stanceMax": 52,
+          "weightMin": 40,
+          "weightMax": 60
+        }
+      },
+      "imageUrl": "https://storage.yandexcloud.net/snowboardsdb/images/Nitro/W2026_2027/Miniganger%20Split/Nitro_W2026_2027_Miniganger%20Split.jpg",
+      "sourceUrl": "https://www.nitrosnowboards.com/products/miniganger-youth-splitboard"
+    },
+    {
+      "name": "Fender x Nitro Team",
+      "brandname": "Nitro",
+      "season": "W2026_2027",
+      "riders": [
+        "MEN"
+      ],
+      "type": "SNOWBOARD",
+      "tagline": "Celebrating the longstanding connection between snowboarding and music",
+      "sizes": [
+        "155MW",
+        "157MW",
+        "159MW",
+        "162W"
+      ],
+      "specs": {
+        "155MW": {
+          "size": 155,
+          "wide": false,
+          "flex": 7,
+          "waistWidth": 25.4,
+          "noseWidth": 29.7,
+          "tailWidth": 29.7,
+          "contactLength": 1160,
+          "sidecut": "11.0 / 7.2 / 11.0",
+          "stanceSetBack": -1.5,
+          "stanceMin": 48,
+          "stanceMax": 60,
+          "weightMin": 55,
+          "weightMax": 75
+        },
+        "157MW": {
+          "size": 157,
+          "wide": false,
+          "flex": 7,
+          "waistWidth": 25.6,
+          "noseWidth": 29.9,
+          "tailWidth": 29.9,
+          "contactLength": 1170,
+          "sidecut": "11.3 / 7.3 / 11.3",
+          "stanceSetBack": -1.5,
+          "stanceMin": 48,
+          "stanceMax": 60,
+          "weightMin": 60,
+          "weightMax": 80
+        },
+        "159MW": {
+          "size": 159,
+          "wide": false,
+          "flex": 7,
+          "waistWidth": 25.8,
+          "noseWidth": 30.1,
+          "tailWidth": 30.1,
+          "contactLength": 1180,
+          "sidecut": "11.7 / 7.3 / 11.7",
+          "stanceSetBack": -1.5,
+          "stanceMin": 50,
+          "stanceMax": 62,
+          "weightMin": 65,
+          "weightMax": 85
+        },
+        "162W": {
+          "size": 162,
+          "wide": true,
+          "flex": 7,
+          "waistWidth": 27,
+          "noseWidth": 31.1,
+          "tailWidth": 31.1,
+          "contactLength": 1210,
+          "sidecut": "12.8 / 8.1 / 12.8",
+          "stanceSetBack": -1.5,
+          "stanceMin": 50,
+          "stanceMax": 62,
+          "weightMin": 70,
+          "weightMaxOpenEnded": true
+        }
+      },
+      "imageUrl": "https://storage.yandexcloud.net/snowboardsdb/images/Nitro/W2026_2027/Fender%20x%20Nitro%20Team/Nitro_W2026_2027_Fender%20x%20Nitro%20Team_155MW.jpg",
+      "imagesBySize": {
+        "155MW": "https://storage.yandexcloud.net/snowboardsdb/images/Nitro/W2026_2027/Fender%20x%20Nitro%20Team/Nitro_W2026_2027_Fender%20x%20Nitro%20Team_155MW.jpg",
+        "157MW": "https://storage.yandexcloud.net/snowboardsdb/images/Nitro/W2026_2027/Fender%20x%20Nitro%20Team/Nitro_W2026_2027_Fender%20x%20Nitro%20Team_157MW.jpg",
+        "159MW": "https://storage.yandexcloud.net/snowboardsdb/images/Nitro/W2026_2027/Fender%20x%20Nitro%20Team/Nitro_W2026_2027_Fender%20x%20Nitro%20Team_159MW.jpg",
+        "162W": "https://storage.yandexcloud.net/snowboardsdb/images/Nitro/W2026_2027/Fender%20x%20Nitro%20Team/Nitro_W2026_2027_Fender%20x%20Nitro%20Team_162W.jpg"
+      },
+      "sourceUrl": "https://www.nitrosnowboards.com/products/fender-x-nitro-team-snowboard"
+    }
+  ]
+}

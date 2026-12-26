@@ -18,6 +18,7 @@ const riderFeatureNames: Record<string, Record<string, string>> = {
     "gnu/W2026_2027": { MEN: "S Corp", WOMEN: "Pepper", YOUTH: "Money S" },
     "jones/W2022_2023": { MEN: "Tweaker", WOMEN: "Airheart 2.0", YOUTH: "Ultra Prodigy" },
     "jones/W2026_2027": { MEN: "TwinCraft", WOMEN: "Women's Tweaker 2.0", YOUTH: "Flagship Junior" },
+    "nitro/W2026_2027": { MEN: "Team", WOMEN: "Fate Pro", YOUTH: "Future Team Pro MK" },
 }
 
 function sampleOf(board: Snowboard) {

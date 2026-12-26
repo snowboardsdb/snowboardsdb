@@ -60,7 +60,7 @@ test("splits source files into an index, lineups without specs, and one file per
         const jones = catalogs.find(catalog => catalog.slug === "jones")
         const libTech = catalogs.find(catalog => catalog.slug === "lib-tech")
 
-        expect(catalogs.map(catalog => catalog.slug).sort()).toEqual(["capita", "gnu", "jones", "lib-tech", "roxy"])
+        expect(catalogs.map(catalog => catalog.slug).sort()).toEqual(["capita", "gnu", "jones", "lib-tech", "nitro", "roxy"])
         expect(capita).toMatchObject({
             latest: "W2026_2027",
             seasons: ["W2024_2025", "W2025_2026", "W2026_2027"],
@@ -78,7 +78,17 @@ test("splits source files into an index, lineups without specs, and one file per
             sample: { name: "S Corp", slug: "s-corp" },
         })
         expect(catalogs.find(catalog => catalog.slug === "roxy")?.updated).toBe("2026-10-06")
-        expect(lastUpdates(catalogs).map(item => `${item.name} ${item.season}`)).toEqual([
+        expect(catalogs.find(catalog => catalog.slug === "nitro")).toMatchObject({
+            latest: "W2026_2027",
+            count: 57,
+            updated: "2026-12-26",
+            sample: { name: "Team", slug: "team" },
+        })
+        const updates = lastUpdates(catalogs)
+        const nitroUpdate = updates.findIndex(item => item.name === "Nitro")
+        expect(nitroUpdate).toBeGreaterThanOrEqual(0)
+        expect(nitroUpdate).toBeLessThan(updates.findIndex(item => item.name === "Gnu"))
+        expect(updates.filter(item => item.name !== "Nitro").map(item => `${item.name} ${item.season}`)).toEqual([
             "CAPiTA W2026_2027",
             "Gnu W2026_2027",
             "Lib Tech W2026_2027",
@@ -117,6 +127,10 @@ test("splits source files into an index, lineups without specs, and one file per
         const jonesLineup = JSON.parse(await readFile(path.join(outDir, "lineups/jones/W2026_2027.json"), "utf8"))
         expect(jonesLineup.boards[0].name).toBe("TwinCraft")
         expect(jonesLineup.features).toEqual({ MEN: "twincraft", WOMEN: "women-s-tweaker-2-0", YOUTH: "flagship-junior" })
+
+        const nitroLineup = JSON.parse(await readFile(path.join(outDir, "lineups/nitro/W2026_2027.json"), "utf8"))
+        expect(nitroLineup.features).toEqual({ MEN: "team", WOMEN: "fate-pro", YOUTH: "future-team-pro-mk" })
+        expect(nitroLineup.boards.filter((board: { type: string }) => board.type === "SPLITBOARD")).toHaveLength(5)
 
         const lib23 = JSON.parse(await readFile(path.join(outDir, "lineups/lib-tech/W2022_2023.json"), "utf8"))
         expect(lib23.boards[0].name).toBe("Jamie Lynn '96")

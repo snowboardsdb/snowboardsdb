@@ -694,6 +694,7 @@ function SnowboardDetails({
                             <SpecsTable specs={specs} sizes={sizes}
                                 capita={brandname === "CAPiTA"} jones={brandname === "Jones" && season === Season.W2026_2027}
                                 libtech={brandname === "Lib Tech" && season === Season.W2026_2027}
+                                nitro={brandname === "Nitro"}
                                 selectedSize={selectedSize} onSelectSize={setSelectedSize} />
                         </Box>
                     </Box>}
@@ -709,8 +710,8 @@ function SnowboardDetails({
 
 type SpecRow = Spec & { sizeLabel: string, sizeKey: string }
 
-function SpecsTable({ specs, sizes, capita, jones, libtech, selectedSize, onSelectSize }: {
-    specs: Record<string, Spec>, sizes: string[], capita: boolean, jones: boolean, libtech: boolean,
+function SpecsTable({ specs, sizes, capita, jones, libtech, nitro, selectedSize, onSelectSize }: {
+    specs: Record<string, Spec>, sizes: string[], capita: boolean, jones: boolean, libtech: boolean, nitro: boolean,
     selectedSize: string, onSelectSize: (size: string) => void,
 }) {
     const detailed = capita || jones
@@ -719,7 +720,22 @@ function SpecsTable({ specs, sizes, capita, jones, libtech, selectedSize, onSele
     const columns: ColumnConfig<SpecRow>[] = [
         { property: "sizeLabel", header: "Size", primary: true, pin: true,
             render: row => <Text weight="bold" data-selected={row.sizeKey === selectedSize}>{row.sizeLabel}</Text> },
-        ...(detailed ? [
+        ...(nitro ? [
+            { property: "contactLength", header: "Running length (mm)" },
+            { property: "sidecut", header: "Sidecut (m)" },
+            { property: "noseWidth", header: "Nose (cm)" },
+            { property: "tailWidth", header: "Tail (cm)" },
+            { property: "waistWidth", header: "Waist (cm)" },
+            { property: "stanceMin", header: "Stance (cm)", render: (row: SpecRow) =>
+                row.stanceMin !== undefined && row.stanceMax !== undefined ? `${row.stanceMin}–${row.stanceMax}` : "" },
+            { property: "stanceSetBack", header: "Setback (cm)" },
+            { property: "flex", header: "Flex", render: (row: SpecRow) => row.flex === undefined ? "" : `${row.flex}/10` },
+            { property: "weightMin", header: "Rider weight (kg)", render: (row: SpecRow) => {
+                if (row.weightMin === undefined) return row.weightMax === undefined ? "" : `≤${row.weightMax}`
+                if (row.weightMax === undefined) return `${row.weightMin}${row.weightMaxOpenEnded ? "+" : ""}`
+                return `${row.weightMin}–${row.weightMax}`
+            } },
+        ] : detailed ? [
             { property: "effectiveEdge", header: "Effective edge (mm)" },
             { property: "sidecut", header: "Sidecut (m)" },
             { property: "noseWidth", header: "Nose (cm)" },
@@ -753,15 +769,16 @@ function SpecsTable({ specs, sizes, capita, jones, libtech, selectedSize, onSele
             ) },
         ]).map(column => ({ ...column, align: "end" as const })),
     ]
-    const entries = jones
+    const entries = jones || nitro
         ? sizes.filter(size => specRecord[size]).map(size => [size, specRecord[size]] as const)
         : Object.entries(specRecord)
-    if (!detailed) entries.sort(([left], [right]) => left.localeCompare(right))
+    if (!detailed && !nitro) entries.sort(([left], [right]) => left.localeCompare(right))
     const data = entries.map(([key, spec]) => ({
         ...spec, sizeKey: key, sizeLabel: key,
     }))
-    const visibleColumns = jones
-        ? columns.filter(column => data.some(row => row[column.property as keyof SpecRow] !== undefined))
+    const visibleColumns = jones || nitro
+        ? columns.filter(column => data.some(row => row[column.property as keyof SpecRow] !== undefined
+            || (nitro && column.property === "weightMin" && row.weightMax !== undefined)))
         : columns
     return (
         <DataTable className="snowboard-specs" columns={visibleColumns}
